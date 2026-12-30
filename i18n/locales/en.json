@@ -153,7 +153,8 @@
       "submit": "Sign in",
       "subtitle": "Access your brain health dashboard.",
       "title": "Sign in",
-      "welcome": "Welcome, {name}"
+      "welcome": "Welcome, {name}",
+      "noticeDeleted": "Your account and data were deleted."
     },
     "register": {
       "backToLogin": "Back to sign in",
@@ -2014,6 +2015,26 @@
       "invalid_template": "Fill in the factor, the horizon and the texts in both languages.",
       "approved_exists": "There is already an approved template for that factor and horizon.",
       "unknown": "We could not save the template."
+    }
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "Download a copy of your answers and results, or delete your account and data.",
+    "export": "Download my data",
+    "delete": {
+      "open": "Delete my data",
+      "warning": "Your account will be deleted right now. This cannot be undone.",
+      "kept": "Your profile, consents, texts, notes and reminders are erased. The options you picked and the scores are kept with no link to you, for statistics.",
+      "understood": "I understand I will not be able to recover my account or results",
+      "confirm": "Delete permanently",
+      "cancel": "Cancel",
+      "error": "We could not delete the account. Try again or contact us."
+    },
+    "aiProvider": {
+      "title": "Artificial intelligence provider",
+      "provider": "Today no external artificial intelligence provider receives your data. Before one is turned on, it will be named here.",
+      "data": "Once turned on, it will receive only what the conversation needs, without your name, email, phone or ID number.",
+      "retention": "Its retention policy will be published in this section along with its name."
     }
   }
 }

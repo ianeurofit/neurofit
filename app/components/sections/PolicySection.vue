@@ -372,6 +372,20 @@ function scrollToSection(id: string) {
             {{ t('policy.validity.text') }}
           </p>
         </UCard>
+
+        <!-- HU025 CA-05: the AI provider and its retention. -->
+        <UCard id="ai-provider">
+          <template #header>
+            <h2 class="text-xl font-semibold text-highlighted">
+              {{ t('privacy.aiProvider.title') }}
+            </h2>
+          </template>
+          <div class="space-y-3 text-toned leading-relaxed">
+            <p>{{ t('privacy.aiProvider.provider') }}</p>
+            <p>{{ t('privacy.aiProvider.data') }}</p>
+            <p>{{ t('privacy.aiProvider.retention') }}</p>
+          </div>
+        </UCard>
       </div>
     </div>
   </UContainer>

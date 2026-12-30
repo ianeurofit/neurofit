@@ -566,25 +566,25 @@ Spec: [HU010-spec.md](HU010-spec.md) · Requiere: HU005, HU022, HU023, HU036 · 
 
 Spec: [HU025-spec.md](HU025-spec.md) · Requiere: HU014 · Lógica en: `shared/utils/privacy.ts`, `server/utils/privacy.ts`
 
-- [ ] **TK-HU025-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/answers.test.sql`: evaluador no asignado lee respuestas SUB → 0 filas · Tests: T-HU025-03
-- [ ] **TK-HU025-02** · Migración: `<ts>_create_data_requests.sql`: tabla `data_requests` con RLS del paciente. Regenerar `database.types.ts`
-- [ ] **TK-HU025-03** · Escribir la prueba unit en `test/unit/privacy/buildExport.test.ts` y la lógica mínima hasta verde: fuente con datos de 2 pacientes → solo los del solicitante · Tests: T-HU025-01
-- [ ] **TK-HU025-04** · Escribir la prueba unit en `test/unit/privacy/anonymize.test.ts` y la lógica mínima hasta verde: procesar solicitud de eliminación → llama a anonimizar y a borrar la cuenta · Tests: T-HU025-02
-- [ ] **TK-HU025-05** · Escribir la prueba unit en `test/unit/privacy/redactForLLM.test.ts` y la lógica mínima hasta verde: 'Soy Ana Pérez, ana@x.com, 3001234567, CC 1020304050' → sin nombre, correo, teléfono ni documento · Tests: T-HU025-04
-- [ ] **TK-HU025-06** · Escribir la prueba unit en `test/unit/i18n/keysParity.test.ts` y la lógica mínima hasta verde: claves `privacy.aiProvider.*` → existen en `es` y `en` · Tests: T-HU025-05
-- [ ] **TK-HU025-07** · Endpoint `GET /api/me/export`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU025-01
-- [ ] **TK-HU025-08** · Endpoint `POST /api/me/delete-request`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU025-02
-- [ ] **TK-HU025-09** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `privacy.*`
-- [ ] **TK-HU025-10** · Interfaz: Sección "Mis datos" en el perfil del paciente
-- [ ] **TK-HU025-11** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU025-12** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU025-01…05
+- [x] **TK-HU025-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/answers.test.sql`: evaluador no asignado lee respuestas SUB → 0 filas · Tests: T-HU025-03
+- [x] **TK-HU025-02** · Migración: `<ts>_create_data_requests.sql`: tabla `data_requests` con RLS del paciente. Regenerar `database.types.ts` *(2026-12-30: `20261230160000_create_data_requests.sql`, con la función `anonymize_patient`; aplicada solo en local)*
+- [x] **TK-HU025-03** · Escribir la prueba unit en `test/unit/privacy/buildExport.test.ts` y la lógica mínima hasta verde: fuente con datos de 2 pacientes → solo los del solicitante · Tests: T-HU025-01
+- [x] **TK-HU025-04** · Escribir la prueba unit en `test/unit/privacy/anonymize.test.ts` y la lógica mínima hasta verde: procesar solicitud de eliminación → llama a anonimizar y a borrar la cuenta · Tests: T-HU025-02
+- [x] **TK-HU025-05** · Escribir la prueba unit en `test/unit/privacy/redactForLLM.test.ts` y la lógica mínima hasta verde: 'Soy Ana Pérez, ana@x.com, 3001234567, CC 1020304050' → sin nombre, correo, teléfono ni documento · Tests: T-HU025-04
+- [x] **TK-HU025-06** · Escribir la prueba unit en `test/unit/i18n/keysParity.test.ts` y la lógica mínima hasta verde: claves `privacy.aiProvider.*` → existen en `es` y `en` · Tests: T-HU025-05
+- [x] **TK-HU025-07** · Endpoint `GET /api/me/export`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU025-01
+- [x] **TK-HU025-08** · Endpoint `POST /api/me/delete-request`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU025-02
+- [x] **TK-HU025-09** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `privacy.*`
+- [x] **TK-HU025-10** · Interfaz: Sección "Mis datos" en el perfil del paciente
+- [x] **TK-HU025-11** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(aprobada por el usuario el 2026-12-30: descarga y borrado probados en local)*
+- [x] **TK-HU025-12** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU025-01…05 *(2026-12-30: 694 pruebas, lint, typecheck y pgTAP en verde; `publish_test` sin las evaluaciones locales, en una transacción deshecha)*
 
 ### Bloque previo · Cliente de IA
 
 *Antes de HU016: el motor conversacional no se acopla a un proveedor (D-6).*
 
-- [ ] **TK-S3-01** · Definir la interfaz `LlmClient` y sus tipos (mensaje, llamada de herramienta, respuesta en flujo) en `server/utils/llm/`; sin proveedor concreto
-- [ ] **TK-S3-02** · Doble de pruebas `createMockLlm(script)` que devuelve llamadas de herramienta predefinidas, con una prueba que lo demuestra
+- [x] **TK-S3-01** · Definir la interfaz `LlmClient` y sus tipos (mensaje, llamada de herramienta, respuesta en flujo) en `server/utils/llm/`; sin proveedor concreto
+- [x] **TK-S3-02** · Doble de pruebas `createMockLlm(script)` que devuelve llamadas de herramienta predefinidas, con una prueba que lo demuestra
 
 ### HU045 · Configurar el proveedor de IA · P0
 

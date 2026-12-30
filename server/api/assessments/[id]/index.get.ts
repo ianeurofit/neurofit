@@ -25,7 +25,8 @@ export default defineEventHandler(async (event) => {
   if (!view && role === 'evaluator') {
     const { data: assessment } = await admin.from('assessments').select('patient_id').eq('id', id).maybeSingle()
     const { data: assignments } = await user.from('evaluator_patients').select('evaluator_id, patient_id').eq('evaluator_id', userId)
-    if (assessment && !canAccessAssessment({ id: userId, role }, assessment, assignments ?? [])) {
+    const patientId = assessment?.patient_id
+    if (patientId && !canAccessAssessment({ id: userId, role }, { patient_id: patientId }, assignments ?? [])) {
       throw createError({ statusCode: 403, statusMessage: 'Paciente no asignado', data: { code: 'patient_not_assigned' } })
     }
   }

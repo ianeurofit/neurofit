@@ -24,6 +24,7 @@ const errorMessage = ref('')
 const notices: Record<string, string> = {
   'sin-perfil': 'auth.login.noticeNoProfile',
   'cuenta-inactiva': 'auth.login.noticeInactive',
+  'cuenta-eliminada': 'auth.login.noticeDeleted',
 }
 
 const notice = computed(() => {

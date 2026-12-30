@@ -153,7 +153,8 @@
       "submit": "Entrar",
       "subtitle": "Accede a tu panel de salud cerebral.",
       "title": "Inicia sesión",
-      "welcome": "Bienvenido, {name}"
+      "welcome": "Bienvenido, {name}",
+      "noticeDeleted": "Tu cuenta y tus datos fueron eliminados."
     },
     "register": {
       "backToLogin": "Volver al inicio de sesión",
@@ -2014,6 +2015,26 @@
       "invalid_template": "Completa el factor, el horizonte y los textos en los dos idiomas.",
       "approved_exists": "Ya hay una plantilla aprobada para ese factor y horizonte.",
       "unknown": "No pudimos guardar la plantilla."
+    }
+  },
+  "privacy": {
+    "title": "Privacidad",
+    "intro": "Descarga una copia de tus respuestas y resultados, o elimina tu cuenta y tus datos.",
+    "export": "Descargar mis datos",
+    "delete": {
+      "open": "Eliminar mis datos",
+      "warning": "Se eliminará tu cuenta ahora mismo. No se puede deshacer.",
+      "kept": "Se borran tu perfil, consentimientos, textos, notas y recordatorios. Las opciones marcadas y los puntajes se conservan sin vínculo contigo, para estadísticas.",
+      "understood": "Entiendo que no podré recuperar mi cuenta ni mis resultados",
+      "confirm": "Eliminar definitivamente",
+      "cancel": "Cancelar",
+      "error": "No pudimos eliminar la cuenta. Inténtalo de nuevo o escríbenos."
+    },
+    "aiProvider": {
+      "title": "Proveedor de inteligencia artificial",
+      "provider": "Hoy ningún proveedor externo de inteligencia artificial recibe tus datos. Antes de activar uno, aquí se indicará cuál es.",
+      "data": "Cuando se active, solo recibirá lo necesario para la conversación, sin tu nombre, correo, teléfono ni documento.",
+      "retention": "Su política de retención se publicará en esta sección junto con su nombre."
     }
   }
 }

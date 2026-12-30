@@ -77,7 +77,8 @@ export async function loadAssessmentView({ user, admin }: ViewClients, id: strin
   const { data: assessment, error } = await user.from('assessments')
     .select('id, patient_id, status, test_id, test_version, started_at, completed_at').eq('id', id).maybeSingle()
   if (error) throw new Error('assessment_read_failed')
-  if (!assessment) return null
+  // HU025: an anonymised assessment has no patient and is nobody's to open.
+  if (!assessment?.patient_id) return null
 
   const [test, sections, questions, answers] = await Promise.all([
     admin.from('tests').select('code, title').eq('id', assessment.test_id).single(),
