@@ -319,7 +319,13 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"recommendation_templates": {
+                },scoring_models: {
+        Row: { created_at: string, document: NonNullable<Json>, id: string, published_at: string | null, status: string, test_code: string, updated_at: string, version: string | null }
+        ComputedFields: never
+        Insert: { created_at?: string, document: NonNullable<Json>, id?: string, published_at?: string | null, status?: string, test_code: string, updated_at?: string, version?: string | null }
+        Update: { created_at?: string, document?: NonNullable<Json>, id?: string, published_at?: string | null, status?: string, test_code?: string, updated_at?: string, version?: string | null }
+        Relationships: []
+      },"recommendation_templates": {
                   Row: {
                     "body": NonNullable<Json>,"created_at": string,"factor": string,"horizon_days": number,"id": string,"status": string,"updated_at": string
                   }

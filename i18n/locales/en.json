@@ -382,7 +382,8 @@
       "patients": "My patients",
       "roadmap": "Road Map",
       "tests": "Assessment management",
-      "users": "Users"
+      "users": "Users",
+      "templates": "Templates"
     },
     "newUser": {
       "activeAccount": "Active account",
@@ -508,7 +509,9 @@
       "testsNew": "New test",
       "testDetail": "Test structure",
       "testQuestions": "Test questions",
-      "evaluation": "Your assessment"
+      "evaluation": "Your assessment",
+      "scoring": "Scoring and alerts",
+      "templates": "Plan templates"
     },
     "user": {
       "comingSoon": "Available very soon.",
@@ -1627,7 +1630,8 @@
       "approveHelp": "Save the question before approving its hint.",
       "approved": "Hint approved",
       "editResets": "If you change an approved hint and save, it goes back to draft."
-    }
+    },
+    "scoringOpen": "Scoring and alerts"
   },
   "whatsapp": {
     "aria": "Contact us on WhatsApp",
@@ -1926,6 +1930,90 @@
         "title": "Assessment completed",
         "body": "The answers are saved. The results will be available once they are processed."
       }
+    }
+  },
+  "scoring": {
+    "title": "Scoring and alerts",
+    "back": "Back to the test",
+    "loading": "Loading the scoring",
+    "loadError": "We could not load the scoring",
+    "retry": "Try again",
+    "unsupported": "This test has no scoring model.",
+    "version": "Version in force: {version}",
+    "pending": "There are unpublished changes.",
+    "noChanges": "No pending changes.",
+    "publishMinor": "Publish minor version",
+    "publishMajor": "Publish major version",
+    "published": "Version {version} published",
+    "search": "Search by code or text",
+    "empty": "No question matches.",
+    "weight": "Weight",
+    "direction": "Direction",
+    "rule": "Alert rule",
+    "value": "Value",
+    "level": "Level",
+    "message": "Alert message",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Change saved to the draft",
+    "yes": "Yes",
+    "no": "No",
+    "modelAlert": "Model alert: {answers}",
+    "directions": {
+      "higher_is_risk": "Higher is risk",
+      "higher_is_protective": "Higher protects",
+      "neutral": "Neutral"
+    },
+    "operators": {
+      "none": "No rule",
+      "eq": "Equals",
+      "in": "Is any of",
+      "gte": "Is at least"
+    },
+    "errors": {
+      "invalid_change": "Check the details of the change.",
+      "invalid_weight": "The weight must be 0 or more.",
+      "incompatible_operator": "That operator does not fit this type of question.",
+      "incompatible_value": "The value does not belong to this question.",
+      "no_changes": "There is nothing to publish.",
+      "invalid_model": "The resulting model is not valid.",
+      "unknown": "We could not save the change."
+    }
+  },
+  "templates": {
+    "title": "Plan templates",
+    "intro": "Only approved templates reach a patient's plan.",
+    "new": "New template",
+    "factor": "Factor",
+    "horizon": "Horizon",
+    "state": "Status",
+    "goal": {
+      "es": "Goal (Spanish)",
+      "en": "Goal (English)"
+    },
+    "action": {
+      "es": "Action (Spanish)",
+      "en": "Action (English)"
+    },
+    "status": {
+      "draft": "Draft",
+      "approved": "Approved"
+    },
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Template saved",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Confirm deletion",
+    "loading": "Loading templates",
+    "loadError": "We could not load the templates",
+    "retry": "Try again",
+    "empty": "There are no templates yet.",
+    "errors": {
+      "invalid_template": "Fill in the factor, the horizon and the texts in both languages.",
+      "approved_exists": "There is already an approved template for that factor and horizon.",
+      "unknown": "We could not save the template."
     }
   }
 }

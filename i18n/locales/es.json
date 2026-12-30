@@ -382,7 +382,8 @@
       "patients": "Mis pacientes",
       "roadmap": "Road Map",
       "tests": "Gestión de evaluaciones",
-      "users": "Usuarios"
+      "users": "Usuarios",
+      "templates": "Plantillas"
     },
     "newUser": {
       "activeAccount": "Cuenta activa",
@@ -508,7 +509,9 @@
       "testsNew": "Nuevo test",
       "testDetail": "Estructura del test",
       "testQuestions": "Preguntas del test",
-      "evaluation": "Tu evaluación"
+      "evaluation": "Tu evaluación",
+      "scoring": "Puntaje y alertas",
+      "templates": "Plantillas del plan"
     },
     "user": {
       "comingSoon": "Muy pronto disponible.",
@@ -1627,7 +1630,8 @@
       "approveHelp": "Guarda la pregunta antes de aprobar su pista.",
       "approved": "Pista aprobada",
       "editResets": "Si cambias una pista aprobada y guardas, vuelve a borrador."
-    }
+    },
+    "scoringOpen": "Puntaje y alertas"
   },
   "whatsapp": {
     "aria": "Contactar por WhatsApp",
@@ -1926,6 +1930,90 @@
         "title": "Evaluación completada",
         "body": "Las respuestas quedaron guardadas. Los resultados estarán disponibles cuando se procesen."
       }
+    }
+  },
+  "scoring": {
+    "title": "Puntaje y alertas",
+    "back": "Volver al test",
+    "loading": "Cargando el puntaje",
+    "loadError": "No pudimos cargar el puntaje",
+    "retry": "Reintentar",
+    "unsupported": "Este test no tiene modelo de puntuación.",
+    "version": "Versión vigente: {version}",
+    "pending": "Hay cambios sin publicar.",
+    "noChanges": "Sin cambios pendientes.",
+    "publishMinor": "Publicar versión menor",
+    "publishMajor": "Publicar versión mayor",
+    "published": "Publicada la versión {version}",
+    "search": "Buscar por código o texto",
+    "empty": "Ninguna pregunta coincide.",
+    "weight": "Peso",
+    "direction": "Dirección",
+    "rule": "Regla de alerta",
+    "value": "Valor",
+    "level": "Nivel",
+    "message": "Mensaje de la alerta",
+    "edit": "Editar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "saved": "Cambio guardado en el borrador",
+    "yes": "Sí",
+    "no": "No",
+    "modelAlert": "Alerta del modelo: {answers}",
+    "directions": {
+      "higher_is_risk": "Más es riesgo",
+      "higher_is_protective": "Más protege",
+      "neutral": "Neutra"
+    },
+    "operators": {
+      "none": "Sin regla",
+      "eq": "Es igual a",
+      "in": "Es alguno de",
+      "gte": "Es mayor o igual que"
+    },
+    "errors": {
+      "invalid_change": "Revisa los datos del cambio.",
+      "invalid_weight": "El peso debe ser 0 o más.",
+      "incompatible_operator": "Ese operador no sirve para este tipo de pregunta.",
+      "incompatible_value": "El valor no corresponde a esta pregunta.",
+      "no_changes": "No hay cambios por publicar.",
+      "invalid_model": "El modelo resultante no es válido.",
+      "unknown": "No pudimos guardar el cambio."
+    }
+  },
+  "templates": {
+    "title": "Plantillas del plan",
+    "intro": "Solo las plantillas aprobadas llegan al plan del paciente.",
+    "new": "Nueva plantilla",
+    "factor": "Factor",
+    "horizon": "Horizonte",
+    "state": "Estado",
+    "goal": {
+      "es": "Meta (español)",
+      "en": "Meta (inglés)"
+    },
+    "action": {
+      "es": "Acción (español)",
+      "en": "Acción (inglés)"
+    },
+    "status": {
+      "draft": "Borrador",
+      "approved": "Aprobada"
+    },
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "saved": "Plantilla guardada",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "confirmDelete": "Confirmar eliminación",
+    "loading": "Cargando plantillas",
+    "loadError": "No pudimos cargar las plantillas",
+    "retry": "Reintentar",
+    "empty": "Todavía no hay plantillas.",
+    "errors": {
+      "invalid_template": "Completa el factor, el horizonte y los textos en los dos idiomas.",
+      "approved_exists": "Ya hay una plantilla aprobada para ese factor y horizonte.",
+      "unknown": "No pudimos guardar la plantilla."
     }
   }
 }

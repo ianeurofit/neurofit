@@ -46,6 +46,9 @@ function codesOf(expression: unknown): string[] {
 }
 
 export function buildResult(questions: IndexQuestion[], answers: Answer[], rules: AlertRule[], model: ScoringModel, templates: Template[] = []): StoredResult {
+  // HU010: what the published model says about a question wins over the questionnaire.
+  questions = questions.map(question => ({ ...question, direction: model.directions[question.code] ?? question.direction }))
+  rules = [...rules, ...model.rules]
   const index = computeBrainIndex(questions, answers, model)
   const fromRules = evaluateAlerts(rules, answers)
   // HU036 rules come first: the model does not repeat an alert about the same question.
@@ -91,6 +94,12 @@ export async function generateResult(deps: ResultDeps, id: string, model: Scorin
   await deps.insert(id, buildResult(questions, answers, rules, model, templates))
   await deps.scheduleReminders(id, reminderDates(new Date()))
   return { created: true }
+}
+
+/** HU010 CA-04: a new result with the version in force; the previous one stays. */
+export async function recalculateResult(deps: ResultDeps, id: string, model: ScoringModel): Promise<{ created: boolean }> {
+  if (!await deps.latest(id)) answerError(404, 'results_not_found')
+  return generateResult(deps, id, model)
 }
 
 /** CA-03: the patient gets no question codes behind findings and factors. */

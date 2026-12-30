@@ -3,7 +3,7 @@ import { uuidParam } from '../../../utils/testStructure'
 import { loadAssessmentView } from '../../../utils/assessments'
 import { generateResult } from '../../../utils/results'
 import { resultDeps } from '../../../utils/resultDeps'
-import { test1ScoringModel } from '../../../utils/scoringModel'
+import { currentScoringModel } from '../../../utils/scoring'
 import { completeAssessment } from '#shared/utils/assessment'
 import { serverSupabaseClient, serverSupabaseServiceRole } from '#supabase/server'
 import type { Database } from '~~/app/types/database.types'
@@ -45,7 +45,7 @@ export default defineEventHandler(async (event) => {
 
   // HU020: the results are computed on completion. A failure does not undo it: the results
   // page asks for them again.
-  await generateResult(await resultDeps(event), id, test1ScoringModel).catch((failure: unknown) => {
+  await generateResult(await resultDeps(event), id, await currentScoringModel(event)).catch((failure: unknown) => {
     console.error('results_generation_failed', id, failure instanceof Error ? failure.message : failure)
   })
 

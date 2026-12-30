@@ -57,7 +57,7 @@ select is((select count(*)::int from public.assessment_results), 0, 'a not assig
 select set_config('request.jwt.claims', '{"sub":"d0000000-0000-0000-0000-0000000022d1","role":"authenticated"}', true);
 select throws_ok(
   $$update public.assessment_results set model_version = 'x'$$,
-  '42501', null, 'not even the superuser changes a stored result'
+  '42501', null, 'T-HU010-04 not even the superuser changes a stored result'
 );
 
 select * from finish();

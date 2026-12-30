@@ -149,6 +149,7 @@ export type AlertExpression =
   | { any: AlertExpression[] }
   | { code: string, eq: AnswerValue }
   | { code: string, in: AnswerValue[] }
+  | { code: string, gte: number }
   | { count: { codes: string[], value: AnswerValue, gte: number } }
 
 export interface AlertRule { code: string, level: AlertLevel, expression: AlertExpression, message: LocalizedText, active: boolean }

@@ -539,28 +539,28 @@ Spec: [HU023-spec.md](HU023-spec.md) · Requiere: HU021 · Lógica en: `shared/u
 - [x] **TK-HU023-11** · Endpoint `PATCH /api/reminders/:id`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
 - [x] **TK-HU023-12** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `results.plan.*`
 - [x] **TK-HU023-13** · Interfaz `components/results/PlanTimeline.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU023-14** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(pendiente: la confirma el usuario)*
-- [ ] **TK-HU023-15** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU023-01…07 *(2026-12-30: pruebas, lint, typecheck y pgTAP en verde; queda abierta hasta la revisión manual TK-HU023-14)*
+- [x] **TK-HU023-14** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(aprobada por el usuario el 2026-12-30)*
+- [x] **TK-HU023-15** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU023-01…07 *(2026-12-30: cerrada a petición del usuario; 673 pruebas, lint y typecheck en verde; pgTAP en verde salvo `publish_test`, que choca con las evaluaciones de prueba de la base local)*
 
 ### HU010 · Configurar reglas de puntaje, alertas y plantillas de recomendación · P1
 
 Spec: [HU010-spec.md](HU010-spec.md) · Requiere: HU005, HU022, HU023, HU036 · Lógica en: `shared/utils/scoringConfig.ts`
 
-- [ ] **TK-HU010-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/assessment_results.test.sql`: `superuser` actualiza `model_version` de un resultado → rechazado · Tests: T-HU010-04
-- [ ] **TK-HU010-02** · Migración: `<ts>_create_scoring.sql`: tablas `scoring_models` y `recommendation_templates` con RLS de estructura. Regenerar `database.types.ts`
-- [ ] **TK-HU010-03** · Escribir la prueba unit en `test/unit/scoring/scoringConfig.test.ts` y la lógica mínima hasta verde: validateWeight(-1), (null), (2.5) → inválido, válido, válido; regla `>= 3` sobre una `true_false` → `incompatible_operator` · Tests: T-HU010-01…02
-- [ ] **TK-HU010-04** · Escribir la prueba unit en `test/unit/scoring/scoringConfig.test.ts` y la lógica mínima hasta verde: bumpVersion('1.2.0', 'minor') → '1.3.0' · Tests: T-HU010-03
-- [ ] **TK-HU010-05** · Escribir la prueba unit en `test/unit/results/recalculate.test.ts` y la lógica mínima hasta verde: recalcular con versión nueva → devuelve un resultado nuevo; el anterior no cambia · Tests: T-HU010-05
-- [ ] **TK-HU010-06** · Escribir la prueba unit en `test/unit/scoring/scoringConfig.test.ts` y la lógica mínima hasta verde: validateTemplate con `horizon_days` 45 y sin `body.en` → 2 errores · Tests: T-HU010-06
-- [ ] **TK-HU010-07** · Endpoint `PATCH /api/admin/questions/:id/scoring`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU010-08** · Endpoint `POST /api/admin/scoring-models/publish`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU010-09** · Endpoint `CRUD /api/admin/recommendation-templates`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU010-10** · Endpoint `POST /api/admin/results/:assessmentId/recalculate`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU010-05
-- [ ] **TK-HU010-11** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `scoring.*`, `templates.*`
-- [ ] **TK-HU010-12** · Interfaz `pages/dashboard/tests/[id]/puntaje.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU010-13** · Interfaz `pages/dashboard/plantillas.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU010-14** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU010-15** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU010-01…06
+- [x] **TK-HU010-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/assessment_results.test.sql`: `superuser` actualiza `model_version` de un resultado → rechazado · Tests: T-HU010-04
+- [x] **TK-HU010-02** · Migración: `<ts>_create_scoring.sql`: tablas `scoring_models` y `recommendation_templates` con RLS de estructura. Regenerar `database.types.ts` *(2026-12-30: `20261230150000_create_scoring.sql` crea `scoring_models`; `recommendation_templates` ya existía desde HU023; aplicada en local y en producción)*
+- [x] **TK-HU010-03** · Escribir la prueba unit en `test/unit/scoring/scoringConfig.test.ts` y la lógica mínima hasta verde: validateWeight(-1), (null), (2.5) → inválido, válido, válido; regla `>= 3` sobre una `true_false` → `incompatible_operator` · Tests: T-HU010-01…02
+- [x] **TK-HU010-04** · Escribir la prueba unit en `test/unit/scoring/scoringConfig.test.ts` y la lógica mínima hasta verde: bumpVersion('1.2.0', 'minor') → '1.3.0' · Tests: T-HU010-03
+- [x] **TK-HU010-05** · Escribir la prueba unit en `test/unit/results/recalculate.test.ts` y la lógica mínima hasta verde: recalcular con versión nueva → devuelve un resultado nuevo; el anterior no cambia · Tests: T-HU010-05
+- [x] **TK-HU010-06** · Escribir la prueba unit en `test/unit/scoring/scoringConfig.test.ts` y la lógica mínima hasta verde: validateTemplate con `horizon_days` 45 y sin `body.en` → 2 errores · Tests: T-HU010-06
+- [x] **TK-HU010-07** · Endpoint `PATCH /api/admin/questions/:id/scoring`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU010-08** · Endpoint `POST /api/admin/scoring-models/publish`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU010-09** · Endpoint `CRUD /api/admin/recommendation-templates`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU010-10** · Endpoint `POST /api/admin/results/:assessmentId/recalculate`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU010-05
+- [x] **TK-HU010-11** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `scoring.*`, `templates.*`
+- [x] **TK-HU010-12** · Interfaz `pages/dashboard/tests/[id]/puntaje.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU010-13** · Interfaz `pages/dashboard/plantillas.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [ ] **TK-HU010-14** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(pendiente: la confirma el usuario)*
+- [ ] **TK-HU010-15** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU010-01…06 *(queda abierta hasta la revisión manual TK-HU010-14)*
 
 ### HU025 · Privacidad y derechos del titular · P0
 

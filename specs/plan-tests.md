@@ -555,12 +555,12 @@ Spec: [HU023-spec.md](HU023-spec.md) · Depende de: [HU021](HU021-spec.md) · 6 
 
 | Tarea | | Descripción | Cubre | Tras |
 |---|---|---|---|---|
-| `TA-HU023-01` | ☐ | Escribir primero las pruebas y verlas fallar: `test/unit/plan/buildPlan.test.ts`, `test/unit/plan/editPlan.test.ts`, `test/unit/plan/planPdf.test.ts`, `test/unit/plan/referralFor.test.ts`, `test/unit/plan/reminderDates.test.ts`, `test/unit/plan/selectTemplates.test.ts` | T-HU023-01…07 | — |
-| `TA-HU023-02` | ☐ | Migración y RLS: `<ts>_create_reminders.sql`: tabla `reminders` con RLS del paciente | §4 Datos | TA-HU023-01 |
-| `TA-HU023-03` | ☐ | Implementar en `shared/utils/plan.ts`: `selectTemplates`, `buildPlan`, `referralFor`, `reminderDates` | §4 Lógica | TA-HU023-02 |
-| `TA-HU023-04` | ☐ | Endpoints: `GET /api/assessments/:id/plan` · `PATCH /api/assessments/:id/plan` · `PATCH /api/reminders/:id` | §4 API | TA-HU023-03 |
-| `TA-HU023-05` | ☐ | Interfaz: `components/results/PlanTimeline.vue`. Textos en `es` y `en` (`results.plan.*`). | §4 Interfaz, §4 i18n | TA-HU023-04 |
-| `TA-HU023-06` | ☐ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU023-01…07 | TA-HU023-05 |
+| `TA-HU023-01` | ☑ | Escribir primero las pruebas y verlas fallar: `test/unit/plan/buildPlan.test.ts`, `test/unit/plan/editPlan.test.ts`, `test/unit/plan/planPdf.test.ts`, `test/unit/plan/referralFor.test.ts`, `test/unit/plan/reminderDates.test.ts`, `test/unit/plan/selectTemplates.test.ts` | T-HU023-01…07 | — |
+| `TA-HU023-02` | ☑ | Migración y RLS: `<ts>_create_reminders.sql`: tabla `reminders` con RLS del paciente | §4 Datos | TA-HU023-01 |
+| `TA-HU023-03` | ☑ | Implementar en `shared/utils/plan.ts`: `selectTemplates`, `buildPlan`, `referralFor`, `reminderDates` | §4 Lógica | TA-HU023-02 |
+| `TA-HU023-04` | ☑ | Endpoints: `GET /api/assessments/:id/plan` · `PATCH /api/assessments/:id/plan` · `PATCH /api/reminders/:id` | §4 API | TA-HU023-03 |
+| `TA-HU023-05` | ☑ | Interfaz: `components/results/PlanTimeline.vue`. Textos en `es` y `en` (`results.plan.*`). | §4 Interfaz, §4 i18n | TA-HU023-04 |
+| `TA-HU023-06` | ☑ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU023-01…07 | TA-HU023-05 |
 
 #### HU010 · Configurar reglas de puntaje, alertas y plantillas de recomendación · P1
 

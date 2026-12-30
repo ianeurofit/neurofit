@@ -1,4 +1,4 @@
-import type { AlertLevel } from '../types/assessment'
+import type { AlertLevel, AlertRule, QuestionDirection } from '../types/assessment'
 
 // HU022: the scoring model is one document (docs/modelo-test-1.json). Weights, thresholds,
 // areas and alerts live there, so a new model is a new document and no code change.
@@ -28,6 +28,10 @@ export interface ScoringModel {
   alerts: ModelAlert[]
   /** Lowest overall level when any alert is raised. */
   alertFloor: AlertLevel
+  /** HU010: directions that replace the question's own. */
+  directions: Record<string, QuestionDirection>
+  /** HU010: alert rules per question, added to those of alert_rules. */
+  rules: AlertRule[]
 }
 
 const LEVEL_NAMES: Record<string, AlertLevel> = { verde: 'green', amarillo: 'yellow', naranja: 'orange', rojo: 'red' }
@@ -75,7 +79,10 @@ export function parseScoringModel(document: unknown): ScoringModel {
     answerValues[code] = 'any_selected_except' in value ? { anySelectedExcept: value.any_selected_except } : { values: value as Record<string, number> }
   }
 
+  const rules = Object.entries<Omit<AlertRule, 'code' | 'active'>>(doc.question_rules ?? {})
+    .map(([code, rule]) => ({ code: `Q_${code}`, active: true, ...rule }))
+
   if (errors.length) throw new Error(`Invalid scoring model:\n${errors.join('\n')}`)
 
-  return { version: doc.model_version, preliminary: doc.preliminary, minCompleteness, areas, weights, thresholds, overallThresholds, answerValues, alerts, alertFloor: alertFloor! }
+  return { version: doc.model_version, preliminary: doc.preliminary, minCompleteness, areas, weights, thresholds, overallThresholds, answerValues, alerts, alertFloor: alertFloor!, directions: doc.directions ?? {}, rules }
 }
