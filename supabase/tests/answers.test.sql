@@ -2,7 +2,7 @@
 -- (T-HU014-05); every change keeps the previous version in answer_history.
 begin;
 
-select plan(20);
+select plan(21);
 
 select has_table('public', 'answers', 'answers exists');
 select has_table('public', 'answer_history', 'answer_history exists');
@@ -27,6 +27,8 @@ insert into public.test_sections (id, test_id, code, title, domain, position) va
 insert into public.questions (id, test_id, section_id, code, prompt, type, position) values
   ('82000000-0000-0000-0000-000000000001', '80000000-0000-0000-0000-000000000014', '81000000-0000-0000-0000-000000000014', 'MEM_001', '{"es":"¿Olvidas?"}', 'single_choice', 1),
   ('82000000-0000-0000-0000-000000000002', '80000000-0000-0000-0000-000000000014', '81000000-0000-0000-0000-000000000014', 'MEM_002', '{"es":"¿Cuéntanos?"}', 'open_text', 2);
+insert into public.questions (id, test_id, section_id, code, prompt, type, position, active)
+  values ('82000000-0000-0000-0000-000000000025', '80000000-0000-0000-0000-000000000014', '81000000-0000-0000-0000-000000000014', 'SUB_001', '{"es":"SUB"}', 'single_choice', 3, true);
 update public.tests set status = 'published' where id = '80000000-0000-0000-0000-000000000014';
 insert into public.consents (id, patient_id, version) values
   ('83000000-0000-0000-0000-0000000000a1', 'c0000000-0000-0000-0000-0000000014a1', '1.0.0'),
@@ -124,6 +126,17 @@ select throws_ok(
   $$insert into public.answers (assessment_id, question_id, value, state, source) values ('84000000-0000-0000-0000-0000000000a1', '82000000-0000-0000-0000-000000000002', '{"v":"tarde"}', 'answered', 'form')$$,
   '42501', null, 'no new answer in a completed assessment'
 );
+
+-- T-HU025-03: an evaluator who is not assigned reads no SUB answers (nor any other).
+reset role;
+select set_config('request.jwt.claims', '', true);
+insert into auth.users (id, email) values ('a0000000-0000-0000-0000-0000000025e9', 'evaluator-out25@test.local');
+update public.profiles set role = 'evaluator' where id = 'a0000000-0000-0000-0000-0000000025e9';
+insert into public.answers (assessment_id, question_id, value, state, source)
+  values ('84000000-0000-0000-0000-0000000000b1', '82000000-0000-0000-0000-000000000025', '{"v":"yes"}', 'answered', 'form');
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"a0000000-0000-0000-0000-0000000025e9","role":"authenticated"}', true);
+select is((select count(*)::int from public.answers where question_id = '82000000-0000-0000-0000-000000000025'), 0, 'T-HU025-03 a not assigned evaluator reads 0 SUB answers');
 
 select * from finish();
 rollback;

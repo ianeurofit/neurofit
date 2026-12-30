@@ -118,7 +118,9 @@
       "scale_options": "Scale options",
       "scoring_models": "Scoring models",
       "alert_rules": "Alert rules",
-      "recommendation_templates": "Recommendation templates"
+      "recommendation_templates": "Recommendation templates",
+      "ai_settings": "AI settings",
+      "ai_provider_keys": "AI keys"
     },
     "system": "System",
     "empty": "No changes have been recorded yet.",
@@ -153,7 +155,8 @@
       "submit": "Sign in",
       "subtitle": "Access your brain health dashboard.",
       "title": "Sign in",
-      "welcome": "Welcome, {name}"
+      "welcome": "Welcome, {name}",
+      "noticeDeleted": "Your account and data were deleted."
     },
     "register": {
       "backToLogin": "Back to sign in",
@@ -383,7 +386,8 @@
       "roadmap": "Road Map",
       "tests": "Assessment management",
       "users": "Users",
-      "templates": "Templates"
+      "templates": "Templates",
+      "ai": "AI settings"
     },
     "newUser": {
       "activeAccount": "Active account",
@@ -511,7 +515,8 @@
       "testQuestions": "Test questions",
       "evaluation": "Your assessment",
       "scoring": "Scoring and alerts",
-      "templates": "Plan templates"
+      "templates": "Plan templates",
+      "aiSettings": "AI settings"
     },
     "user": {
       "comingSoon": "Available very soon.",
@@ -2014,6 +2019,86 @@
       "invalid_template": "Fill in the factor, the horizon and the texts in both languages.",
       "approved_exists": "There is already an approved template for that factor and horizon.",
       "unknown": "We could not save the template."
+    }
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "Download a copy of your answers and results, or delete your account and data.",
+    "export": "Download my data",
+    "delete": {
+      "open": "Delete my data",
+      "warning": "Your account will be deleted right now. This cannot be undone.",
+      "kept": "Your profile, consents, texts, notes and reminders are erased. The options you picked and the scores are kept with no link to you, for statistics.",
+      "understood": "I understand I will not be able to recover my account or results",
+      "confirm": "Delete permanently",
+      "cancel": "Cancel",
+      "error": "We could not delete the account. Try again or contact us."
+    },
+    "aiProvider": {
+      "title": "Artificial intelligence provider",
+      "provider": "Today no external artificial intelligence provider receives your data. Before one is turned on, it will be named here.",
+      "data": "It receives only what the conversation needs, without your name, email, phone or ID number.",
+      "retention": "Its retention policy will be published in this section along with its name.",
+      "activeProvider": "The assistant uses {provider}.",
+      "activeRetention": "The provider keeps conversation data for up to {days} days."
+    }
+  },
+  "ai": {
+    "settings": {
+      "title": "AI settings",
+      "intro": "Choose which provider answers in the conversation. Changes apply on the next turn.",
+      "loading": "Loading…",
+      "loadError": "The configuration could not be read",
+      "provider": "Provider",
+      "model": "Model",
+      "modelHelp": "The models of the chosen provider.",
+      "region": "Processing region",
+      "regions": {
+        "global": "Global",
+        "us": "United States"
+      },
+      "retention": "Retention days",
+      "retentionHelp": "What the privacy policy states; it must match the provider contract.",
+      "active": "Assistant turned on",
+      "save": "Save",
+      "saved": "Configuration saved",
+      "saveError": "It could not be saved. Try again.",
+      "test": "Test connection",
+      "testOk": "Connection works",
+      "missingKey": {
+        "title": "The API key is missing",
+        "text": "Paste this provider's key below to test the connection and turn on the assistant."
+      },
+      "errors": {
+        "unknown_provider": "Choose a provider from the list.",
+        "invalid_model": "Choose the model.",
+        "invalid_region": "Choose a region.",
+        "invalid_retention": "Days must be a number from 0 to 3650.",
+        "invalid_active": "Say whether the assistant is on."
+      },
+      "reasons": {
+        "missing_key": "The API key is missing.",
+        "invalid_settings": "Check the fields.",
+        "invalid_key": "The provider rejected the key.",
+        "forbidden": "The key has no access to this model.",
+        "unknown_model": "The provider does not know that model.",
+        "bad_request": "The provider rejected the request: check model, region or credits.",
+        "rate_limited": "The provider is limiting requests. Wait a moment.",
+        "unreachable": "The provider could not be reached.",
+        "provider_error": "The provider returned an error."
+      },
+      "modelSearch": "Search model…",
+      "key": {
+        "label": "API key",
+        "save": "Save key",
+        "remove": "Remove key",
+        "saved": "Key saved",
+        "removed": "Key removed",
+        "help": "Paste it here. It is stored encrypted and never shown again.",
+        "stored": "A key ending in {hint} is stored. Paste another one to replace it.",
+        "fromServer": "The key set on the server is used. One pasted here takes priority.",
+        "invalid": "That key does not look valid: check it is complete and has no spaces."
+      }
     }
   }
 }

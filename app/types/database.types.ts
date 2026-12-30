@@ -117,14 +117,14 @@ isOneToOne: false
                   ]
                 },"assessments": {
                   Row: {
-                    "completed_at": string | null,"consent_id": string | null,"created_at": string,"evaluator_id": string | null,"id": string,"mode": Database["public"]['Enums']["assessment_mode"],"patient_id": string,"started_at": string | null,"status": Database["public"]['Enums']["assessment_status"],"test_id": string,"test_version": number,"updated_at": string
+                    "completed_at": string | null,"consent_id": string | null,"created_at": string,"evaluator_id": string | null,"id": string,"mode": Database["public"]['Enums']["assessment_mode"],"patient_id": string | null,"started_at": string | null,"status": Database["public"]['Enums']["assessment_status"],"test_id": string,"test_version": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
                     "completed_at"?: string | null,"consent_id"?: string | null,"created_at"?: string,"evaluator_id"?: string | null,"id"?: string,"mode"?: Database["public"]['Enums']["assessment_mode"],"patient_id": string,"started_at"?: string | null,"status"?: Database["public"]['Enums']["assessment_status"],"test_id": string,"test_version": number,"updated_at"?: string
                   }
                   Update: {
-                    "completed_at"?: string | null,"consent_id"?: string | null,"created_at"?: string,"evaluator_id"?: string | null,"id"?: string,"mode"?: Database["public"]['Enums']["assessment_mode"],"patient_id"?: string,"started_at"?: string | null,"status"?: Database["public"]['Enums']["assessment_status"],"test_id"?: string,"test_version"?: number,"updated_at"?: string
+                    "completed_at"?: string | null,"consent_id"?: string | null,"created_at"?: string,"evaluator_id"?: string | null,"id"?: string,"mode"?: Database["public"]['Enums']["assessment_mode"],"patient_id"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["assessment_status"],"test_id"?: string,"test_version"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -319,7 +319,25 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },scoring_models: {
+                },ai_provider_keys: {
+        Row: { hint: string, id: string, provider: string, updated_at: string, updated_by: string | null }
+        ComputedFields: never
+        Insert: { hint: string, id?: string, provider: string, updated_at?: string, updated_by?: string | null }
+        Update: { hint?: string, id?: string, provider?: string, updated_at?: string, updated_by?: string | null }
+        Relationships: []
+      },ai_settings: {
+        Row: { active: boolean, id: string, model: string, provider: string, region: string, retention_days: number, singleton: boolean, updated_at: string, updated_by: string | null }
+        ComputedFields: never
+        Insert: { active?: boolean, id?: string, model: string, provider: string, region: string, retention_days: number, singleton?: boolean, updated_at?: string, updated_by?: string | null }
+        Update: { active?: boolean, id?: string, model?: string, provider?: string, region?: string, retention_days?: number, singleton?: boolean, updated_at?: string, updated_by?: string | null }
+        Relationships: []
+      },data_requests: {
+        Row: { completed_at: string | null, id: string, kind: string, patient_id: string | null, requested_at: string, status: string }
+        ComputedFields: never
+        Insert: { completed_at?: string | null, id?: string, kind: string, patient_id?: string | null, requested_at?: string, status?: string }
+        Update: { completed_at?: string | null, id?: string, kind?: string, patient_id?: string | null, requested_at?: string, status?: string }
+        Relationships: []
+      },scoring_models: {
         Row: { created_at: string, document: NonNullable<Json>, id: string, published_at: string | null, status: string, test_code: string, updated_at: string, version: string | null }
         ComputedFields: never
         Insert: { created_at?: string, document: NonNullable<Json>, id?: string, published_at?: string | null, status?: string, test_code: string, updated_at?: string, version?: string | null }
@@ -517,6 +535,10 @@ isOneToOne: false
                 }
           }
           Functions: {
+      "set_ai_key": { Args: { "p_provider": string, "p_secret": string }, Returns: undefined },
+      "delete_ai_key": { Args: { "p_provider": string }, Returns: undefined },
+      "read_ai_keys": { Args: never, Returns: { "provider": string, "secret": string }[] },
+      "anonymize_patient": { Args: { "patient": string }, Returns: undefined },
             "create_test_version":
 { Args: { "tree": Json }; Returns: string
                            },

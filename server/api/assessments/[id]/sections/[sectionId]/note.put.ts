@@ -27,7 +27,7 @@ export default defineEventHandler(async (event) => {
       async loadAssessment(id) {
         const { data, error } = await admin.from('assessments').select('id, patient_id, test_id').eq('id', id).maybeSingle()
         if (error) throw failed()
-        return data
+        return data?.patient_id ? { ...data, patient_id: data.patient_id } : null
       },
       async loadAssignments(evaluatorId) {
         const { data, error } = await client.from('evaluator_patients').select('evaluator_id, patient_id').eq('evaluator_id', evaluatorId)

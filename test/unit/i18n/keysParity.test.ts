@@ -85,3 +85,12 @@ describe('i18n: Spanish and English share the same keys', () => {
     }
   })
 })
+
+describe('i18n: privacy', () => {
+  it('T-HU025-05 names the AI provider section in both languages', () => {
+    for (const key of ['title', 'provider', 'data', 'retention']) {
+      expect(es).toContain(`privacy.aiProvider.${key}`)
+      expect(en).toContain(`privacy.aiProvider.${key}`)
+    }
+  })
+})

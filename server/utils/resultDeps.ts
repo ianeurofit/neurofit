@@ -35,7 +35,7 @@ export async function resultDeps(event: H3Event): Promise<ResultDeps> {
     async loadAssessment(id) {
       const { data, error } = await user.from('assessments').select('status, test_id, patient_id').eq('id', id).maybeSingle()
       if (error) fail()
-      if (!data) return null
+      if (!data?.patient_id) return null
       const test = await admin.from('tests').select('code').eq('id', data.test_id).single()
       if (test.error) fail()
       testCode = test.data!.code

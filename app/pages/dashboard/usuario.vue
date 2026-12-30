@@ -73,6 +73,9 @@ const dimensions = [
     <!-- HU002: the consent in force and the versions accepted. -->
     <AssessmentConsentPanel />
 
+    <!-- HU025: download or delete my data. -->
+    <PrivacyMyData />
+
     <section class="rounded-2xl border border-neutral-200 bg-white p-6 dark:border-white/10 dark:bg-ink-900">
       <h3 class="font-bold">
         {{ t('dashboard.user.myData') }}

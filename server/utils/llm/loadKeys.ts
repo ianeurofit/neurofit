@@ -1,0 +1,18 @@
+import type { H3Event } from 'h3'
+import { withStoredKeys } from './keys'
+import type { Database } from '~~/app/types/database.types'
+import { serverSupabaseServiceRole } from '#supabase/server'
+
+/** The environment an adapter is built with. Server only: it holds the keys in clear. */
+export async function loadAiEnv(event: H3Event) {
+  const { data, error } = await serverSupabaseServiceRole<Database>(event).rpc('read_ai_keys')
+  if (error) throw createError({ statusCode: 500, statusMessage: 'No se pudieron leer las claves de IA' })
+  return withStoredKeys(process.env, data)
+}
+
+/** For the section: which providers have a typed key and how each one ends. */
+export async function loadKeyHints(event: H3Event): Promise<Record<string, string>> {
+  const { data, error } = await serverSupabaseServiceRole<Database>(event).from('ai_provider_keys').select('provider, hint')
+  if (error) throw createError({ statusCode: 500, statusMessage: 'No se pudieron leer las claves de IA' })
+  return Object.fromEntries(data.map(row => [row.provider, row.hint]))
+}

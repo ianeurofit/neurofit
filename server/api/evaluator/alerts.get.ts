@@ -17,7 +17,9 @@ export default defineEventHandler(async (event): Promise<{ alerts: EvaluatorAler
     .order('generated_at', { ascending: false }).limit(500)
   if (error) throw createError({ statusCode: 500, statusMessage: 'No se pudieron leer las alertas' })
 
-  const patientIds = [...new Set(data.map(row => row.assessment.patient_id))]
+  // HU025: anonymised assessments have nobody to alert about.
+  const rows = data.flatMap(row => (row.assessment.patient_id ? [{ ...row, patientId: row.assessment.patient_id }] : []))
+  const patientIds = [...new Set(rows.map(row => row.patientId))]
   const profiles = patientIds.length
     ? await serverSupabaseServiceRole<Database>(event).from('profiles').select('id, full_name').in('id', patientIds)
     : { data: [], error: null }
@@ -25,11 +27,11 @@ export default defineEventHandler(async (event): Promise<{ alerts: EvaluatorAler
   const names = new Map(profiles.data.map(profile => [profile.id, profile.full_name]))
 
   return {
-    alerts: listAlerts(data.map(row => ({
+    alerts: listAlerts(rows.map(row => ({
       assessment_id: row.assessment_id,
       generated_at: row.generated_at,
       findings: row.findings as AlertRow['findings'],
-      patientName: names.get(row.assessment.patient_id) ?? null,
+      patientName: names.get(row.patientId) ?? null,
     }))),
   }
 })

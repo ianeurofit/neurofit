@@ -581,13 +581,13 @@ Spec: [HU025-spec.md](HU025-spec.md) · Depende de: [HU014](HU014-spec.md) · 5 
 
 | Tarea | | Descripción | Cubre | Tras |
 |---|---|---|---|---|
-| `TA-HU025-01` | ☐ | Escribir primero las pruebas y verlas fallar: `test/unit/i18n/keysParity.test.ts`, `test/unit/privacy/anonymize.test.ts`, `test/unit/privacy/buildExport.test.ts`, `test/unit/privacy/redactForLLM.test.ts` | T-HU025-01…02, T-HU025-04…05 | — |
-| `TA-HU025-02` | ☐ | Migración y RLS: `<ts>_create_data_requests.sql`: tabla `data_requests` con RLS del paciente; escribir las pruebas pgTAP primero | T-HU025-03 | TA-HU025-01 |
-| `TA-HU025-03` | ☐ | Implementar en `shared/utils/privacy.ts`: `redactForLLM`, `buildExport` | §4 Lógica | TA-HU025-02 |
-| `TA-HU025-04` | ☐ | Implementar en `server/utils/privacy.ts`: `anonymizePatient` | §4 Lógica | TA-HU025-03 |
-| `TA-HU025-05` | ☐ | Endpoints: `GET /api/me/export` · `POST /api/me/delete-request` | §4 API | TA-HU025-04 |
-| `TA-HU025-06` | ☐ | Interfaz: Sección "Mis datos" en el perfil del paciente. Textos en `es` y `en` (`privacy.*`). | §4 Interfaz, §4 i18n | TA-HU025-05 |
-| `TA-HU025-07` | ☐ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU025-01…05 | TA-HU025-06 |
+| `TA-HU025-01` | ☑ | Escribir primero las pruebas y verlas fallar: `test/unit/i18n/keysParity.test.ts`, `test/unit/privacy/anonymize.test.ts`, `test/unit/privacy/buildExport.test.ts`, `test/unit/privacy/redactForLLM.test.ts` | T-HU025-01…02, T-HU025-04…05 | — |
+| `TA-HU025-02` | ☑ | Migración y RLS: `<ts>_create_data_requests.sql`: tabla `data_requests` con RLS del paciente; escribir las pruebas pgTAP primero | T-HU025-03 | TA-HU025-01 |
+| `TA-HU025-03` | ☑ | Implementar en `shared/utils/privacy.ts`: `redactForLLM`, `buildExport` | §4 Lógica | TA-HU025-02 |
+| `TA-HU025-04` | ☑ | Implementar en `server/utils/privacy.ts`: `anonymizePatient` | §4 Lógica | TA-HU025-03 |
+| `TA-HU025-05` | ☑ | Endpoints: `GET /api/me/export` · `POST /api/me/delete-request` | §4 API | TA-HU025-04 |
+| `TA-HU025-06` | ☑ | Interfaz: Sección "Mis datos" en el perfil del paciente. Textos en `es` y `en` (`privacy.*`). | §4 Interfaz, §4 i18n | TA-HU025-05 |
+| `TA-HU025-07` | ☑ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU025-01…05 | TA-HU025-06 |
 
 #### HU045 · Configurar el proveedor de IA · P0
 
@@ -595,12 +595,12 @@ Spec: [HU045-spec.md](HU045-spec.md) · Depende de: [HU001](HU001-spec.md), [HU0
 
 | Tarea | | Descripción | Cubre | Tras |
 |---|---|---|---|---|
-| `TA-HU045-01` | ☐ | Escribir primero las pruebas y verlas fallar | T-HU045-01…08 | — |
-| `TA-HU045-02` | ☐ | Migración y RLS: `<ts>_create_ai_settings.sql` | §4 Datos | TA-HU045-01 |
-| `TA-HU045-03` | ☐ | Implementar `shared/utils/aiSettings.ts`, `createLlmClient` y el primer adaptador | §4 Lógica | TA-HU045-02 |
-| `TA-HU045-04` | ☐ | Endpoints: `GET` · `PUT /api/admin/ai-settings` · `POST /api/admin/ai-settings/test` | §4 API | TA-HU045-03 |
-| `TA-HU045-05` | ☐ | Interfaz: `pages/dashboard/ia.vue` y proveedor en `/politicas` (`ai.settings.*`) | §4 Interfaz, §4 i18n | TA-HU045-04 |
-| `TA-HU045-06` | ☐ | Cierre: pruebas, lint y typecheck en verde; spec a **Implementada** | T-HU045-01…08 | TA-HU045-05 |
+| `TA-HU045-01` | ☑ | Escribir primero las pruebas y verlas fallar | T-HU045-01…08 | — |
+| `TA-HU045-02` | ☑ | Migración y RLS: `<ts>_create_ai_settings.sql` | §4 Datos | TA-HU045-01 |
+| `TA-HU045-03` | ☑ | Implementar `shared/utils/aiSettings.ts`, `createLlmClient` y el primer adaptador | §4 Lógica | TA-HU045-02 |
+| `TA-HU045-04` | ☑ | Endpoints: `GET` · `PUT /api/admin/ai-settings` · `POST /api/admin/ai-settings/test` | §4 API | TA-HU045-03 |
+| `TA-HU045-05` | ☑ | Interfaz: `pages/dashboard/ia.vue` y proveedor en `/politicas` (`ai.settings.*`) | §4 Interfaz, §4 i18n | TA-HU045-04 |
+| `TA-HU045-06` | ☑ | Cierre: pruebas, lint y typecheck en verde; spec a **Implementada** | T-HU045-01…08 | TA-HU045-05 |
 
 #### HU016 · Slot-filling con function calling y salidas estructuradas · P0
 
