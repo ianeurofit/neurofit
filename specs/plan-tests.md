@@ -608,11 +608,11 @@ Spec: [HU016-spec.md](HU016-spec.md) · Depende de: [HU013](HU013-spec.md), [HU0
 
 | Tarea | | Descripción | Cubre | Tras |
 |---|---|---|---|---|
-| `TA-HU016-01` | ☐ | Escribir primero las pruebas y verlas fallar: `test/unit/llm/conversationState.test.ts`, `test/unit/llm/decideSave.test.ts`, `test/unit/llm/runTool.test.ts`, `test/unit/llm/tools.test.ts`, `test/unit/repo/serviceRoleBoundary.test.ts` | T-HU016-01…10 | — |
-| `TA-HU016-02` | ☐ | Migración y RLS: `<ts>_create_extraction_events.sql` con RLS (solo `service_role` escribe) | §4 Datos | TA-HU016-01 |
-| `TA-HU016-03` | ☐ | Implementar en `server/utils/llm/tools/index.ts`: `TOOLS`, `runTool` | §4 Lógica | TA-HU016-02 |
-| `TA-HU016-04` | ☐ | Implementar en `server/utils/llm/tools/saveAnswer.ts`: `decideSave` | §4 Lógica | TA-HU016-03 |
-| `TA-HU016-05` | ☐ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU016-01…10 | TA-HU016-04 |
+| `TA-HU016-01` | ☑ | Escribir primero las pruebas y verlas fallar: `test/unit/llm/conversationState.test.ts`, `test/unit/llm/decideSave.test.ts`, `test/unit/llm/runTool.test.ts`, `test/unit/llm/tools.test.ts`, `test/unit/repo/serviceRoleBoundary.test.ts` | T-HU016-01…10 | — |
+| `TA-HU016-02` | ☑ | Migración y RLS: `<ts>_create_extraction_events.sql` con RLS (solo `service_role` escribe) | §4 Datos | TA-HU016-01 |
+| `TA-HU016-03` | ☑ | Implementar en `server/utils/llm/tools/index.ts`: `TOOLS`, `runTool` | §4 Lógica | TA-HU016-02 |
+| `TA-HU016-04` | ☑ | Implementar en `server/utils/llm/tools/saveAnswer.ts`: `decideSave` | §4 Lógica | TA-HU016-03 |
+| `TA-HU016-05` | ☑ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU016-01…10 | TA-HU016-04 |
 
 #### HU019 · Seguridad y límites clínicos del asistente · P0
 

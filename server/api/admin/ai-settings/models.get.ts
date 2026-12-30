@@ -1,4 +1,4 @@
-import { loadAiEnv } from '../../../utils/llm/loadKeys'
+import { loadAiEnv } from '../../../utils/aiDeps'
 import { listModels } from '../../../utils/llm/models'
 import { requireRole } from '../../../utils/requireRole'
 

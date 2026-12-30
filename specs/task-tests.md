@@ -606,16 +606,16 @@ Spec: [HU045-spec.md](HU045-spec.md) · Requiere: HU001, HU024, TK-S3-01 · Lóg
 
 Spec: [HU016-spec.md](HU016-spec.md) · Requiere: HU013, HU014 · Lógica en: `server/utils/llm/tools/index.ts`, `server/utils/llm/tools/saveAnswer.ts`
 
-- [ ] **TK-HU016-01** · Migración: `<ts>_create_extraction_events.sql` con RLS (solo `service_role` escribe). Regenerar `database.types.ts`
-- [ ] **TK-HU016-02** · Escribir la prueba unit en `test/unit/llm/tools.test.ts` y la lógica mínima hasta verde: nombres de `TOOLS` y llamada a `delete_answer` → los 6 nombres; `unknown_tool` · Tests: T-HU016-01
-- [ ] **TK-HU016-03** · Escribir la prueba unit en `test/unit/llm/decideSave.test.ts` y la lógica mínima hasta verde: confianza 0,9 con valor válido → 'save'; confianza 0,6 → 'confirm' · Tests: T-HU016-02…03
-- [ ] **TK-HU016-04** · Escribir la prueba unit en `test/unit/llm/decideSave.test.ts` y la lógica mínima hasta verde: valor 7 en una F5 → `{ reject: 'unknown_option' }` · Tests: T-HU016-04
-- [ ] **TK-HU016-05** · Escribir la prueba unit en `test/unit/llm/runTool.test.ts` y la lógica mínima hasta verde: tercer argumento inválido en el mismo turno → deja de reintentar y responde al paciente · Tests: T-HU016-05
-- [ ] **TK-HU016-06** · Escribir la prueba unit en `test/unit/repo/serviceRoleBoundary.test.ts` y la lógica mínima hasta verde: imports de `server/utils/llm` → no expone el cliente fuera de `tools/` · Tests: T-HU016-06
-- [ ] **TK-HU016-07** · Escribir la prueba unit en `test/unit/llm/runTool.test.ts` y la lógica mínima hasta verde: save_answer exitoso → crea `extraction_events` con `action: saved`; corrección de SLP_001 de 5 a 6 → upsert con 6 y evento `updated` · Tests: T-HU016-07…08
-- [ ] **TK-HU016-08** · Escribir la prueba unit en `test/unit/llm/runTool.test.ts` y la lógica mínima hasta verde: finish_assessment con 2 pendientes → `pending_required` · Tests: T-HU016-09
-- [ ] **TK-HU016-09** · Escribir la prueba unit en `test/unit/llm/conversationState.test.ts` y la lógica mínima hasta verde: serializar y restaurar el estado → objeto idéntico · Tests: T-HU016-10
-- [ ] **TK-HU016-10** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU016-01…10
+- [x] **TK-HU016-01** · Migración: `<ts>_create_extraction_events.sql` con `conversations`, `messages` y `extraction_events` y RLS, y pgTAP `supabase/tests/conversations.test.sql`. *(2026-12-30: `20261230190000_create_extraction_events.sql`, aplicada solo en local)* Regenerar `database.types.ts`
+- [x] **TK-HU016-02** · Escribir la prueba unit en `test/unit/llm/tools.test.ts` y la lógica mínima hasta verde: nombres de `TOOLS` y llamada a `delete_answer` → los 6 nombres; `unknown_tool` · Tests: T-HU016-01
+- [x] **TK-HU016-03** · Escribir la prueba unit en `test/unit/llm/decideSave.test.ts` y la lógica mínima hasta verde: confianza 0,9 con valor válido → 'save'; confianza 0,6 → 'confirm' · Tests: T-HU016-02…03
+- [x] **TK-HU016-04** · Escribir la prueba unit en `test/unit/llm/decideSave.test.ts` y la lógica mínima hasta verde: valor 7 en una F5 → `{ reject: 'unknown_option' }` · Tests: T-HU016-04
+- [x] **TK-HU016-05** · Escribir la prueba unit en `test/unit/llm/runTool.test.ts` y la lógica mínima hasta verde: tercer argumento inválido en el mismo turno → deja de reintentar y responde al paciente · Tests: T-HU016-05
+- [x] **TK-HU016-06** · Escribir la prueba unit en `test/unit/repo/serviceRoleBoundary.test.ts` y la lógica mínima hasta verde: imports de `server/utils/llm` → no expone el cliente fuera de `tools/` · Tests: T-HU016-06
+- [x] **TK-HU016-07** · Escribir la prueba unit en `test/unit/llm/runTool.test.ts` y la lógica mínima hasta verde: save_answer exitoso → crea `extraction_events` con `action: saved`; corrección de SLP_001 de 5 a 6 → upsert con 6 y evento `updated` · Tests: T-HU016-07…08
+- [x] **TK-HU016-08** · Escribir la prueba unit en `test/unit/llm/runTool.test.ts` y la lógica mínima hasta verde: finish_assessment con 2 pendientes → `pending_required` · Tests: T-HU016-09
+- [x] **TK-HU016-09** · Escribir la prueba unit en `test/unit/llm/conversationState.test.ts` y la lógica mínima hasta verde: serializar y restaurar el estado → objeto idéntico · Tests: T-HU016-10
+- [x] **TK-HU016-10** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU016-01…10
 
 ### HU019 · Seguridad y límites clínicos del asistente · P0
 

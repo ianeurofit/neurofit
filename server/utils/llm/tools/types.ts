@@ -1,0 +1,49 @@
+import type { AnswerInsert } from '../../answers'
+import type { SaveQuestion } from '../../saveAnswer'
+import type { ConversationState } from '../conversationState'
+import type { AssessmentStatus, AnswerState, AnswerValue, Condition } from '../../../../shared/types/assessment'
+
+export type ToolQuestion = Pick<SaveQuestion, 'id' | 'code' | 'type' | 'config' | 'options' | 'required' | 'allows_decline'> & { dependsOn: Condition | null }
+
+export interface StoredAnswer { questionCode: string, value: AnswerValue | null, state: AnswerState, needsConfirmation: boolean }
+
+export type ExtractionAction = 'saved' | 'updated' | 'needs_confirmation' | 'not_answered' | 'rejected' | 'escalated' | 'finished' | 'finish_rejected'
+
+export interface ToolEvent {
+  assessmentId: string
+  messageId: string
+  questionId: string | null
+  action: ExtractionAction
+  payload: Record<string, unknown>
+}
+
+/** What the tools may do with the database, always inside one assessment. */
+export interface ToolRepo {
+  assessment: () => Promise<{ status: AssessmentStatus }>
+  /** The active questions of the version of the assessment, in order. */
+  questions: () => Promise<ToolQuestion[]>
+  answers: () => Promise<StoredAnswer[]>
+  upsertAnswer: (row: AnswerInsert) => Promise<void>
+  flagAnswer: (questionId: string) => Promise<void>
+  addEvent: (event: ToolEvent) => Promise<void>
+  /** Completes the assessment and generates its results. */
+  finish: () => Promise<void>
+}
+
+/**
+ * The assessment, the message and the author come from the session on the server, never from
+ * the model.
+ */
+export interface ToolContext {
+  assessmentId: string
+  /** The message of the patient this turn answers. */
+  messageId: string
+  answeredBy: string
+  threshold?: number
+  /** Updated by each call; the caller stores it. */
+  state: ConversationState
+  repo: ToolRepo
+}
+
+/** What goes back to the model. `stop`: no more tool calls in this turn, answer the patient. */
+export type ToolResult = { ok: boolean, error?: string, stop?: boolean, retriesLeft?: number } & Record<string, unknown>

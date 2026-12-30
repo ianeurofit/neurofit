@@ -1,5 +1,5 @@
 import { createLlmClient } from '../../../utils/llm/client'
-import { loadAiEnv } from '../../../utils/llm/loadKeys'
+import { loadAiEnv } from '../../../utils/aiDeps'
 import { testConnection } from '../../../utils/llm/testConnection'
 import { LlmError } from '../../../utils/llm/types'
 import { requireRole } from '../../../utils/requireRole'

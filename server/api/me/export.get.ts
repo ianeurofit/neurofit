@@ -24,13 +24,15 @@ export default defineEventHandler(async (event) => {
   if (profile.error || consents.error || assessments.error || reminders.error) fail()
 
   const ids = assessments.data!.map(row => row.id)
-  const [answers, results] = await Promise.all([
+  const [answers, results, messages] = await Promise.all([
     readAll((from, to) => client.from('answers').select('assessment_id, question_id, value, state, source, evidence, answered_at')
       .in('assessment_id', ids).order('id').range(from, to)),
     readAll((from, to) => client.from('assessment_results').select('assessment_id, generated_at, alert_level, completeness, model_version, brain_index, findings, recommendation_plan')
       .in('assessment_id', ids).order('id').range(from, to)),
+    readAll((from, to) => client.from('messages').select('role, content, created_at, conversation:conversations!inner(assessment_id)')
+      .in('conversation.assessment_id', ids).neq('role', 'tool').order('created_at').order('id').range(from, to)),
   ])
-  if (!answers || !results) return fail()
+  if (!answers || !results || !messages) return fail()
 
   // The questionnaire is only readable with the service role; only the asked codes are sent.
   const admin = serverSupabaseServiceRole<Database>(event)
@@ -51,6 +53,7 @@ export default defineEventHandler(async (event) => {
       return { ...row, findings: { areas: areas.map(area => ({ ...area, evidence: [] })), alerts }, recommendation_plan: plan ? ownPlan : null }
     }),
     reminders: reminders.data!,
+    messages: messages.map(({ conversation, ...row }) => ({ ...row, assessment_id: conversation.assessment_id })),
   })
 
   setHeader(event, 'content-disposition', 'attachment; filename="neurofit-mis-datos.json"')
