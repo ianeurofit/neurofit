@@ -1,6 +1,7 @@
 import type { AnswerInsert } from '../../answers'
 import type { SaveQuestion } from '../../saveAnswer'
 import type { ConversationState } from '../conversationState'
+import type { CrisisReason } from '../../../../shared/utils/safety'
 import type { AssessmentStatus, AnswerState, AnswerValue, Condition } from '../../../../shared/types/assessment'
 
 export type ToolQuestion = Pick<SaveQuestion, 'id' | 'code' | 'type' | 'config' | 'options' | 'required' | 'allows_decline'> & { dependsOn: Condition | null }
@@ -8,6 +9,8 @@ export type ToolQuestion = Pick<SaveQuestion, 'id' | 'code' | 'type' | 'config' 
 export interface StoredAnswer { questionCode: string, value: AnswerValue | null, state: AnswerState, needsConfirmation: boolean }
 
 export type ExtractionAction = 'saved' | 'updated' | 'needs_confirmation' | 'not_answered' | 'rejected' | 'escalated' | 'finished' | 'finish_rejected'
+
+export interface SafetyEvent { assessmentId: string, messageId: string, reason: CrisisReason }
 
 export interface ToolEvent {
   assessmentId: string
@@ -26,6 +29,8 @@ export interface ToolRepo {
   upsertAnswer: (row: AnswerInsert) => Promise<void>
   flagAnswer: (questionId: string) => Promise<void>
   addEvent: (event: ToolEvent) => Promise<void>
+  /** HU019: the same message and reason are stored once. */
+  addSafetyEvent: (event: SafetyEvent) => Promise<void>
   /** Completes the assessment and generates its results. */
   finish: () => Promise<void>
 }

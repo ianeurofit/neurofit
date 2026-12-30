@@ -82,6 +82,13 @@ export function createToolRepo(event: H3Event, assessmentId: string): ToolRepo {
       })
       if (error) fail('event')
     },
+    async addSafetyEvent(row) {
+      const { error } = await admin.from('safety_events').upsert(
+        { assessment_id: row.assessmentId, message_id: row.messageId, reason: row.reason },
+        { onConflict: 'message_id,reason', ignoreDuplicates: true },
+      )
+      if (error) fail('safety_event')
+    },
     // As `POST /api/assessments/:id/complete` does.
     async finish() {
       const view = await loadAssessmentView({ user: admin, admin }, assessmentId)

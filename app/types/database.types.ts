@@ -511,6 +511,38 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"safety_events": {
+                  Row: {
+                    "assessment_id": string,"created_at": string,"id": string,"message_id": string | null,"reason": string,"reviewed_at": string | null,"reviewed_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assessment_id": string,"created_at"?: string,"id"?: string,"message_id"?: string | null,"reason": string,"reviewed_at"?: string | null,"reviewed_by"?: string | null
+                  }
+                  Update: {
+                    "assessment_id"?: string,"created_at"?: string,"id"?: string,"message_id"?: string | null,"reason"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "safety_events_assessment_id_fkey"
+      columns: ["assessment_id"]
+isOneToOne: false
+      referencedRelation: "assessments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "safety_events_message_id_fkey"
+      columns: ["message_id"]
+isOneToOne: false
+      referencedRelation: "messages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "safety_events_reviewed_by_fkey"
+      columns: ["reviewed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"scale_options": {
                   Row: {
                     "created_at": string,"id": string,"label": NonNullable<Json>,"position": number,"scale_code": string,"score": number | null,"updated_at": string,"value": string

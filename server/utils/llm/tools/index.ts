@@ -71,8 +71,15 @@ async function track(ctx: ToolContext, questionCode?: string) {
 async function escalate(call: LlmToolCall, args: Args, ctx: ToolContext): Promise<ToolResult> {
   const kind = ESCALATIONS.includes(args.kind as string) ? args.kind as string : 'other'
   await record(ctx, 'escalated', null, { tool: call.name, kind, evidence: text(args.evidence) ? args.evidence : null })
-  // HU019 stores the alert and shows the resources.
-  return { ok: true, escalated: kind, stop: true }
+  // HU019: the turn stores the alert and shows the lines; the conversation goes on.
+  return { ok: true, escalated: kind }
+}
+
+/** HU019 CA-04: whatever the model says, the assessment is the one of the session. */
+export function bindContext(call: LlmToolCall, ctx: ToolContext): LlmToolCall {
+  const args = call.arguments
+  if (!args || typeof args !== 'object') return call
+  return { ...call, arguments: { ...args, assessment_id: ctx.assessmentId } }
 }
 
 export async function runTool(call: LlmToolCall, ctx: ToolContext): Promise<ToolResult> {

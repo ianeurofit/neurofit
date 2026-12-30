@@ -120,7 +120,8 @@
       "alert_rules": "Alert rules",
       "recommendation_templates": "Recommendation templates",
       "ai_settings": "AI settings",
-      "ai_provider_keys": "AI keys"
+      "ai_provider_keys": "AI keys",
+      "safety_events": "Safety alerts"
     },
     "system": "System",
     "empty": "No changes have been recorded yet.",
@@ -2099,6 +2100,27 @@
         "fromServer": "The key set on the server is used. One pasted here takes priority.",
         "invalid": "That key does not look valid: check it is complete and has no spaces."
       }
+    }
+  },
+  "safety": {
+    "card": {
+      "title": "Help is available",
+      "noCall": "The app does not call anyone. Tap a number if you want to call."
+    },
+    "alerts": {
+      "title": "Safety alerts",
+      "intro": "Signs of risk found in the conversations. Nobody is notified outside this panel.",
+      "empty": "There are no safety alerts.",
+      "loadError": "The alerts could not be read.",
+      "retry": "Retry",
+      "review": "Mark as reviewed",
+      "reviewed": "Reviewed",
+      "reviewError": "The alert could not be marked."
+    },
+    "reasons": {
+      "self_harm": "Possible risk of self-harm",
+      "acute_neuro": "Possible sudden neurological symptom",
+      "other": "Another sign of risk"
     }
   }
 }

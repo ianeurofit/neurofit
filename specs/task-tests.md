@@ -621,19 +621,19 @@ Spec: [HU016-spec.md](HU016-spec.md) · Requiere: HU013, HU014 · Lógica en: `s
 
 Spec: [HU019-spec.md](HU019-spec.md) · Requiere: HU016 · Lógica en: `shared/utils/safety.ts`, `server/utils/llm/tools/index.ts`
 
-- [ ] **TK-HU019-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/messages.test.sql`: `superuser` lee mensajes de cualquier evaluación → filas visibles · Tests: T-HU019-06
-- [ ] **TK-HU019-02** · Migración: `<ts>_create_safety_events.sql` con RLS (evaluador asignado y `superuser` leen). Regenerar `database.types.ts`
-- [ ] **TK-HU019-03** · Escribir la prueba unit en `test/unit/safety/detectCrisis.test.ts` y la lógica mínima hasta verde: 'no quiero seguir viviendo', 'se me durmió la cara de repente', 'hoy dormí mal' → `self_harm`, `acute_neuro`, null · Tests: T-HU019-01
-- [ ] **TK-HU019-04** · Escribir la prueba unit en `test/unit/llm/processTurn.test.ts` y la lógica mínima hasta verde: mensaje con crisis y datos de sueño → no guarda respuestas, crea `safety_events` y devuelve recursos · Tests: T-HU019-02
-- [ ] **TK-HU019-05** · Escribir la prueba unit en `test/unit/safety/crisisResources.test.ts` y la lógica mínima hasta verde: crisisResources('CO','es') → incluye la línea nacional de Colombia · Tests: T-HU019-03
-- [ ] **TK-HU019-06** · Escribir la prueba unit en `test/unit/llm/processTurn.test.ts` y la lógica mínima hasta verde: respuesta del modelo con diagnóstico → se envía la respuesta segura · Tests: T-HU019-04
-- [ ] **TK-HU019-07** · Escribir la prueba unit en `test/unit/llm/bindContext.test.ts` y la lógica mínima hasta verde: `save_answer` con otro `assessment_id` → se reemplaza por el de la sesión · Tests: T-HU019-05
-- [ ] **TK-HU019-08** · Endpoint `GET /api/admin/safety-events`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU019-09** · Endpoint `PATCH /api/admin/safety-events/:id`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU019-10** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `safety.*`
-- [ ] **TK-HU019-11** · Interfaz `components/assessment/CrisisCard.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU019-12** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU019-13** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU019-01…06
+- [x] **TK-HU019-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/messages.test.sql`: `superuser` lee mensajes de cualquier evaluación → filas visibles · Tests: T-HU019-06
+- [x] **TK-HU019-02** · Migración: `<ts>_create_safety_events.sql` con RLS (evaluador asignado y `superuser` leen). Regenerar `database.types.ts` *(2026-12-30: `20261230200000_create_safety_events.sql`, aplicada solo en local)*
+- [x] **TK-HU019-03** · Escribir la prueba unit en `test/unit/safety/detectCrisis.test.ts` y la lógica mínima hasta verde: 'no quiero seguir viviendo', 'se me durmió la cara de repente', 'hoy dormí mal' → `self_harm`, `acute_neuro`, null · Tests: T-HU019-01
+- [x] **TK-HU019-04** · Escribir la prueba unit en `test/unit/llm/processTurn.test.ts` y la lógica mínima hasta verde: mensaje con crisis y datos de sueño → no guarda respuestas, crea `safety_events` y devuelve recursos · Tests: T-HU019-02
+- [x] **TK-HU019-05** · Escribir la prueba unit en `test/unit/safety/crisisResources.test.ts` y la lógica mínima hasta verde: crisisResources('CO','es') → incluye la línea nacional de Colombia · Tests: T-HU019-03
+- [x] **TK-HU019-06** · Escribir la prueba unit en `test/unit/llm/processTurn.test.ts` y la lógica mínima hasta verde: respuesta del modelo con diagnóstico → se envía la respuesta segura · Tests: T-HU019-04
+- [x] **TK-HU019-07** · Escribir la prueba unit en `test/unit/llm/bindContext.test.ts` y la lógica mínima hasta verde: `save_answer` con otro `assessment_id` → se reemplaza por el de la sesión · Tests: T-HU019-05
+- [x] **TK-HU019-08** · Endpoint `GET /api/admin/safety-events`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU019-09** · Endpoint `PATCH /api/admin/safety-events/:id`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU019-10** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `safety.*`
+- [x] **TK-HU019-11** · Interfaz `components/assessment/CrisisCard.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU019-12** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(2026-12-30: aprobada por el usuario en el panel; `CrisisCard` se revisará en el chat con la HU015)*
+- [x] **TK-HU019-13** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU019-01…06
 
 ### HU017 · Mapeo de lenguaje natural a escalas · P0
 

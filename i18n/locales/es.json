@@ -120,7 +120,8 @@
       "alert_rules": "Reglas de alerta",
       "recommendation_templates": "Plantillas de recomendación",
       "ai_settings": "Configuración de IA",
-      "ai_provider_keys": "Claves de IA"
+      "ai_provider_keys": "Claves de IA",
+      "safety_events": "Alertas de seguridad"
     },
     "system": "Sistema",
     "empty": "Aún no hay cambios registrados.",
@@ -2099,6 +2100,27 @@
         "fromServer": "Se usa la clave definida en el servidor. Si pegas una aquí, tendrá prioridad.",
         "invalid": "Esa clave no parece válida: revisa que esté completa y sin espacios."
       }
+    }
+  },
+  "safety": {
+    "card": {
+      "title": "Ayuda disponible",
+      "noCall": "La aplicación no llama a nadie. Toca un número si quieres llamar."
+    },
+    "alerts": {
+      "title": "Alertas de seguridad",
+      "intro": "Señales de riesgo detectadas en las conversaciones. No se avisa a nadie fuera de este panel.",
+      "empty": "No hay alertas de seguridad.",
+      "loadError": "No se pudieron leer las alertas.",
+      "retry": "Reintentar",
+      "review": "Marcar como revisada",
+      "reviewed": "Revisada",
+      "reviewError": "No se pudo marcar la alerta."
+    },
+    "reasons": {
+      "self_harm": "Posible riesgo de autolesión",
+      "acute_neuro": "Posible síntoma neurológico súbito",
+      "other": "Otra señal de riesgo"
     }
   }
 }

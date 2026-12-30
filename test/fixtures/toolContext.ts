@@ -1,5 +1,5 @@
 import { newConversationState } from '../../server/utils/llm/conversationState'
-import type { ToolContext, ToolEvent, ToolQuestion, StoredAnswer } from '../../server/utils/llm/tools/types'
+import type { SafetyEvent, ToolContext, ToolEvent, ToolQuestion, StoredAnswer } from '../../server/utils/llm/tools/types'
 import type { AnswerInsert } from '../../server/utils/answers'
 import type { AssessmentStatus } from '../../shared/types/assessment'
 
@@ -24,6 +24,7 @@ export function toolContext(options: { questions?: ToolQuestion[], answers?: Sto
   const answers = [...(options.answers ?? [])]
   const written: AnswerInsert[] = []
   const events: ToolEvent[] = []
+  const safety: SafetyEvent[] = []
   let finished = 0
 
   const ctx: ToolContext = {
@@ -50,12 +51,15 @@ export function toolContext(options: { questions?: ToolQuestion[], answers?: Sto
       async addEvent(event) {
         events.push(event)
       },
+      async addSafetyEvent(event) {
+        safety.push(event)
+      },
       async finish() {
         finished++
       },
     },
   }
-  return { ctx, written, events, answers, finished: () => finished }
+  return { ctx, written, events, safety, answers, finished: () => finished }
 }
 
 export const call = (name: string, args: unknown = {}) => ({ id: `call-${name}`, name, arguments: args })

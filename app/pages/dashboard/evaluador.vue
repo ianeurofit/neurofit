@@ -75,6 +75,8 @@ function formatDate(value: string) {
       />
     </section>
 
+    <DashboardSafetyAlerts />
+
     <section
       aria-labelledby="evaluator-alerts-title"
       class="rounded-2xl border border-neutral-200 bg-white dark:border-white/10 dark:bg-ink-900"
