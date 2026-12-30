@@ -6,7 +6,7 @@ import { HORIZONS } from './plan'
 // stays one document; a change edits a copy of it. No free formulas.
 
 export interface ValidationResult { valid: boolean, code?: string }
-export interface FieldValidation { valid: boolean, errors: Array<{ field: string, code: string }> }
+export interface TemplateValidation { valid: boolean, errors: Array<{ field: string, code: string }> }
 
 export interface QuestionRule { expression: AlertExpression, level: AlertLevel, message: LocalizedText }
 export interface ScoringChange { weight?: number | null, direction?: QuestionDirection, rule?: QuestionRule | null }
@@ -45,8 +45,8 @@ export function bumpVersion(current: string, kind: 'major' | 'minor'): string {
 
 export interface TemplateInput { factor?: unknown, horizonDays?: unknown, body?: unknown, status?: unknown }
 
-export function validateTemplate(template: TemplateInput): FieldValidation {
-  const errors: FieldValidation['errors'] = []
+export function validateTemplate(template: TemplateInput): TemplateValidation {
+  const errors: TemplateValidation['errors'] = []
   const body = (template.body ?? {}) as Partial<Record<'es' | 'en', { goal?: unknown, action?: unknown }>>
   const filled = (value: unknown, max: number) => typeof value === 'string' && value.trim().length > 0 && value.length <= max
 
