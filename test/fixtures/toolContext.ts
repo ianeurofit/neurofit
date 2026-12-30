@@ -19,7 +19,7 @@ export const question = (code: string, extra: Partial<ToolQuestion> = {}): ToolQ
 })
 
 /** A context over an in-memory repository, with what was written in plain view. */
-export function toolContext(options: { questions?: ToolQuestion[], answers?: StoredAnswer[], status?: AssessmentStatus } = {}) {
+export function toolContext(options: { questions?: ToolQuestion[], answers?: StoredAnswer[], status?: AssessmentStatus, confirmed?: boolean } = {}) {
   const questions = options.questions ?? [question('SLP_001'), question('SLP_003')]
   const answers = [...(options.answers ?? [])]
   const written: AnswerInsert[] = []
@@ -32,6 +32,7 @@ export function toolContext(options: { questions?: ToolQuestion[], answers?: Sto
     messageId: 'm1',
     answeredBy: 'patient-1',
     state: newConversationState(),
+    confirmed: options.confirmed,
     repo: {
       assessment: async () => ({ status: options.status ?? 'in_progress' }),
       questions: async () => questions,

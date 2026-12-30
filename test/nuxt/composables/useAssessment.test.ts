@@ -126,4 +126,23 @@ describe('useAssessment', () => {
     engine.jumpTo('MEM_001')
     expect(engine.currentIndex.value).toBe(1)
   })
+
+  it('T-HU018-05 switching to the form marks it mixed and loads what the conversation saved', async () => {
+    const engine = useAssessment(ID)
+    await vi.waitFor(() => expect(engine.steps.value).toHaveLength(2))
+    const bodies: unknown[] = []
+    registerEndpoint(`${base}/mode`, { method: 'POST', handler: async (event) => {
+      bodies.push(await readBody(event))
+      return { id: ID, mode: 'mixed' }
+    } })
+    current = view('in_progress', ['DAT_001', 'MEM_001', 'MEM_002', 'X_01', 'X_02'].map(questionCode => ({ questionCode, value: 'a', state: 'answered' as const, source: 'conversation' as const })))
+
+    expect(await engine.switchToForm()).toBe(true)
+
+    expect(bodies).toEqual([{ mode: 'mixed' }])
+    expect(engine.mode.value).toBe('mixed')
+    await vi.waitFor(() => expect(Object.keys(engine.answers.value)).toHaveLength(5))
+    engine.setAnswer('DAT_001', 'b')
+    expect(engine.answerOf('DAT_001')?.value).toBe('b')
+  })
 })

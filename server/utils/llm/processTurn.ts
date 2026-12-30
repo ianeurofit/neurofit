@@ -1,3 +1,5 @@
+import { isConfirmation } from '../../../shared/utils/coverage'
+import { canFinish } from '../../../shared/utils/progress'
 import { redactForLLM } from '../../../shared/utils/privacy'
 import { assertNoDiagnosis, CRISIS_REPLY, crisisResources, detectCrisis } from '../../../shared/utils/safety'
 import type { CrisisReason, CrisisResource } from '../../../shared/utils/safety'
@@ -56,6 +58,10 @@ export async function processTurn(input: TurnInput, { client, ctx }: { client: L
   const detected = detectCrisis(input.text, input.locale)
   if (detected) await raise(detected)
 
+  // HU018: a yes counts only as the answer to the summary.
+  ctx.confirmed = !detected && ctx.state.awaitingConfirmation === true && isConfirmation(input.text)
+  ctx.state.awaitingConfirmation = false
+
   const messages: LlmMessage[] = [...input.history, { role: 'user', content: redactForLLM(input.text) }]
   try {
     for (let round = 0, stop = false; round < MAX_ROUNDS; round++) {
@@ -72,6 +78,16 @@ export async function processTurn(input: TurnInput, { client, ctx }: { client: L
         messages.push({ role: 'tool', toolCallId: call.id, content: JSON.stringify(result) })
       }
     }
+  }
+  catch (error) {
+    if (!crisis) throw error
+    failed = failure(error)
+  }
+
+  // HU018: with everything resolved, the next yes of the patient may close it.
+  try {
+    ctx.state.awaitingConfirmation = (await ctx.repo.assessment()).status !== 'completed'
+      && canFinish(await ctx.repo.questions(), await ctx.repo.answers()).ok
   }
   catch (error) {
     if (!crisis) throw error

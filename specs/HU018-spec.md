@@ -2,7 +2,7 @@
 
 > **Prioridad:** P0 · **Sprint:** 3 · **Épica 5 — Motor conversacional con slot-filling**  
 > **Dependencias:** [HU016](HU016-spec.md), [HU032](HU032-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Aprobada
 
 ## 1. Historia
 
@@ -30,7 +30,9 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 
 ## 4. Diseño técnico
 
-**Datos.** Tarea programada (`pg_cron`) que marca `abandoned` diariamente.
+**Datos.** Tarea programada (`pg_cron`, 3 a. m. de Colombia) que marca `abandoned` diariamente. Cuenta como actividad un cambio de la evaluación, una respuesta o un mensaje.
+
+**Reglas.** La cobertura cuenta las preguntas obligatorias (las opcionales no frenan el cierre). `finish_assessment` solo se acepta si el mensaje del paciente confirma el resumen que se le pidió en el turno anterior.
 
 **Lógica.**
 

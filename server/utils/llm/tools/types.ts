@@ -52,6 +52,8 @@ export interface ToolContext {
   /** The language of the conversation; Spanish when not said. */
   locale?: Locale
   threshold?: number
+  /** HU018: this message of the patient confirms the summary; only then may it be finished. */
+  confirmed?: boolean
   /** Updated by each call; the caller stores it. */
   state: ConversationState
   repo: ToolRepo

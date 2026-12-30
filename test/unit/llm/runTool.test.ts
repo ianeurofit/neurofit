@@ -58,7 +58,7 @@ describe('runTool', () => {
   })
 
   it('T-HU016-09 finishes once nothing is pending', async () => {
-    const { ctx, events, finished } = toolContext({ questions: [question('SLP_001')] })
+    const { ctx, events, finished } = toolContext({ questions: [question('SLP_001')], confirmed: true })
     await runTool(saveCall('SLP_001', '5'), ctx)
 
     expect(await runTool(call('finish_assessment'), ctx)).toMatchObject({ ok: true })

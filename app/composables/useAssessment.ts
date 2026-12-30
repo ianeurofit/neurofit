@@ -1,7 +1,7 @@
 import { visibleQuestions } from '#shared/utils/conditions'
 import { canFinish, firstPending, sectionProgress } from '#shared/utils/progress'
 import { validateAnswer } from '#shared/utils/validateAnswer'
-import type { Answer, AnswerSource, AnswerValue, AssessmentStatus, AssessmentView, FormQuestion, FormSection } from '#shared/types/assessment'
+import type { Answer, AnswerSource, AnswerValue, AssessmentMode, AssessmentStatus, AssessmentView, FormQuestion, FormSection } from '#shared/types/assessment'
 
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'error'
 export interface AssessmentStep { section: FormSection, questions: FormQuestion[] }
@@ -28,6 +28,7 @@ export function useAssessment(assessmentId: string) {
   const currentIndex = ref(0)
   const saveStatus = ref<SaveStatus>('idle')
   const finishing = ref(false)
+  const mode = ref<AssessmentMode | null>(null)
 
   const view = computed(() => fetch.data.value ?? null)
   const loading = computed(() => fetch.status.value === 'pending' || fetch.status.value === 'idle')
@@ -204,6 +205,22 @@ export function useAssessment(assessmentId: string) {
     }
   }
 
+  // --- Conversation ---------------------------------------------------------------------------
+
+  /** HU018 RF-05: from the conversation to the form, with what was captured there to edit. */
+  async function switchToForm(): Promise<boolean> {
+    try {
+      await flush()
+      const result = await $fetch<{ mode: AssessmentMode }>(`${base}/mode`, { method: 'POST', body: { mode: 'mixed' } })
+      mode.value = result.mode
+      await fetch.refresh()
+      return true
+    }
+    catch {
+      return false
+    }
+  }
+
   onScopeDispose(() => {
     for (const { timer } of timers.values()) clearTimeout(timer)
   })
@@ -213,5 +230,6 @@ export function useAssessment(assessmentId: string) {
     steps, current, currentIndex, progress,
     answers, errors, pending, saveStatus, finishing,
     answerOf, setAnswer, decline, goTo, next, previous, jumpTo, flush, finish,
+    mode, switchToForm,
   }
 }

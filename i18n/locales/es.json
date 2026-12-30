@@ -1942,6 +1942,14 @@
         "title": "Evaluación completada",
         "body": "Las respuestas quedaron guardadas. Los resultados estarán disponibles cuando se procesen."
       }
+    },
+    "chat": {
+      "summary": {
+        "title": "Resumen de la conversación",
+        "intro": "Esto es lo que entendí. Revísalo antes de generar tus resultados.",
+        "confirm": "Sí, está bien",
+        "change": "Quiero cambiar algo"
+      }
     }
   },
   "scoring": {

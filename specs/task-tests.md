@@ -664,15 +664,15 @@ Spec: [HU017-spec.md](HU017-spec.md) · Requiere: HU016, HU033 · Lógica en: `s
 
 Spec: [HU018-spec.md](HU018-spec.md) · Requiere: HU016, HU032 · Lógica en: `shared/utils/coverage.ts`
 
-- [ ] **TK-HU018-01** · Migración: Tarea programada (`pg_cron`) que marca `abandoned` diariamente. Regenerar `database.types.ts`
-- [ ] **TK-HU018-02** · Escribir la prueba unit en `test/unit/coverage/coverage.test.ts` y la lógica mínima hasta verde: sección con 1 respondida, 1 declinada y 1 oculta de 3 → 3/3 resueltas · Tests: T-HU018-01
-- [ ] **TK-HU018-03** · Escribir la prueba unit en `test/unit/llm/prompt.test.ts` y la lógica mínima hasta verde: pendientes con una `needs_confirmation` ya respondida → solo esa respondida aparece · Tests: T-HU018-02
-- [ ] **TK-HU018-04** · Escribir la prueba unit en `test/unit/llm/processTurn.test.ts` y la lógica mínima hasta verde: cobertura completa sin confirmación del paciente → no se llama `finish_assessment` · Tests: T-HU018-03
-- [ ] **TK-HU018-05** · Escribir la prueba unit en `test/unit/coverage/shouldAbandon.test.ts` y la lógica mínima hasta verde: 31 y 29 días sin actividad → true, false · Tests: T-HU018-04
-- [ ] **TK-HU018-06** · Escribir la prueba Nuxt en `test/nuxt/composables/useAssessment.test.ts` y la lógica mínima hasta verde: switchToForm() con 5 respuestas de conversación → `mode: mixed` y 5 respuestas precargadas · Tests: T-HU018-05
-- [ ] **TK-HU018-07** · Endpoint `POST /api/assessments/:id/mode`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU018-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `assessment.chat.summary.*`
-- [ ] **TK-HU018-09** · Interfaz `ChatPanel.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU018-01** · Migración: Tarea programada (`pg_cron`) que marca `abandoned` diariamente. Regenerar `database.types.ts` *(2026-12-30: `20261230210000_abandon_stale_assessments.sql`, aplicada en local y producción)*
+- [x] **TK-HU018-02** · Escribir la prueba unit en `test/unit/coverage/coverage.test.ts` y la lógica mínima hasta verde: sección con 1 respondida, 1 declinada y 1 oculta de 3 → 3/3 resueltas · Tests: T-HU018-01
+- [x] **TK-HU018-03** · Escribir la prueba unit en `test/unit/llm/prompt.test.ts` y la lógica mínima hasta verde: pendientes con una `needs_confirmation` ya respondida → solo esa respondida aparece · Tests: T-HU018-02
+- [x] **TK-HU018-04** · Escribir la prueba unit en `test/unit/llm/processTurn.test.ts` y la lógica mínima hasta verde: cobertura completa sin confirmación del paciente → no se llama `finish_assessment` · Tests: T-HU018-03
+- [x] **TK-HU018-05** · Escribir la prueba unit en `test/unit/coverage/shouldAbandon.test.ts` y la lógica mínima hasta verde: 31 y 29 días sin actividad → true, false · Tests: T-HU018-04
+- [x] **TK-HU018-06** · Escribir la prueba Nuxt en `test/nuxt/composables/useAssessment.test.ts` y la lógica mínima hasta verde: switchToForm() con 5 respuestas de conversación → `mode: mixed` y 5 respuestas precargadas · Tests: T-HU018-05
+- [x] **TK-HU018-07** · Endpoint `POST /api/assessments/:id/mode`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU018-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `assessment.chat.summary.*`
+- [ ] **TK-HU018-09** · Interfaz `ChatPanel.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n *(pendiente: `ChatPanel.vue` se crea en la HU015)*
 - [ ] **TK-HU018-10** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
 - [ ] **TK-HU018-11** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU018-01…05
 

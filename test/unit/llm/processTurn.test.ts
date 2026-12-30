@@ -87,4 +87,29 @@ describe('processTurn', () => {
 
     expect(requests.length).toBeLessThanOrEqual(6)
   })
+
+  const answered = (code: string) => ({ questionCode: code, value: '3', state: 'answered' as const, needsConfirmation: false })
+  const complete = () => toolContext({ answers: [answered('SLP_001'), answered('SLP_003')] })
+
+  it('T-HU018-03 does not finish without the confirmation of the patient', async () => {
+    const { ctx, finished, events } = complete()
+    const { client } = scripted({ toolCalls: [call('finish_assessment')] }, { text: 'Antes dime si está todo bien.' })
+
+    await processTurn(input('duermo poco'), { client, ctx })
+
+    expect(finished()).toBe(0)
+    expect(events.map(event => event.action)).toContain('finish_rejected')
+    expect(ctx.state.awaitingConfirmation).toBe(true)
+  })
+
+  it('T-HU018-03 finishes after a yes to the summary, not before it was asked', async () => {
+    const early = complete()
+    await processTurn(input('sí'), { client: scripted({ toolCalls: [call('finish_assessment')] }, { text: 'Vale.' }).client, ctx: early.ctx })
+    expect(early.finished()).toBe(0)
+
+    const later = complete()
+    later.ctx.state.awaitingConfirmation = true
+    await processTurn(input('sí, está todo bien'), { client: scripted({ toolCalls: [call('finish_assessment')] }, { text: 'Listo.' }).client, ctx: later.ctx })
+    expect(later.finished()).toBe(1)
+  })
 })

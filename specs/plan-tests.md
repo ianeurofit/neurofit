@@ -645,10 +645,10 @@ Spec: [HU018-spec.md](HU018-spec.md) · Depende de: [HU016](HU016-spec.md), [HU0
 
 | Tarea | | Descripción | Cubre | Tras |
 |---|---|---|---|---|
-| `TA-HU018-01` | ☐ | Escribir primero las pruebas y verlas fallar: `test/nuxt/composables/useAssessment.test.ts`, `test/unit/coverage/coverage.test.ts`, `test/unit/coverage/shouldAbandon.test.ts`, `test/unit/llm/processTurn.test.ts`, `test/unit/llm/prompt.test.ts` | T-HU018-01…05 | — |
-| `TA-HU018-02` | ☐ | Migración y RLS: Tarea programada (`pg_cron`) que marca `abandoned` diariamente | §4 Datos | TA-HU018-01 |
-| `TA-HU018-03` | ☐ | Implementar en `shared/utils/coverage.ts`: `coverage`, `isComplete`, `shouldAbandon` | §4 Lógica | TA-HU018-02 |
-| `TA-HU018-04` | ☐ | Endpoints: `POST /api/assessments/:id/mode` (`{ mode: 'mixed' }`) | §4 API | TA-HU018-03 |
+| `TA-HU018-01` | ☑ | Escribir primero las pruebas y verlas fallar: `test/nuxt/composables/useAssessment.test.ts`, `test/unit/coverage/coverage.test.ts`, `test/unit/coverage/shouldAbandon.test.ts`, `test/unit/llm/processTurn.test.ts`, `test/unit/llm/prompt.test.ts` | T-HU018-01…05 | — |
+| `TA-HU018-02` | ☑ | Migración y RLS: Tarea programada (`pg_cron`) que marca `abandoned` diariamente | §4 Datos | TA-HU018-01 |
+| `TA-HU018-03` | ☑ | Implementar en `shared/utils/coverage.ts`: `coverage`, `isComplete`, `shouldAbandon` | §4 Lógica | TA-HU018-02 |
+| `TA-HU018-04` | ☑ | Endpoints: `POST /api/assessments/:id/mode` (`{ mode: 'mixed' }`) | §4 API | TA-HU018-03 |
 | `TA-HU018-05` | ☐ | Interfaz: Indicador discreto de avance en `ChatPanel.vue` (sin números de pregunta). Textos en `es` y `en` (`assessment.chat.summary.*`). | §4 Interfaz, §4 i18n | TA-HU018-04 |
 | `TA-HU018-06` | ☐ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU018-01…05 | TA-HU018-05 |
 

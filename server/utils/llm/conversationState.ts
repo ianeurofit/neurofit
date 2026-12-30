@@ -7,6 +7,8 @@ export interface ConversationState {
   lastCodes: string[]
   /** Rejected tool calls in the current turn. */
   retries: number
+  /** HU018: everything is resolved and the patient was asked to confirm the summary. */
+  awaitingConfirmation?: boolean
 }
 
 export const newConversationState = (): ConversationState => ({ pending: [], lastCodes: [], retries: 0 })
@@ -16,7 +18,12 @@ export const startTurn = (state: ConversationState): ConversationState => ({ ...
 
 const codes = (value: unknown) => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [])
 
-export const serializeState = (state: ConversationState) => ({ pending: state.pending, lastCodes: state.lastCodes, retries: state.retries })
+export const serializeState = (state: ConversationState) => ({
+  pending: state.pending,
+  lastCodes: state.lastCodes,
+  retries: state.retries,
+  ...(state.awaitingConfirmation ? { awaitingConfirmation: true } : {}),
+})
 
 export function restoreState(raw: unknown): ConversationState {
   const data = (raw && typeof raw === 'object' ? raw : {}) as Partial<Record<keyof ConversationState, unknown>>
@@ -24,5 +31,6 @@ export function restoreState(raw: unknown): ConversationState {
     pending: codes(data.pending),
     lastCodes: codes(data.lastCodes),
     retries: typeof data.retries === 'number' && data.retries > 0 ? data.retries : 0,
+    ...(data.awaitingConfirmation === true ? { awaitingConfirmation: true } : {}),
   }
 }

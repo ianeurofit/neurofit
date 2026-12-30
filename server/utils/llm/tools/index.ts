@@ -61,6 +61,9 @@ async function reject(ctx: ToolContext, call: LlmToolCall, error: string, questi
   return { ok: false, error, retriesLeft, stop: ctx.state.retries > MAX_RETRIES }
 }
 
+/** HU018: tells the model when it is time to sum up. */
+const closing = (ctx: ToolContext) => (ctx.state.pending.length ? {} : { allResolved: true, next: 'Sum up and ask the patient to confirm before finish_assessment.' })
+
 /** Pending questions and the last topics, after something changed. */
 async function track(ctx: ToolContext, questionCode?: string) {
   const check = canFinish(await ctx.repo.questions(), await ctx.repo.answers())
@@ -99,6 +102,7 @@ export async function runTool(call: LlmToolCall, ctx: ToolContext): Promise<Tool
       pending: ctx.state.pending,
       toConfirm: answers.filter(answer => answer.needsConfirmation).map(answer => answer.questionCode),
       lastCodes: ctx.state.lastCodes,
+      ...closing(ctx),
     }
   }
 
@@ -109,6 +113,11 @@ export async function runTool(call: LlmToolCall, ctx: ToolContext): Promise<Tool
     if (ctx.state.pending.length) {
       await record(ctx, 'finish_rejected', null, { pending: ctx.state.pending })
       return { ok: false, error: 'pending_required', pending: ctx.state.pending }
+    }
+    // HU018 RF-03: never without the patient saying yes to the summary.
+    if (ctx.confirmed !== true) {
+      await record(ctx, 'finish_rejected', null, { reason: 'not_confirmed' })
+      return { ok: false, error: 'needs_confirmation' }
     }
     await ctx.repo.finish()
     await record(ctx, 'finished', null, {})
@@ -138,7 +147,7 @@ export async function runTool(call: LlmToolCall, ctx: ToolContext): Promise<Tool
     await ctx.repo.upsertAnswer(buildAnswerRow(question, null, { ...row, state: 'declined' }))
     await record(ctx, 'not_answered', question.id, { tool: call.name })
     await track(ctx, questionCode)
-    return { ok: true, declined: questionCode }
+    return { ok: true, declined: questionCode, ...closing(ctx) }
   }
 
   const input = args as Args & SaveAnswerArgs
@@ -159,5 +168,5 @@ export async function runTool(call: LlmToolCall, ctx: ToolContext): Promise<Tool
   const action = needsConfirmation ? 'needs_confirmation' : stored ? 'updated' : 'saved'
   await record(ctx, action, question.id, { value, confidence: input.confidence, evidence: input.evidence })
   await track(ctx, questionCode)
-  return { ok: true, saved: questionCode, needsConfirmation }
+  return { ok: true, saved: questionCode, needsConfirmation, ...closing(ctx) }
 }

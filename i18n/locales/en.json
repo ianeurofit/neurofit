@@ -1942,6 +1942,14 @@
         "title": "Assessment completed",
         "body": "The answers are saved. The results will be available once they are processed."
       }
+    },
+    "chat": {
+      "summary": {
+        "title": "Summary of the conversation",
+        "intro": "This is what I understood. Check it before your results are generated.",
+        "confirm": "Yes, that is right",
+        "change": "I want to change something"
+      }
     }
   },
   "scoring": {
