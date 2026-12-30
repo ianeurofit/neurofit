@@ -28,6 +28,10 @@ function holds(expression: AlertExpression, answers: Answered): boolean {
     if (!Array.isArray(codes) || typeof gte !== 'number') return false
     return codes.filter(code => matches(answers.get(code), value)).length >= gte
   }
+  if ('gte' in expression) {
+    const answer = answers.get(expression.code)
+    return typeof answer === 'number' && answer >= expression.gte
+  }
   if ('eq' in expression) return matches(answers.get(expression.code), expression.eq)
   if ('in' in expression) return Array.isArray(expression.in) && expression.in.some(value => matches(answers.get(expression.code), value))
   return false

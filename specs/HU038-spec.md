@@ -2,7 +2,9 @@
 
 > **Prioridad:** P1 · **Sprint:** 3 · **Épica 9 — Puesta en marcha del Test 1**  
 > **Dependencias:** [HU030](HU030-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Implementada
+
+> **Modelo de puntuación (aprobado 2026-12-30):** pesos, cortes, áreas, respuestas de alerta y pacientes de ejemplo se leen de [`docs/modelo-test-1.json`](../docs/modelo-test-1.json). Cambiar de modelo es reemplazar ese documento. Hoy contiene la simulación (`preliminary: true`).
 
 ## 1. Historia
 
@@ -21,9 +23,9 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 
 | RF | Requisito | Cubre | Pruebas |
 |---|---|---|---|
-| RF-01 | `test/fixtures/profiles/{no-signals,follow-up,alert}.ts` responden todas las preguntas aplicables del Test 1. | CA-01 | T-HU038-01 |
+| RF-01 | `test/fixtures/profiles.ts` convierte los perfiles del documento del modelo en respuestas a todas las preguntas aplicables del Test 1 (un perfil marcado incompleto responde cerca del 60 %). | CA-01 | T-HU038-01 |
 | RF-02 | Cada perfil exporta `expected`: nivel por dominio, factores y nivel de alerta. | CA-02 | T-HU038-02 |
-| RF-03 | `pnpm seed:demo` aborta si `NUXT_PUBLIC_ENV === 'production'`. | CA-03 | T-HU038-03 |
+| RF-03 | `pnpm seed:demo` aborta si `NUXT_PUBLIC_ENV === 'production'` o si `NUXT_PUBLIC_SUPABASE_URL` no es local (`localhost`/`127.0.0.1`). | CA-03 | T-HU038-03 |
 | RF-04 | Los perfiles alimentan las pruebas de HU020, HU021 y HU022. | CA-04 | T-HU038-04 |
 
 ## 4. Diseño técnico

@@ -35,7 +35,7 @@ Cadena de trazabilidad: **HU → CA → RF → T**. Ningún RF existe sin un CA 
 
 ## 3. Alcance
 
-**Dentro:** las 39 historias de `docs/plan-test.md` (HU001–HU039) y las 5 de la épica 10, "Profesionales de la salud" (HU040–HU044), que también están en `docs/plan-test.md` (Sprint 4). Prioridad P0 para el MVP, P1 para la siguiente iteración y P2 a futuro.
+**Dentro:** las 39 historias de `docs/plan-test.md` (HU001–HU039) y las 5 de la épica 10, "Profesionales de la salud" (HU040–HU044), que también están en `docs/plan-test.md` (Sprint 4), más la configuración del proveedor de IA (HU045, Sprint 3). Prioridad P0 para el MVP, P1 para la siguiente iteración y P2 a futuro.
 
 **Fuera:** diagnóstico clínico de cualquier tipo, validación psicométrica de pesos y puntos de corte, y pruebas cognitivas con puntos de corte no validados.
 
@@ -170,6 +170,7 @@ Los textos visibles del contenido (títulos, preguntas, etiquetas, pistas) se gu
 | `answer_history` | copia de cada versión previa de `answers` (trigger) | HU014 |
 | `section_notes` | `assessment_id`, `section_id`, `evaluator_id`, `note` | HU012 |
 | `conversations`, `messages` | `state jsonb` · `role`, `content`, `tool_calls jsonb` | HU015/HU016 |
+| `ai_settings` | `provider`, `model`, `region`, `retention_days`, `active` (sin claves) | HU045 |
 | `extraction_events` | `assessment_id`, `message_id`, `question_id`, `action`, `payload jsonb` | HU016 |
 | `scoring_models` | `id`, `test_id`, `version text`, `status`, `weights jsonb`, `thresholds jsonb`, `published_at` | HU010/HU022 |
 | `alert_rules` | `id`, `test_id`, `code`, `level alert_level`, `expression jsonb`, `message jsonb`, `active` | HU036 |
@@ -337,6 +338,7 @@ Metadatos: prioridad, épica, fase, dependencias, estado
 | [HU042](HU042-spec.md) | Asignar pacientes a un profesional | P1 | 4 |
 | [HU043](HU043-spec.md) | Panel del profesional y lectura de resultados | P1 | 4 |
 | [HU044](HU044-spec.md) | Revisión del plan por profesión | P1 | 4 |
+| [HU045](HU045-spec.md) | Configurar el proveedor de IA | P0 | 3 |
 
 ---
 
@@ -348,7 +350,7 @@ Cuatro sprints que conservan el orden lógico del desarrollo: cada historia va d
 |---|---|---|
 | **1 – Fundamentos y gestión de tests** | El equipo puede probar y desplegar con seguridad, y el `superuser` crea, importa, versiona y publica tests. | HU001, HU024, HU003, HU004, HU031, HU005, HU006, HU007, HU008 |
 | **2 – Test 1 y respuestas por formulario** | El Test 1 queda cargado, validado y publicado, y un paciente o evaluador lo completa por formulario con datos seguros. | HU030, HU032, HU033, HU036, HU034, HU002, HU014, HU013, HU011, HU012 |
-| **3 – Resultados y conversación** | Al completar se generan hallazgos, factores, índice y plan, con privacidad básica; el asistente llena el mismo Test 1 por conversación. Cierra el MVP. | HU038, HU022, HU021, HU020, HU023, HU010, HU025, HU016, HU019, HU017, HU018, HU015, HU037 |
+| **3 – Resultados y conversación** | Al completar se generan hallazgos, factores, índice y plan, con privacidad básica; el asistente llena el mismo Test 1 por conversación. Cierra el MVP. | HU038, HU022, HU021, HU020, HU023, HU010, HU025, HU045, HU016, HU019, HU017, HU018, HU015, HU037 |
 | **4 – Profesionales y evolución** | Rol profesional con pacientes asignados y revisión del plan; medicamentos, vista previa, seguimiento, informante, pruebas digitales y analítica. | HU039, HU040, HU041, HU042, HU043, HU044, HU009, HU026, HU035, HU027, HU028, HU029 |
 
 Las fases del plan original se agrupan así: Sprint 1 = Fase 0 + Fase 1; Sprint 2 = Fase 1b + Fase 2; Sprint 3 = Fase 3 + Fase 4; Sprint 4 = Fase 5 + Fase 6. El Sprint 3 cierra el MVP (las historias P0).
@@ -376,7 +378,7 @@ Las fases del plan original se agrupan así: Sprint 1 = Fase 0 + Fase 1; Sprint 
 | D-3 | `single_choice` y `multiple_choice` son tipos separados. | Propuesta |
 | D-4 | Se mantienen los roles existentes `superuser`, `evaluator` y `user`. | Tomada (código existente) |
 | D-5 | Las pruebas de RLS usan pgTAP vía la CLI de Supabase; no son una dependencia npm. | Propuesta |
-| D-6 | Proveedor y modelo de LLM y región de procesamiento (plan §12.3). | Pendiente |
+| D-6 | Proveedor y modelo de LLM y región de procesamiento (plan §12.3). Se configuran desde el panel (HU045); falta elegir los primeros adaptadores. | Pendiente |
 | D-19 | `professional` es un rol separado de `evaluator` (HU040). | Tomada |
 | D-20 | La profesión vive en `professional_profiles` con enum `profession`, no en `profiles` (HU041). | Propuesta |
 | D-21 | Las asignaciones del profesional van en `professional_patients`, aparte de `evaluator_patients` (HU042). | Propuesta |

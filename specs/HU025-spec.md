@@ -2,7 +2,7 @@
 
 > **Prioridad:** P0 · **Sprint:** 3 · **Épica 7 — Seguridad, privacidad y auditoría**  
 > **Dependencias:** [HU014](HU014-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Aprobada
 
 ## 1. Historia
 

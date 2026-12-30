@@ -20,10 +20,14 @@ const AREAS: Array<{ name: string, roles: UserRole[] }> = [
   { name: 'dashboard-roadmap', roles: ['superuser', 'evaluator'] },
   { name: 'dashboard-educacion', roles: ['superuser'] },
   { name: 'dashboard-tests', roles: ['superuser'] },
+  // HU010: the recommendation templates of the plan.
+  { name: 'dashboard-plantillas', roles: ['superuser'] },
   { name: 'dashboard-pacientes', roles: ['evaluator', 'superuser'] },
   { name: 'dashboard-auditoria', roles: ['superuser'] },
   // HU011: answering an assessment (HU012: the evaluator on behalf of the patient).
   { name: 'dashboard-evaluacion', roles: ['user', 'evaluator'] },
+  // HU020: the results of an assessment.
+  { name: 'dashboard-resultados', roles: ['user', 'evaluator', 'superuser'] },
 ]
 
 /** 'dashboard-tests___en' -> 'dashboard-tests' */
@@ -52,6 +56,7 @@ export function buildDashboardMenu(role: UserRole): MenuItem[] {
         { key: 'users', icon: 'i-lucide-users', to: '/dashboard/usuarios' },
         { key: 'newUser', icon: 'i-lucide-user-plus', to: '/dashboard/usuarios/nuevo' },
         { key: 'tests', icon: 'i-lucide-clipboard-list', to: '/dashboard/tests' },
+        { key: 'templates', icon: 'i-lucide-file-text', to: '/dashboard/plantillas' },
         { key: 'audit', icon: 'i-lucide-history', to: '/dashboard/auditoria' },
         { key: 'roadmap', icon: 'i-lucide-map', to: '/dashboard/roadmap' },
         { key: 'education', icon: 'i-lucide-graduation-cap', to: '/dashboard/educacion' },

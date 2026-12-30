@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { SectionSummary } from '#shared/types/assessment'
 import type { SectionFormState } from '#shared/utils/tests'
+import { TEST_1_CODE } from '#shared/utils/test1'
 
 definePageMeta({ layout: 'dashboard', titleKey: 'dashboard.titles.testDetail' })
 
@@ -212,6 +213,16 @@ async function onConfirmDelete() {
           icon="i-lucide-list-checks"
           :to="localePath(`/dashboard/tests/${testId}/preguntas`)"
           :label="t('tests.questions.open')"
+        />
+        <UButton
+          v-if="test?.code === TEST_1_CODE"
+          data-test="scoring-link"
+          color="neutral"
+          variant="outline"
+          class="text-white ring-white/30"
+          icon="i-lucide-scale"
+          :to="localePath(`/dashboard/tests/${testId}/puntaje`)"
+          :label="t('tests.scoringOpen')"
         />
         <UButton
           v-if="editable"

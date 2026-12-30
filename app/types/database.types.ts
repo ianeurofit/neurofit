@@ -95,6 +95,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"assessment_results": {
+                  Row: {
+                    "alert_level": Database["public"]['Enums']["alert_level"] | null,"assessment_id": string,"brain_index": Json | null,"completeness": number,"findings": NonNullable<Json>,"generated_at": string,"id": string,"model_version": string,"recommendation_plan": Json | null,"risk_factors": NonNullable<Json>
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alert_level"?: Database["public"]['Enums']["alert_level"] | null,"assessment_id": string,"brain_index"?: Json | null,"completeness": number,"findings"?: NonNullable<Json>,"generated_at"?: string,"id"?: string,"model_version": string,"recommendation_plan"?: Json | null,"risk_factors"?: NonNullable<Json>
+                  }
+                  Update: {
+                    "alert_level"?: Database["public"]['Enums']["alert_level"] | null,"assessment_id"?: string,"brain_index"?: Json | null,"completeness"?: number,"findings"?: NonNullable<Json>,"generated_at"?: string,"id"?: string,"model_version"?: string,"recommendation_plan"?: Json | null,"risk_factors"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "assessment_results_assessment_id_fkey"
+      columns: ["assessment_id"]
+isOneToOne: false
+      referencedRelation: "assessments"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"assessments": {
                   Row: {
                     "completed_at": string | null,"consent_id": string | null,"created_at": string,"evaluator_id": string | null,"id": string,"mode": Database["public"]['Enums']["assessment_mode"],"patient_id": string,"started_at": string | null,"status": Database["public"]['Enums']["assessment_status"],"test_id": string,"test_version": number,"updated_at": string
@@ -296,6 +316,52 @@ isOneToOne: false
       columns: ["test_id"]
 isOneToOne: false
       referencedRelation: "tests"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },scoring_models: {
+        Row: { created_at: string, document: NonNullable<Json>, id: string, published_at: string | null, status: string, test_code: string, updated_at: string, version: string | null }
+        ComputedFields: never
+        Insert: { created_at?: string, document: NonNullable<Json>, id?: string, published_at?: string | null, status?: string, test_code: string, updated_at?: string, version?: string | null }
+        Update: { created_at?: string, document?: NonNullable<Json>, id?: string, published_at?: string | null, status?: string, test_code?: string, updated_at?: string, version?: string | null }
+        Relationships: []
+      },"recommendation_templates": {
+                  Row: {
+                    "body": NonNullable<Json>,"created_at": string,"factor": string,"horizon_days": number,"id": string,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body": NonNullable<Json>,"created_at"?: string,"factor": string,"horizon_days": number,"id"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "body"?: NonNullable<Json>,"created_at"?: string,"factor"?: string,"horizon_days"?: number,"id"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"reminders": {
+                  Row: {
+                    "assessment_id": string,"created_at": string,"due_at": string,"enabled": boolean,"id": string,"kind": string,"patient_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assessment_id": string,"created_at"?: string,"due_at": string,"enabled"?: boolean,"id"?: string,"kind"?: string,"patient_id": string
+                  }
+                  Update: {
+                    "assessment_id"?: string,"created_at"?: string,"due_at"?: string,"enabled"?: boolean,"id"?: string,"kind"?: string,"patient_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reminders_assessment_id_fkey"
+      columns: ["assessment_id"]
+isOneToOne: false
+      referencedRelation: "assessments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reminders_patient_id_fkey"
+      columns: ["patient_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
       referencedColumns: ["id"]
     }
                   ]

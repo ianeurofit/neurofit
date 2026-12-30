@@ -2,7 +2,9 @@
 
 > **Prioridad:** P0 · **Sprint:** 3 · **Épica 6 — Resultados**  
 > **Dependencias:** [HU022](HU022-spec.md), [HU036](HU036-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Aprobada
+
+> **Modelo de puntuación (aprobado 2026-12-30):** pesos, cortes, áreas, respuestas de alerta y pacientes de ejemplo se leen de [`docs/modelo-test-1.json`](../docs/modelo-test-1.json). Cambiar de modelo es reemplazar ese documento. Hoy contiene la simulación (`preliminary: true`).
 
 ## 1. Historia
 
@@ -43,7 +45,7 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 export function domainScores(q: Question[], answers: Answer[]): Record<Domain, DomainScore>
 export function buildFindings(scores: Record<Domain, DomainScore>, model: ScoringModel): Finding[]
 export function sortFindings(findings: Finding[], alerts: Alert[]): Finding[]
-export function findingText(f: Finding, audience: 'patient' | 'evaluator', locale: Locale): string
+export function findingText(f: Finding, audience: 'patient' | 'evaluator'): string // clave i18n
 ```
 
 **API.** `POST /api/assessments/:id/results` (se llama al completar) · `GET /api/assessments/:id/results`
@@ -67,5 +69,7 @@ Una prueba se nombra con su id: `it('T-HU020-01 …')`. La HU pasa a **Implement
 | T-HU020-07 | `test/nuxt/pages/results.test.ts` | montar la página de resultados | contiene `ResultsDisclaimer` | RF-07 |
 
 ## 6. Fuera de alcance y preguntas abiertas
+
+- Los dominios son las áreas del documento del modelo y las alertas sus `alert_answers` (10), además de las reglas de HU036.
 
 - **Pregunta abierta:** Umbrales del semáforo por dominio (pendientes de validación clínica).

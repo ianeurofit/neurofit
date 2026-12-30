@@ -2,7 +2,7 @@
 import { ROLE_HOME } from '#shared/utils/roles'
 
 /** HU011 CA-08: thanks, the disclaimer of every result, and the way to the results. */
-defineProps<{ completedAt: string | null }>()
+defineProps<{ completedAt: string | null, assessmentId?: string }>()
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -40,6 +40,15 @@ function formatDate(value: string) {
     >
       {{ t('assessment.form.done.completedOn', { date: formatDate(completedAt) }) }}
     </p>
+    <UButton
+      v-if="assessmentId"
+      data-test="see-results"
+      :to="localePath(`/dashboard/resultados/${assessmentId}`)"
+      icon="i-lucide-chart-column"
+      size="lg"
+      class="mt-6 me-2 min-h-11 rounded-full"
+      :label="t('results.findings.see')"
+    />
     <UButton
       :to="localePath(ROLE_HOME.user)"
       icon="i-lucide-layout-dashboard"

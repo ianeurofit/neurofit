@@ -15,7 +15,9 @@ export default defineNuxtRouteMiddleware(async (to) => {
   if (['login', 'registro'].includes(name) && user.value) {
     const { fetchProfile } = useProfile()
     const profile = await fetchProfile()
-    return navigateTo(localePath(profile ? resolveHomeRoute(profile.role) : '/dashboard'))
+    // Sin un perfil activo se queda en login: el panel lo devolveria aqui, en bucle.
+    if (profile?.is_active) return navigateTo(localePath(resolveHomeRoute(profile.role)))
+    return
   }
 
   // El listado de pacientes de la demo (/demo) solo es visible para el
