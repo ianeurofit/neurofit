@@ -9,7 +9,8 @@ export interface LlmToolCall { id: string, name: string, arguments: unknown }
 
 export type LlmMessage =
   | { role: 'system' | 'user', content: string }
-  | { role: 'assistant', content: string, toolCalls?: LlmToolCall[] }
+  /** `replay`: what the adapter needs to send this turn back as it was. Opaque to the engine. */
+  | { role: 'assistant', content: string, toolCalls?: LlmToolCall[], replay?: unknown }
   /** The result of a tool call, sent back to the model. */
   | { role: 'tool', toolCallId: string, content: string }
 
@@ -22,11 +23,19 @@ export type LlmStopReason = 'end' | 'tool_calls' | 'length' | 'refusal'
 export type LlmEvent =
   | { type: 'text', delta: string }
   | { type: 'tool_call', call: LlmToolCall }
-  | { type: 'done', stopReason: LlmStopReason }
+  | { type: 'done', stopReason: LlmStopReason, replay?: unknown }
 
 export interface LlmClient { stream: (request: LlmRequest) => AsyncIterable<LlmEvent> }
 
-export interface LlmReply { text: string, toolCalls: LlmToolCall[], stopReason: LlmStopReason }
+export interface LlmReply { text: string, toolCalls: LlmToolCall[], stopReason: LlmStopReason, replay?: unknown }
+
+/** A failure with a short code (`assistant_unavailable`, `invalid_key`…), never provider text. */
+export class LlmError extends Error {
+  constructor(public code: string) {
+    super(code)
+    this.name = 'LlmError'
+  }
+}
 
 /** The whole reply, for when nothing is shown while it arrives. */
 export async function collectReply(events: AsyncIterable<LlmEvent>): Promise<LlmReply> {
@@ -38,6 +47,7 @@ export async function collectReply(events: AsyncIterable<LlmEvent>): Promise<Llm
     else if (event.type === 'tool_call') reply.toolCalls.push(event.call)
     else {
       reply.stopReason = event.stopReason
+      if (event.replay !== undefined) reply.replay = event.replay
       done = true
     }
   }

@@ -595,12 +595,12 @@ Spec: [HU045-spec.md](HU045-spec.md) · Depende de: [HU001](HU001-spec.md), [HU0
 
 | Tarea | | Descripción | Cubre | Tras |
 |---|---|---|---|---|
-| `TA-HU045-01` | ☐ | Escribir primero las pruebas y verlas fallar | T-HU045-01…08 | — |
-| `TA-HU045-02` | ☐ | Migración y RLS: `<ts>_create_ai_settings.sql` | §4 Datos | TA-HU045-01 |
-| `TA-HU045-03` | ☐ | Implementar `shared/utils/aiSettings.ts`, `createLlmClient` y el primer adaptador | §4 Lógica | TA-HU045-02 |
-| `TA-HU045-04` | ☐ | Endpoints: `GET` · `PUT /api/admin/ai-settings` · `POST /api/admin/ai-settings/test` | §4 API | TA-HU045-03 |
-| `TA-HU045-05` | ☐ | Interfaz: `pages/dashboard/ia.vue` y proveedor en `/politicas` (`ai.settings.*`) | §4 Interfaz, §4 i18n | TA-HU045-04 |
-| `TA-HU045-06` | ☐ | Cierre: pruebas, lint y typecheck en verde; spec a **Implementada** | T-HU045-01…08 | TA-HU045-05 |
+| `TA-HU045-01` | ☑ | Escribir primero las pruebas y verlas fallar | T-HU045-01…08 | — |
+| `TA-HU045-02` | ☑ | Migración y RLS: `<ts>_create_ai_settings.sql` | §4 Datos | TA-HU045-01 |
+| `TA-HU045-03` | ☑ | Implementar `shared/utils/aiSettings.ts`, `createLlmClient` y el primer adaptador | §4 Lógica | TA-HU045-02 |
+| `TA-HU045-04` | ☑ | Endpoints: `GET` · `PUT /api/admin/ai-settings` · `POST /api/admin/ai-settings/test` | §4 API | TA-HU045-03 |
+| `TA-HU045-05` | ☑ | Interfaz: `pages/dashboard/ia.vue` y proveedor en `/politicas` (`ai.settings.*`) | §4 Interfaz, §4 i18n | TA-HU045-04 |
+| `TA-HU045-06` | ☑ | Cierre: pruebas, lint y typecheck en verde; spec a **Implementada** | T-HU045-01…08 | TA-HU045-05 |
 
 #### HU016 · Slot-filling con function calling y salidas estructuradas · P0
 

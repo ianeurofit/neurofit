@@ -319,7 +319,19 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },data_requests: {
+                },ai_provider_keys: {
+        Row: { hint: string, id: string, provider: string, updated_at: string, updated_by: string | null }
+        ComputedFields: never
+        Insert: { hint: string, id?: string, provider: string, updated_at?: string, updated_by?: string | null }
+        Update: { hint?: string, id?: string, provider?: string, updated_at?: string, updated_by?: string | null }
+        Relationships: []
+      },ai_settings: {
+        Row: { active: boolean, id: string, model: string, provider: string, region: string, retention_days: number, singleton: boolean, updated_at: string, updated_by: string | null }
+        ComputedFields: never
+        Insert: { active?: boolean, id?: string, model: string, provider: string, region: string, retention_days: number, singleton?: boolean, updated_at?: string, updated_by?: string | null }
+        Update: { active?: boolean, id?: string, model?: string, provider?: string, region?: string, retention_days?: number, singleton?: boolean, updated_at?: string, updated_by?: string | null }
+        Relationships: []
+      },data_requests: {
         Row: { completed_at: string | null, id: string, kind: string, patient_id: string | null, requested_at: string, status: string }
         ComputedFields: never
         Insert: { completed_at?: string | null, id?: string, kind: string, patient_id?: string | null, requested_at?: string, status?: string }
@@ -523,6 +535,9 @@ isOneToOne: false
                 }
           }
           Functions: {
+      "set_ai_key": { Args: { "p_provider": string, "p_secret": string }, Returns: undefined },
+      "delete_ai_key": { Args: { "p_provider": string }, Returns: undefined },
+      "read_ai_keys": { Args: never, Returns: { "provider": string, "secret": string }[] },
       "anonymize_patient": { Args: { "patient": string }, Returns: undefined },
             "create_test_version":
 { Args: { "tree": Json }; Returns: string

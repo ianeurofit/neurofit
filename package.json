@@ -17,6 +17,7 @@
     "db:types": "pnpm dlx supabase@2.120.0 gen types typescript --local --schema public > app/types/database.types.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@nuxt/icon": "^1.10.3",
     "@nuxt/image": "2.0.0",
     "@nuxt/ui": "^3.0.0",

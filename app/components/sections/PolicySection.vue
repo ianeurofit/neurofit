@@ -8,6 +8,9 @@
  */
 const { t, tm, rt, locale } = useI18n()
 
+// HU045 CA-07: the provider in force, when the assistant is on.
+const { data: ai } = useFetch<{ info: { provider: string, retentionDays: number } | null }>('/api/ai-info')
+
 useSeoMeta({
   title: () => t('policy.seoTitle'),
   description: () => t('policy.seoDescription'),
@@ -381,9 +384,16 @@ function scrollToSection(id: string) {
             </h2>
           </template>
           <div class="space-y-3 text-toned leading-relaxed">
-            <p>{{ t('privacy.aiProvider.provider') }}</p>
-            <p>{{ t('privacy.aiProvider.data') }}</p>
-            <p>{{ t('privacy.aiProvider.retention') }}</p>
+            <template v-if="ai?.info">
+              <p>{{ t('privacy.aiProvider.activeProvider', { provider: ai.info.provider }) }}</p>
+              <p>{{ t('privacy.aiProvider.data') }}</p>
+              <p>{{ t('privacy.aiProvider.activeRetention', { days: ai.info.retentionDays }) }}</p>
+            </template>
+            <template v-else>
+              <p>{{ t('privacy.aiProvider.provider') }}</p>
+              <p>{{ t('privacy.aiProvider.data') }}</p>
+              <p>{{ t('privacy.aiProvider.retention') }}</p>
+            </template>
           </div>
         </UCard>
       </div>

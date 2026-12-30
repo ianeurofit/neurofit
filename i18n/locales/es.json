@@ -118,7 +118,9 @@
       "scale_options": "Opciones de escala",
       "scoring_models": "Modelos de puntaje",
       "alert_rules": "Reglas de alerta",
-      "recommendation_templates": "Plantillas de recomendación"
+      "recommendation_templates": "Plantillas de recomendación",
+      "ai_settings": "Configuración de IA",
+      "ai_provider_keys": "Claves de IA"
     },
     "system": "Sistema",
     "empty": "Aún no hay cambios registrados.",
@@ -384,7 +386,8 @@
       "roadmap": "Road Map",
       "tests": "Gestión de evaluaciones",
       "users": "Usuarios",
-      "templates": "Plantillas"
+      "templates": "Plantillas",
+      "ai": "Configuración de IA"
     },
     "newUser": {
       "activeAccount": "Cuenta activa",
@@ -512,7 +515,8 @@
       "testQuestions": "Preguntas del test",
       "evaluation": "Tu evaluación",
       "scoring": "Puntaje y alertas",
-      "templates": "Plantillas del plan"
+      "templates": "Plantillas del plan",
+      "aiSettings": "Configuración de IA"
     },
     "user": {
       "comingSoon": "Muy pronto disponible.",
@@ -2033,8 +2037,68 @@
     "aiProvider": {
       "title": "Proveedor de inteligencia artificial",
       "provider": "Hoy ningún proveedor externo de inteligencia artificial recibe tus datos. Antes de activar uno, aquí se indicará cuál es.",
-      "data": "Cuando se active, solo recibirá lo necesario para la conversación, sin tu nombre, correo, teléfono ni documento.",
-      "retention": "Su política de retención se publicará en esta sección junto con su nombre."
+      "data": "Solo recibe lo necesario para la conversación, sin tu nombre, correo, teléfono ni documento.",
+      "retention": "Su política de retención se publicará en esta sección junto con su nombre.",
+      "activeProvider": "El asistente usa {provider}.",
+      "activeRetention": "El proveedor conserva los datos de la conversación hasta {days} días."
+    }
+  },
+  "ai": {
+    "settings": {
+      "title": "Configuración de IA",
+      "intro": "Elige qué proveedor responde en la conversación. Los cambios se aplican en el siguiente turno.",
+      "loading": "Cargando…",
+      "loadError": "No se pudo leer la configuración",
+      "provider": "Proveedor",
+      "model": "Modelo",
+      "modelHelp": "Los modelos disponibles del proveedor elegido.",
+      "region": "Región de procesamiento",
+      "regions": {
+        "global": "Global",
+        "us": "Estados Unidos"
+      },
+      "retention": "Días de retención",
+      "retentionHelp": "Lo que se informa en la política de privacidad; debe coincidir con el contrato del proveedor.",
+      "active": "Asistente activado",
+      "save": "Guardar",
+      "saved": "Configuración guardada",
+      "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+      "test": "Probar conexión",
+      "testOk": "Conexión correcta",
+      "missingKey": {
+        "title": "Falta la clave de API",
+        "text": "Pega abajo la clave de este proveedor para probar la conexión y activar el asistente."
+      },
+      "errors": {
+        "unknown_provider": "Elige un proveedor de la lista.",
+        "invalid_model": "Elige el modelo.",
+        "invalid_region": "Elige una región.",
+        "invalid_retention": "Los días deben ser un número entre 0 y 3650.",
+        "invalid_active": "Indica si el asistente está activado."
+      },
+      "reasons": {
+        "missing_key": "Falta la clave de API.",
+        "invalid_settings": "Revisa los datos.",
+        "invalid_key": "El proveedor rechazó la clave.",
+        "forbidden": "La clave no tiene permiso para este modelo.",
+        "unknown_model": "El proveedor no conoce ese modelo.",
+        "bad_request": "El proveedor rechazó la petición: revisa modelo, región o créditos.",
+        "rate_limited": "El proveedor está limitando las peticiones. Espera un momento.",
+        "unreachable": "No se pudo conectar con el proveedor.",
+        "provider_error": "El proveedor respondió con un error."
+      },
+      "modelSearch": "Buscar modelo…",
+      "key": {
+        "label": "Clave de API",
+        "save": "Guardar clave",
+        "remove": "Quitar clave",
+        "saved": "Clave guardada",
+        "removed": "Clave quitada",
+        "help": "Pégala aquí. Se guarda cifrada y no se vuelve a mostrar.",
+        "stored": "Hay una clave guardada que termina en {hint}. Pega otra para reemplazarla.",
+        "fromServer": "Se usa la clave definida en el servidor. Si pegas una aquí, tendrá prioridad.",
+        "invalid": "Esa clave no parece válida: revisa que esté completa y sin espacios."
+      }
     }
   }
 }

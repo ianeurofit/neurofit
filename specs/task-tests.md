@@ -590,17 +590,17 @@ Spec: [HU025-spec.md](HU025-spec.md) · Requiere: HU014 · Lógica en: `shared/u
 
 Spec: [HU045-spec.md](HU045-spec.md) · Requiere: HU001, HU024, TK-S3-01 · Lógica en: `shared/utils/aiSettings.ts`, `server/utils/llm/client.ts`
 
-- [ ] **TK-HU045-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/ai_settings.test.sql`: `user` y `evaluator` leen → 0 filas; `superuser` cambia el modelo → fila en `audit_log` · Tests: T-HU045-04
-- [ ] **TK-HU045-02** · Migración: `<ts>_create_ai_settings.sql`: tabla `ai_settings` con RLS y auditoría. Regenerar `database.types.ts`
-- [ ] **TK-HU045-03** · Escribir la prueba unit en `test/unit/llm/aiSettings.test.ts` y la lógica mínima hasta verde: validación y `publicAiInfo` · Tests: T-HU045-01, T-HU045-08
-- [ ] **TK-HU045-04** · Escribir la prueba unit en `test/unit/llm/createLlmClient.test.ts` y la lógica mínima hasta verde: adaptador según configuración; sin configuración o clave → `assistant_unavailable` · Tests: T-HU045-02, T-HU045-06
-- [ ] **TK-HU045-05** · Adaptador de `LlmClient` para el primer proveedor elegido (D-6), leyendo la documentación vigente de su API
-- [ ] **TK-HU045-06** · Endpoints `GET` y `PUT /api/admin/ai-settings`: `requireRole` de `superuser`, sin devolver la clave · Tests: T-HU045-03
-- [ ] **TK-HU045-07** · Endpoint `POST /api/admin/ai-settings/test` · Tests: T-HU045-05
-- [ ] **TK-HU045-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `ai.settings.*`
-- [ ] **TK-HU045-09** · Interfaz `pages/dashboard/ia.vue` y entrada en el menú del superusuario; `/politicas` muestra proveedor y retención · Tests: T-HU045-07
-- [ ] **TK-HU045-10** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU045-11** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU045-01…08
+- [x] **TK-HU045-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/ai_settings.test.sql`: `user` y `evaluator` leen → 0 filas; `superuser` cambia el modelo → fila en `audit_log` · Tests: T-HU045-04
+- [x] **TK-HU045-02** · Migración: `<ts>_create_ai_settings.sql`: tabla `ai_settings` con RLS y auditoría. Regenerar `database.types.ts` *(2026-12-30: `20261230170000_create_ai_settings.sql`, aplicada solo en local)*
+- [x] **TK-HU045-03** · Escribir la prueba unit en `test/unit/llm/aiSettings.test.ts` y la lógica mínima hasta verde: validación y `publicAiInfo` · Tests: T-HU045-01, T-HU045-08
+- [x] **TK-HU045-04** · Escribir la prueba unit en `test/unit/llm/createLlmClient.test.ts` y la lógica mínima hasta verde: adaptador según configuración; sin configuración o clave → `assistant_unavailable` · Tests: T-HU045-02, T-HU045-06
+- [x] **TK-HU045-05** · Adaptador de `LlmClient` para el primer proveedor elegido (D-6), leyendo la documentación vigente de su API *(Anthropic, `server/utils/llm/anthropic.ts`; probado con un SDK simulado, falta la llamada real a Anthropic; la conexión real se probó con Google el 2026-12-30)*
+- [x] **TK-HU045-06** · Endpoints `GET` y `PUT /api/admin/ai-settings`: `requireRole` de `superuser`, sin devolver la clave · Tests: T-HU045-03 *(2026-12-30: el superusuario pega las claves en la sección; `20261230180000_create_ai_provider_keys.sql`, solo en local)*
+- [x] **TK-HU045-07** · Endpoint `POST /api/admin/ai-settings/test` · Tests: T-HU045-05
+- [x] **TK-HU045-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `ai.settings.*`
+- [x] **TK-HU045-09** · Interfaz `pages/dashboard/ia.vue` y entrada en el menú del superusuario; `/politicas` muestra proveedor y retención · Tests: T-HU045-07
+- [x] **TK-HU045-10** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(aprobada por el usuario el 2026-12-30)*
+- [x] **TK-HU045-11** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU045-01…08
 
 ### HU016 · Slot-filling con function calling y salidas estructuradas · P0
 

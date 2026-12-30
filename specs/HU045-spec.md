@@ -2,7 +2,7 @@
 
 > **Prioridad:** P0 · **Sprint:** 3 · **Épica 4 — Asistente conversacional**  
 > **Dependencias:** [HU001](HU001-spec.md), [HU024](HU024-spec.md), interfaz `LlmClient` (TK-S3-01)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Implementada
 
 ## 1. Historia
 
@@ -12,7 +12,7 @@
 
 - **CA-01.** **Dado** el panel del superusuario, **cuando** abro "Configuración de IA", **entonces** puedo elegir proveedor, modelo, región, días de retención y activar o desactivar el asistente.
 - **CA-02.** **Dado** un cambio guardado, **cuando** empieza el siguiente turno de conversación, **entonces** se usa la nueva configuración sin desplegar de nuevo.
-- **CA-03.** La clave del proveedor nunca se guarda en la base ni llega al navegador; la sección solo indica si está definida en el servidor.
+- **CA-03.** El superusuario pega la clave del proveedor en la sección y puede cambiarla o quitarla. Se guarda cifrada (Supabase Vault), solo la lee el servidor y nunca vuelve al navegador; la sección muestra sus últimos 4 caracteres. *(Cambiado el 2026-12-30 a petición del usuario; antes la clave solo se definía en el servidor. Las variables de entorno siguen sirviendo.)*
 - **CA-04.** Puedo probar la conexión antes de activar la configuración.
 - **CA-05.** Sin configuración activa, el asistente aparece como no disponible y el formulario sigue funcionando.
 - **CA-06.** Solo `superuser` ve y cambia la configuración, y cada cambio queda en la auditoría.
@@ -48,7 +48,7 @@ export function publicAiInfo(settings: AiSettings | null): { provider: string, r
 export function createLlmClient(settings: AiSettings | null, env: Record<string, string | undefined>): LlmClient
 ```
 
-**API.** `GET` · `PUT /api/admin/ai-settings` · `POST /api/admin/ai-settings/test`
+**API.** `GET` · `PUT /api/admin/ai-settings` · `POST /api/admin/ai-settings/test` · `GET /api/admin/ai-settings/models` · `PUT` y `DELETE /api/admin/ai-settings/keys`
 
 **Interfaz.** `pages/dashboard/ia.vue`, visible solo para `superuser`.
 
@@ -73,5 +73,7 @@ Una prueba se nombra con su id: `it('T-HU045-01 …')`. La HU pasa a **Implement
 
 ## 6. Fuera de alcance y preguntas abiertas
 
-- Editar el prompt, los límites de seguridad o las claves desde la interfaz.
-- **Pregunta abierta:** con qué proveedor o proveedores se construyen los primeros adaptadores (D-6).
+- Editar el prompt o los límites de seguridad desde la interfaz.
+- **Decidido (2026-12-30):** hay adaptadores para Anthropic, OpenAI, Google (Gemini), xAI (Grok), DeepSeek, Mistral y OpenRouter.
+- **Decidido (2026-12-30):** el modelo se elige de la lista del proveedor (`AI_PROVIDERS[].models`).
+- **Decidido (2026-12-30):** el primer adaptador es el de Anthropic (Claude). Se podrán sumar otros (p. ej. DeepSeek) según decida la dirección.
