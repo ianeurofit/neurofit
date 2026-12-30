@@ -1635,7 +1635,13 @@
       "approve": "Aprobar pista",
       "approveHelp": "Guarda la pregunta antes de aprobar su pista.",
       "approved": "Pista aprobada",
-      "editResets": "Si cambias una pista aprobada y guardas, vuelve a borrador."
+      "editResets": "Si cambias una pista aprobada y guardas, vuelve a borrador.",
+      "yesNo": {
+        "yes": "Cuenta como sí",
+        "no": "Cuenta como no",
+        "unclear": "Dudosa: volver a preguntar"
+      },
+      "examplesYesNo": "Frases propias de esta pregunta. Mandan sobre la lista general."
     },
     "scoringOpen": "Puntaje y alertas"
   },
@@ -2100,6 +2106,21 @@
         "fromServer": "Se usa la clave definida en el servidor. Si pegas una aquí, tendrá prioridad.",
         "invalid": "Esa clave no parece válida: revisa que esté completa y sin espacios."
       }
+    },
+    "tester": {
+      "title": "Probador de frases",
+      "intro": "Escribe como hablaría un paciente y mira qué respuesta se entendería. No guarda nada ni usa la clave de IA.",
+      "question": "Pregunta",
+      "phrase": "Frase",
+      "understood": "Se entendería",
+      "clarify": "No es clara: el asistente pediría una aclaración.",
+      "anchor": "Falta el número: el asistente preguntaría con una escala.",
+      "unknown": "No se reconoce: decidiría el modelo.",
+      "yes": "Sí",
+      "no": "No",
+      "loadError": "No se pudieron leer las preguntas.",
+      "empty": "No hay preguntas en los tests.",
+      "draft": "borrador"
     }
   },
   "safety": {

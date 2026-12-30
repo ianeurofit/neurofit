@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { isSensitive, needsExamples, normalizeHint, validateHint } from '#shared/utils/hints'
+import { YES_NO_VALUES, isSensitive, needsExamples, normalizeHint, validateHint } from '#shared/utils/hints'
 import type { HintFormState } from '#shared/utils/hints'
 import type { HintStatus, QuestionOption, QuestionType } from '#shared/types/assessment'
 
@@ -32,7 +32,11 @@ const tabs = computed(() => LOCALES.map(value => ({ value, label: t(`tests.hints
 const code = computed(() => props.code.trim().toUpperCase())
 const scale = computed(() => needsExamples({ type: props.type, options: props.options }))
 const sensitiveRequired = computed(() => isSensitive(code.value))
-const valueItems = computed(() => props.options.map(option => ({ value: option.value, label: localizedText(option.label, locale.value) })))
+// HU017 CA-07: a yes/no question has no options; its phrases stand for yes, no or doubt.
+const yesNo = computed(() => props.type === 'true_false')
+const valueItems = computed(() => yesNo.value
+  ? YES_NO_VALUES.map(value => ({ value, label: t(`tests.hints.yesNo.${value}`) }))
+  : props.options.map(option => ({ value: option.value, label: localizedText(option.label, locale.value) })))
 
 /** What the hint still needs before it can be approved, with the language of each problem. */
 const issues = computed(() => validateHint({
@@ -58,7 +62,7 @@ function setText(item: { value?: string | number }, value: string) {
 const examplesOf = (language: HintLocale) => hint.value.examples.filter(example => example.locale === language)
 
 function addExample(language: HintLocale) {
-  hint.value.examples.push({ text: '', locale: language, value: props.options[0]?.value ?? '' })
+  hint.value.examples.push({ text: '', locale: language, value: valueItems.value[0]?.value ?? '' })
 }
 
 function removeExample(index: number, language: HintLocale) {
@@ -122,14 +126,14 @@ function onApprove() {
           </UFormField>
 
           <fieldset
-            v-if="options.length"
+            v-if="valueItems.length"
             class="space-y-2"
           >
             <legend class="text-sm font-medium">
               {{ t('tests.hints.examples') }}
             </legend>
             <p class="text-xs text-neutral-600 dark:text-neutral-300">
-              {{ scale ? t('tests.hints.examplesRequired') : t('tests.hints.examplesHelp') }}
+              {{ yesNo ? t('tests.hints.examplesYesNo') : scale ? t('tests.hints.examplesRequired') : t('tests.hints.examplesHelp') }}
             </p>
 
             <ul class="space-y-2">

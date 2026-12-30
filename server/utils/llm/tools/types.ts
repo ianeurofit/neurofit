@@ -2,9 +2,14 @@ import type { AnswerInsert } from '../../answers'
 import type { SaveQuestion } from '../../saveAnswer'
 import type { ConversationState } from '../conversationState'
 import type { CrisisReason } from '../../../../shared/utils/safety'
-import type { AssessmentStatus, AnswerState, AnswerValue, Condition } from '../../../../shared/types/assessment'
+import type { AssessmentStatus, AnswerState, AnswerValue, Condition, HintExample, Locale, LocalizedText } from '../../../../shared/types/assessment'
 
-export type ToolQuestion = Pick<SaveQuestion, 'id' | 'code' | 'type' | 'config' | 'options' | 'required' | 'allows_decline'> & { dependsOn: Condition | null }
+export type ToolQuestion = Pick<SaveQuestion, 'id' | 'code' | 'type' | 'config' | 'required' | 'allows_decline'> & {
+  options: Array<SaveQuestion['options'][number] & { label?: LocalizedText }>
+  dependsOn: Condition | null
+  /** HU033: phrases and the value they stand for (HU017). */
+  examples?: HintExample[]
+}
 
 export interface StoredAnswer { questionCode: string, value: AnswerValue | null, state: AnswerState, needsConfirmation: boolean }
 
@@ -44,6 +49,8 @@ export interface ToolContext {
   /** The message of the patient this turn answers. */
   messageId: string
   answeredBy: string
+  /** The language of the conversation; Spanish when not said. */
+  locale?: Locale
   threshold?: number
   /** Updated by each call; the caller stores it. */
   state: ConversationState

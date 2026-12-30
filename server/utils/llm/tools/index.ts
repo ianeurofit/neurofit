@@ -3,7 +3,7 @@ import { canFinish } from '../../../../shared/utils/progress'
 import { validateAnswer } from '../../../../shared/utils/validateAnswer'
 import type { AnswerValue } from '../../../../shared/types/assessment'
 import type { LlmTool, LlmToolCall } from '../types'
-import { decideSave } from './saveAnswer'
+import { checkWords, decideSave } from './saveAnswer'
 import type { SaveAnswerArgs } from './saveAnswer'
 import type { ExtractionAction, ToolContext, ToolResult } from './types'
 
@@ -147,7 +147,14 @@ export async function runTool(call: LlmToolCall, ctx: ToolContext): Promise<Tool
 
   // The validated value: text trimmed, repeated options removed.
   const value = (validateAnswer(question, input.value) as { value: AnswerValue }).value
-  const needsConfirmation = decision === 'confirm'
+  // HU017: the words are checked against the value; they never change it.
+  const words = checkWords(question, value, input.evidence, ctx.locale)
+  if (words === 'needs_anchor' || words === 'needs_clarification') {
+    // Not a mistake of the model: it has to ask the patient, and no retry is spent.
+    await record(ctx, 'rejected', question.id, { tool: call.name, error: words, evidence: input.evidence })
+    return { ok: false, error: words }
+  }
+  const needsConfirmation = decision === 'confirm' || words === 'disagree'
   await ctx.repo.upsertAnswer(buildAnswerRow(question, value, { ...row, confidence: input.confidence, evidence: input.evidence, needsConfirmation }))
   const action = needsConfirmation ? 'needs_confirmation' : stored ? 'updated' : 'saved'
   await record(ctx, action, question.id, { value, confidence: input.confidence, evidence: input.evidence })

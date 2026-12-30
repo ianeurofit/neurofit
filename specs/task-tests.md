@@ -639,15 +639,26 @@ Spec: [HU019-spec.md](HU019-spec.md) · Requiere: HU016 · Lógica en: `shared/u
 
 Spec: [HU017-spec.md](HU017-spec.md) · Requiere: HU016, HU033 · Lógica en: `shared/utils/nlMapping.ts`
 
-- [ ] **TK-HU017-01** · Migración: Ejemplos por pregunta en `questions.conversational_hint.examples` (HU033). Regenerar `database.types.ts`
-- [ ] **TK-HU017-02** · Escribir la prueba unit en `test/unit/nl/mapFrequency.test.ts` y la lógica mínima hasta verde: 'casi siempre', 'a veces me pasa', 'never' → Siempre/A menudo, A veces, Nunca · Tests: T-HU017-01
-- [ ] **TK-HU017-03** · Escribir la prueba unit en `test/unit/nl/extractNumber.test.ts` y la lógica mínima hasta verde: 'bastante' → null · Tests: T-HU017-02
-- [ ] **TK-HU017-04** · Escribir la prueba unit en `test/unit/nl/mapYesNo.test.ts` y la lógica mínima hasta verde: 'sí, claro', 'no', 'depende' → true, false, null · Tests: T-HU017-03
-- [ ] **TK-HU017-05** · Escribir la prueba unit en `test/unit/nl/mapOptions.test.ts` y la lógica mínima hasta verde: 'camino y nado, y hago tai chi' → values ['walk','swim'], other 'tai chi' · Tests: T-HU017-04
-- [ ] **TK-HU017-06** · Escribir la prueba unit en `test/unit/nl/extractNumber.test.ts` y la lógica mínima hasta verde: 'unas 5 horas y media', 'entre 5 y 6' → 5,5; 5,5 con confianza reducida · Tests: T-HU017-05
-- [ ] **TK-HU017-07** · Escribir la prueba unit en `test/unit/nl/regressionSuite.test.ts` y la lógica mínima hasta verde: suite completa es y en → aciertos ≥ 90 % · Tests: T-HU017-06
-- [ ] **TK-HU017-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `shared/utils/nlMapping/{es,en}.ts`
-- [ ] **TK-HU017-09** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU017-01…06
+> **Lista de expresiones (para revisar o corregir qué entiende el asistente):** [español](../shared/utils/nlMapping/es.ts) · [inglés](../shared/utils/nlMapping/en.ts)
+>
+> - `FREQUENCY`, `DAYS`, `COMPARISON`, `AGREEMENT`: frases de cada escala.
+> - `YES`, `NO`, `STATEMENT`: lo que cuenta como sí o no ("me lo diagnosticaron…").
+> - `UNCLEAR`, `DOUBT`: lo que hace que el asistente vuelva a preguntar.
+>
+> Pendiente: la psicóloga revisa estas listas antes de usarlas con pacientes reales. Se prueban en **Configuración de IA → Probador de frases**; los cambios a las listas los hace el equipo de desarrollo.
+
+- [x] **TK-HU017-01** · Migración: Ejemplos por pregunta en `questions.conversational_hint.examples` (HU033). Regenerar `database.types.ts` *(2026-12-30: sin migración; los ejemplos ya existían)*
+- [x] **TK-HU017-02** · Escribir la prueba unit en `test/unit/nl/mapFrequency.test.ts` y la lógica mínima hasta verde: 'casi siempre', 'a veces me pasa', 'never' → Siempre/A menudo, A veces, Nunca · Tests: T-HU017-01
+- [x] **TK-HU017-03** · Escribir la prueba unit en `test/unit/nl/extractNumber.test.ts` y la lógica mínima hasta verde: 'bastante' → null · Tests: T-HU017-02
+- [x] **TK-HU017-04** · Escribir la prueba unit en `test/unit/nl/mapYesNo.test.ts` y la lógica mínima hasta verde: 'sí, claro', 'no', 'depende' → true, false, null · Tests: T-HU017-03
+- [x] **TK-HU017-05** · Escribir la prueba unit en `test/unit/nl/mapOptions.test.ts` y la lógica mínima hasta verde: 'camino y nado, y hago tai chi' → values ['walk','swim'], other 'tai chi' · Tests: T-HU017-04
+- [x] **TK-HU017-06** · Escribir la prueba unit en `test/unit/nl/extractNumber.test.ts` y la lógica mínima hasta verde: 'unas 5 horas y media', 'entre 5 y 6' → 5,5; 5,5 con confianza reducida · Tests: T-HU017-05
+- [x] **TK-HU017-07** · Escribir la prueba unit en `test/unit/nl/regressionSuite.test.ts` y la lógica mínima hasta verde: suite completa es y en → aciertos ≥ 90 % · Tests: T-HU017-06
+- [x] **TK-HU017-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `shared/utils/nlMapping/{es,en}.ts` *(2026-12-30: los textos del probador; los diccionarios quedan en `shared/utils/nlMapping/`)*
+- [x] **TK-HU017-10** · Escribir la prueba en `test/unit/nl/mapYesNo.test.ts` y la lógica: las frases de la pregunta (sí, no, dudosa) mandan sobre la lista general · Tests: T-HU017-07
+- [x] **TK-HU017-11** · Editor de la pregunta (HU033): añadir y quitar esas frases en preguntas de Sí/No, en `es` y `en`, con sus textos en `i18n/locales` · Tests: T-HU017-08
+- [x] **TK-HU017-12** · El probador y la verificación de `runTool` usan las frases de la pregunta · Tests: T-HU017-07
+- [x] **TK-HU017-09** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** (después de TK-HU017-10…12) · Tests: T-HU017-01…08 *(2026-12-30: el usuario probó en local las frases por pregunta)*
 
 ### HU018 · Control de cobertura y cierre de la conversación · P0
 

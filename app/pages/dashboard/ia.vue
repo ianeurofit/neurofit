@@ -269,6 +269,8 @@ async function test() {
           />
         </div>
       </form>
+
+      <AdminPhraseTester />
     </div>
   </div>
 </template>

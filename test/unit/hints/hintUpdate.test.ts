@@ -34,6 +34,12 @@ describe('hintUpdate (PATCH /api/admin/questions/:id/hint)', () => {
 })
 
 describe('normalizeHint', () => {
+  it('T-HU017-08 keeps the phrases of a hint whose text is not written yet', () => {
+    const examples = [{ text: 'vivo con mi perro', locale: 'es', value: 'no' }]
+
+    expect(normalizeHint({ es: '', en: '', examples })).toEqual({ es: '', examples })
+  })
+
   it('HU033 RF-01 keeps es, en, examples and sensitive; trims and drops empty parts', () => {
     expect(normalizeHint({
       es: ' Averigua. ', en: '', sensitive: true, extra: 'x',

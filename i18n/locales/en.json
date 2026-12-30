@@ -1635,7 +1635,13 @@
       "approve": "Approve hint",
       "approveHelp": "Save the question before approving its hint.",
       "approved": "Hint approved",
-      "editResets": "If you change an approved hint and save, it goes back to draft."
+      "editResets": "If you change an approved hint and save, it goes back to draft.",
+      "yesNo": {
+        "yes": "Counts as yes",
+        "no": "Counts as no",
+        "unclear": "Doubtful: ask again"
+      },
+      "examplesYesNo": "Phrases of this question. They come before the general list."
     },
     "scoringOpen": "Scoring and alerts"
   },
@@ -2100,6 +2106,21 @@
         "fromServer": "The key set on the server is used. One pasted here takes priority.",
         "invalid": "That key does not look valid: check it is complete and has no spaces."
       }
+    },
+    "tester": {
+      "title": "Phrase tester",
+      "intro": "Write as a patient would speak and see which answer would be understood. Nothing is saved and the AI key is not used.",
+      "question": "Question",
+      "phrase": "Phrase",
+      "understood": "It would be understood as",
+      "clarify": "Not clear: the assistant would ask again.",
+      "anchor": "The number is missing: the assistant would ask with a scale.",
+      "unknown": "Not recognised: the model would decide.",
+      "yes": "Yes",
+      "no": "No",
+      "loadError": "The questions could not be read.",
+      "empty": "The tests have no questions.",
+      "draft": "draft"
     }
   },
   "safety": {

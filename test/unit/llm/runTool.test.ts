@@ -112,4 +112,29 @@ describe('runTool', () => {
     expect(await runTool(call('escalate_safety', {}), ctx)).toMatchObject({ ok: true, escalated: 'other' })
     expect(events.map(event => event.action)).toEqual(['escalated', 'escalated'])
   })
+
+  it('T-HU017-01 marks to confirm an answer the words do not support', async () => {
+    const frequency = ['never', 'rarely', 'sometimes', 'often', 'always'].map(value => ({ value, score: null, isExclusive: false }))
+    const { ctx, written } = toolContext({ questions: [question('SLP_003', { options: frequency })] })
+
+    const result = await runTool(call('save_answer', { question_code: 'SLP_003', value: 'always', confidence: 0.95, evidence: 'casi nunca' }), ctx)
+
+    // The model's value is kept; only the mark changes.
+    expect(result).toMatchObject({ ok: true, needsConfirmation: true })
+    expect(written[0]).toMatchObject({ value: { v: 'always' }, needs_confirmation: true })
+  })
+
+  it('T-HU017-02 T-HU017-03 asks for the anchor or for a clear yes before saving', async () => {
+    const { ctx, written } = toolContext({ questions: [
+      question('STR_001', { type: 'numeric_scale', options: [] }),
+      question('DAT_009', { type: 'true_false', options: [] }),
+    ] })
+
+    expect(await runTool(call('save_answer', { question_code: 'STR_001', value: 7, confidence: 0.9, evidence: 'bastante' }), ctx))
+      .toMatchObject({ ok: false, error: 'needs_anchor' })
+    expect(await runTool(call('save_answer', { question_code: 'DAT_009', value: true, confidence: 0.9, evidence: 'depende' }), ctx))
+      .toMatchObject({ ok: false, error: 'needs_clarification' })
+    expect(written).toEqual([])
+    expect(ctx.state.retries).toBe(0)
+  })
 })

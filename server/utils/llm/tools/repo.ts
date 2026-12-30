@@ -4,7 +4,7 @@ import { generateResult } from '../../results'
 import { resultDeps } from '../../resultDeps'
 import { currentScoringModel } from '../../scoring'
 import { completeAssessment, toFormAnswer } from '../../../../shared/utils/assessment'
-import type { AssessmentStatus, Condition, QuestionType } from '../../../../shared/types/assessment'
+import type { AssessmentStatus, Condition, ConversationalHint, LocalizedText, QuestionType } from '../../../../shared/types/assessment'
 import type { ToolQuestion, ToolRepo } from './types'
 import type { Database, Json } from '~~/app/types/database.types'
 import { serverSupabaseServiceRole } from '#supabase/server'
@@ -33,7 +33,7 @@ export function createToolRepo(event: H3Event, assessmentId: string): ToolRepo {
     if (cached) return cached
     if (!testId) await assessment()
     const { data, error } = await admin.from('questions')
-      .select('id, code, type, config, required, allows_decline, depends_on, position, section:test_sections(position), options:question_options(value, score, position, is_exclusive)')
+      .select('id, code, type, config, required, allows_decline, depends_on, position, conversational_hint, section:test_sections(position), options:question_options(value, label, score, position, is_exclusive)')
       .eq('test_id', testId).eq('active', true)
     if (error) fail('questions')
     cached = data!
@@ -46,8 +46,9 @@ export function createToolRepo(event: H3Event, assessmentId: string): ToolRepo {
         required: row.required,
         allows_decline: row.allows_decline,
         dependsOn: row.depends_on as Condition | null,
+        examples: (row.conversational_hint as ConversationalHint | null)?.examples ?? [],
         options: [...row.options].sort((a, b) => a.position - b.position)
-          .map(option => ({ value: option.value, score: option.score === null ? null : Number(option.score), isExclusive: option.is_exclusive })),
+          .map(option => ({ value: option.value, score: option.score === null ? null : Number(option.score), isExclusive: option.is_exclusive, label: option.label as LocalizedText })),
       }))
     return cached
   }

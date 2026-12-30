@@ -32,6 +32,7 @@ export interface TurnResult {
 
 export async function processTurn(input: TurnInput, { client, ctx }: { client: LlmClient, ctx: ToolContext }): Promise<TurnResult> {
   ctx.state = startTurn(ctx.state)
+  ctx.locale = input.locale
   let crisis: CrisisReason | null = null
   let failed: string | undefined
   let said = ''

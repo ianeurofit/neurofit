@@ -634,10 +634,10 @@ Spec: [HU017-spec.md](HU017-spec.md) · Depende de: [HU016](HU016-spec.md), [HU0
 
 | Tarea | | Descripción | Cubre | Tras |
 |---|---|---|---|---|
-| `TA-HU017-01` | ☐ | Escribir primero las pruebas y verlas fallar: `test/unit/nl/extractNumber.test.ts`, `test/unit/nl/mapFrequency.test.ts`, `test/unit/nl/mapOptions.test.ts`, `test/unit/nl/mapYesNo.test.ts`, `test/unit/nl/regressionSuite.test.ts` | T-HU017-01…06 | — |
-| `TA-HU017-02` | ☐ | Migración y RLS: Ejemplos por pregunta en `questions.conversational_hint.examples` (HU033) | §4 Datos | TA-HU017-01 |
-| `TA-HU017-03` | ☐ | Implementar en `shared/utils/nlMapping.ts`: `mapFrequency`, `mapYesNo`, `mapOptions`, `extractNumber` | §4 Lógica | TA-HU017-02 |
-| `TA-HU017-04` | ☐ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU017-01…06 | TA-HU017-03 |
+| `TA-HU017-01` | ☑ | Escribir primero las pruebas y verlas fallar: `test/unit/nl/extractNumber.test.ts`, `test/unit/nl/mapFrequency.test.ts`, `test/unit/nl/mapOptions.test.ts`, `test/unit/nl/mapYesNo.test.ts`, `test/unit/nl/regressionSuite.test.ts` | T-HU017-01…06 | — |
+| `TA-HU017-02` | ☑ | Migración y RLS: Ejemplos por pregunta en `questions.conversational_hint.examples` (HU033) | §4 Datos | TA-HU017-01 |
+| `TA-HU017-03` | ☑ | Implementar en `shared/utils/nlMapping.ts`: `mapFrequency`, `mapYesNo`, `mapOptions`, `extractNumber` | §4 Lógica | TA-HU017-02 |
+| `TA-HU017-04` | ☑ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU017-01…06 | TA-HU017-03 |
 
 #### HU018 · Control de cobertura y cierre de la conversación · P0
 
