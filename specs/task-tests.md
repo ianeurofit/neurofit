@@ -559,8 +559,8 @@ Spec: [HU010-spec.md](HU010-spec.md) · Requiere: HU005, HU022, HU023, HU036 · 
 - [x] **TK-HU010-11** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `scoring.*`, `templates.*`
 - [x] **TK-HU010-12** · Interfaz `pages/dashboard/tests/[id]/puntaje.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
 - [x] **TK-HU010-13** · Interfaz `pages/dashboard/plantillas.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU010-14** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(pendiente: la confirma el usuario)*
-- [ ] **TK-HU010-15** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU010-01…06 *(queda abierta hasta la revisión manual TK-HU010-14)*
+- [x] **TK-HU010-14** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(aprobada por el usuario el 2026-12-30)*
+- [x] **TK-HU010-15** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU010-01…06 *(2026-12-30: 683 pruebas, lint, typecheck y pgTAP en verde; `publish_test` ejecutada sin las evaluaciones de la base local, dentro de una transacción deshecha)*
 
 ### HU025 · Privacidad y derechos del titular · P0
 

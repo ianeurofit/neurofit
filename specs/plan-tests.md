@@ -568,12 +568,12 @@ Spec: [HU010-spec.md](HU010-spec.md) · Depende de: [HU005](HU005-spec.md), [HU0
 
 | Tarea | | Descripción | Cubre | Tras |
 |---|---|---|---|---|
-| `TA-HU010-01` | ☐ | Escribir primero las pruebas y verlas fallar: `test/unit/results/recalculate.test.ts`, `test/unit/scoring/scoringConfig.test.ts` | T-HU010-01…03, T-HU010-05…06 | — |
-| `TA-HU010-02` | ☐ | Migración y RLS: `<ts>_create_scoring.sql`: tablas `scoring_models` y `recommendation_templates` con RLS de estructura; escribir las pruebas pgTAP primero | T-HU010-04 | TA-HU010-01 |
-| `TA-HU010-03` | ☐ | Implementar en `shared/utils/scoringConfig.ts`: `validateWeight`, `validateAlertRule`, `bumpVersion`, `validateTemplate` | §4 Lógica | TA-HU010-02 |
-| `TA-HU010-04` | ☐ | Endpoints: `PATCH /api/admin/questions/:id/scoring` · `POST /api/admin/scoring-models/publish` · `CRUD /api/admin/recommendation-templates` · `POST /api/admin/results/:assessmentId/recalculate` | §4 API | TA-HU010-03 |
-| `TA-HU010-05` | ☐ | Interfaz: `pages/dashboard/tests/[id]/puntaje.vue` y `pages/dashboard/plantillas.vue`. Textos en `es` y `en` (`scoring.*`, `templates.*`). | §4 Interfaz, §4 i18n | TA-HU010-04 |
-| `TA-HU010-06` | ☐ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU010-01…06 | TA-HU010-05 |
+| `TA-HU010-01` | ☑ | Escribir primero las pruebas y verlas fallar: `test/unit/results/recalculate.test.ts`, `test/unit/scoring/scoringConfig.test.ts` | T-HU010-01…03, T-HU010-05…06 | — |
+| `TA-HU010-02` | ☑ | Migración y RLS: `<ts>_create_scoring.sql`: tablas `scoring_models` y `recommendation_templates` con RLS de estructura; escribir las pruebas pgTAP primero | T-HU010-04 | TA-HU010-01 |
+| `TA-HU010-03` | ☑ | Implementar en `shared/utils/scoringConfig.ts`: `validateWeight`, `validateAlertRule`, `bumpVersion`, `validateTemplate` | §4 Lógica | TA-HU010-02 |
+| `TA-HU010-04` | ☑ | Endpoints: `PATCH /api/admin/questions/:id/scoring` · `POST /api/admin/scoring-models/publish` · `CRUD /api/admin/recommendation-templates` · `POST /api/admin/results/:assessmentId/recalculate` | §4 API | TA-HU010-03 |
+| `TA-HU010-05` | ☑ | Interfaz: `pages/dashboard/tests/[id]/puntaje.vue` y `pages/dashboard/plantillas.vue`. Textos en `es` y `en` (`scoring.*`, `templates.*`). | §4 Interfaz, §4 i18n | TA-HU010-04 |
+| `TA-HU010-06` | ☑ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU010-01…06 | TA-HU010-05 |
 
 #### HU025 · Privacidad y derechos del titular · P0
 

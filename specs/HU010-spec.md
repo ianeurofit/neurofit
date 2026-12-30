@@ -2,7 +2,7 @@
 
 > **Prioridad:** P1 · **Sprint:** 3 · **Épica 2 — Gestión de tests**  
 > **Dependencias:** [HU005](HU005-spec.md), [HU022](HU022-spec.md), [HU023](HU023-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Aprobada
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Implementada
 
 > **Modelo de puntuación (aprobado 2026-12-30):** pesos, cortes, áreas, respuestas de alerta y pacientes de ejemplo se leen de [`docs/modelo-test-1.json`](../docs/modelo-test-1.json). Cambiar de modelo es reemplazar ese documento. Hoy contiene la simulación (`preliminary: true`).
 
