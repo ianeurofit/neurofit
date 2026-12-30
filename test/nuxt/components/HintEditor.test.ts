@@ -72,4 +72,18 @@ describe('HintEditor', () => {
     const unsaved = await mount({ ...yesNo, canApprove: false }, { es: 'a', en: 'b' })
     expect(unsaved.wrapper.find('[data-test="hint-approve"]').attributes('disabled')).toBeDefined()
   })
+
+  it('T-HU017-08 a yes/no question takes phrases for yes, no and doubt', async () => {
+    const { wrapper, state } = await mount({ code: 'DAT_009', type: 'true_false', options: [] }, { es: 'a', en: 'b' })
+
+    for (const locale of ['es', 'en'] as const) await wrapper.find(`[data-test="hint-add-example-${locale}"]`).trigger('click')
+    expect(state.examples.map(example => [example.locale, example.value])).toEqual([['es', 'yes'], ['en', 'yes']])
+
+    state.examples.forEach(example => Object.assign(example, { text: 'me operaron', value: 'unclear' }))
+    await nextTick()
+    expect(wrapper.findAll('[data-test="hint-issue"]')).toHaveLength(0)
+
+    await wrapper.findAll('[data-test="hint-remove-example"]')[0]!.trigger('click')
+    expect(state.examples).toHaveLength(1)
+  })
 })

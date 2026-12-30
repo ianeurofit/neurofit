@@ -33,7 +33,7 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 
 ## 4. Diseño técnico
 
-**Datos.** `<ts>_create_conversations.sql`: tablas `conversations` y `messages` con RLS por evaluación.
+**Datos.** Usa las tablas `conversations` y `messages` que crea la HU016.
 
 **Lógica.**
 

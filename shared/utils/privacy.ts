@@ -48,6 +48,7 @@ export interface ExportSource {
   answers: Array<{ assessment_id: string }>
   results: Array<{ assessment_id: string }>
   reminders: Array<{ patient_id: string }>
+  messages: Array<{ assessment_id: string }>
 }
 
 export interface ExportFile {
@@ -58,6 +59,7 @@ export interface ExportFile {
   answers: ExportSource['answers']
   results: ExportSource['results']
   reminders: ExportSource['reminders']
+  messages: ExportSource['messages']
 }
 
 /** HU025 CA-01: filtered again here, so nothing of another person can slip into the file. */
@@ -74,5 +76,6 @@ export function buildExport(data: ExportSource): ExportFile {
     answers: data.answers.filter(row => ids.has(row.assessment_id)),
     results: data.results.filter(row => ids.has(row.assessment_id)),
     reminders: own(data.reminders),
+    messages: data.messages.filter(row => ids.has(row.assessment_id)),
   }
 }

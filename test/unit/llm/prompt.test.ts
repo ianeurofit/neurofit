@@ -20,4 +20,23 @@ describe('buildSystemPrompt', () => {
     expect(prompt).not.toMatch(/tacto|tact/i)
     expect(prompt).toMatch(/English/)
   })
+
+  it('T-HU018-02 leaves out what is resolved, except what has to be confirmed', () => {
+    const questions = [pending('A_001', 'Primera.'), pending('B_001', 'Segunda.'), pending('C_001', 'Tercera.')]
+    const prompt = buildSystemPrompt(questions, 'es', [
+      { questionCode: 'A_001', value: 'x', state: 'answered' },
+      { questionCode: 'B_001', value: 'x', state: 'answered', needsConfirmation: true },
+    ])
+
+    expect(prompt).not.toContain('A_001')
+    expect(prompt).toContain('B_001: Segunda. [confirmar]')
+    expect(prompt).toContain('C_001')
+  })
+
+  it('T-HU018-03 with nothing pending it asks to sum up and wait for a yes', () => {
+    const prompt = buildSystemPrompt([pending('A_001', 'Primera.')], 'es', [{ questionCode: 'A_001', value: 'x', state: 'answered' }])
+
+    expect(prompt).toMatch(/resume/i)
+    expect(prompt).toMatch(/confirme/i)
+  })
 })

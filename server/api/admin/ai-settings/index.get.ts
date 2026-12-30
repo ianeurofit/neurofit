@@ -1,5 +1,4 @@
-import { loadAiEnv, loadKeyHints } from '../../../utils/llm/loadKeys'
-import { loadAiSettings } from '../../../utils/llm/loadSettings'
+import { loadAiEnv, loadKeyHints, loadAiSettings } from '../../../utils/aiDeps'
 import { readAiSettings } from '../../../utils/llm/settings'
 import { requireRole } from '../../../utils/requireRole'
 

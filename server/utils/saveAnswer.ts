@@ -41,6 +41,7 @@ export async function saveAnswer(deps: SaveAnswerDeps, input: SaveAnswerInput) {
   const assessment = await deps.loadAssessment(input.assessmentId)
   if (!assessment) answerError(404, 'assessment_not_found')
   if (assessment.status === 'completed') answerError(409, 'assessment_closed')
+  if (assessment.status === 'abandoned') answerError(409, 'assessment_abandoned')
 
   const question = await deps.loadQuestion(assessment.test_id, input.questionCode)
   if (!question || !question.active) answerError(422, 'question_not_in_version')

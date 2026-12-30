@@ -2,7 +2,7 @@
 
 > **Prioridad:** P0 · **Sprint:** 3 · **Épica 5 — Motor conversacional con slot-filling**  
 > **Dependencias:** [HU013](HU013-spec.md), [HU014](HU014-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Implementada
 
 ## 1. Historia
 
@@ -38,7 +38,9 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 
 ## 4. Diseño técnico
 
-**Datos.** `<ts>_create_extraction_events.sql` con RLS (solo `service_role` escribe).
+**Datos.** `<ts>_create_extraction_events.sql`: tablas `conversations`, `messages` y `extraction_events` con RLS. El dueño o el evaluador asignado abren la conversación y escriben mensajes con rol `user`; el estado, los demás mensajes y los eventos solo los escribe `service_role`. Los eventos los leen el evaluador asignado y `superuser`. La exportación y el borrado de datos (HU025) incluyen las conversaciones.
+
+*(Cambiado el 2026-12-30 al aprobar la spec: `conversations` y `messages` se crean aquí y no en la HU015, porque cada evento apunta a su mensaje.)*
 
 **Lógica.**
 
@@ -76,3 +78,4 @@ Una prueba se nombra con su id: `it('T-HU016-01 …')`. La HU pasa a **Implement
 ## 6. Fuera de alcance y preguntas abiertas
 
 - **Fuera de alcance:** Entrenamiento o ajuste fino del modelo.
+- **Decidido (2026-12-30):** en esta HU `escalate_safety` registra el evento y devuelve la señal; guardar la alerta y mostrar los recursos de ayuda es de la HU019. Sin la HU019 el asistente no se usa con pacientes reales.

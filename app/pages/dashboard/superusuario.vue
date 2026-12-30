@@ -147,5 +147,7 @@ function formatDate(value: string) {
         {{ t('dashboard.superuser.empty') }}
       </p>
     </section>
+
+    <DashboardSafetyAlerts />
   </div>
 </template>

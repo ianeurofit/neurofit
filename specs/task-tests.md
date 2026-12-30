@@ -606,64 +606,76 @@ Spec: [HU045-spec.md](HU045-spec.md) · Requiere: HU001, HU024, TK-S3-01 · Lóg
 
 Spec: [HU016-spec.md](HU016-spec.md) · Requiere: HU013, HU014 · Lógica en: `server/utils/llm/tools/index.ts`, `server/utils/llm/tools/saveAnswer.ts`
 
-- [ ] **TK-HU016-01** · Migración: `<ts>_create_extraction_events.sql` con RLS (solo `service_role` escribe). Regenerar `database.types.ts`
-- [ ] **TK-HU016-02** · Escribir la prueba unit en `test/unit/llm/tools.test.ts` y la lógica mínima hasta verde: nombres de `TOOLS` y llamada a `delete_answer` → los 6 nombres; `unknown_tool` · Tests: T-HU016-01
-- [ ] **TK-HU016-03** · Escribir la prueba unit en `test/unit/llm/decideSave.test.ts` y la lógica mínima hasta verde: confianza 0,9 con valor válido → 'save'; confianza 0,6 → 'confirm' · Tests: T-HU016-02…03
-- [ ] **TK-HU016-04** · Escribir la prueba unit en `test/unit/llm/decideSave.test.ts` y la lógica mínima hasta verde: valor 7 en una F5 → `{ reject: 'unknown_option' }` · Tests: T-HU016-04
-- [ ] **TK-HU016-05** · Escribir la prueba unit en `test/unit/llm/runTool.test.ts` y la lógica mínima hasta verde: tercer argumento inválido en el mismo turno → deja de reintentar y responde al paciente · Tests: T-HU016-05
-- [ ] **TK-HU016-06** · Escribir la prueba unit en `test/unit/repo/serviceRoleBoundary.test.ts` y la lógica mínima hasta verde: imports de `server/utils/llm` → no expone el cliente fuera de `tools/` · Tests: T-HU016-06
-- [ ] **TK-HU016-07** · Escribir la prueba unit en `test/unit/llm/runTool.test.ts` y la lógica mínima hasta verde: save_answer exitoso → crea `extraction_events` con `action: saved`; corrección de SLP_001 de 5 a 6 → upsert con 6 y evento `updated` · Tests: T-HU016-07…08
-- [ ] **TK-HU016-08** · Escribir la prueba unit en `test/unit/llm/runTool.test.ts` y la lógica mínima hasta verde: finish_assessment con 2 pendientes → `pending_required` · Tests: T-HU016-09
-- [ ] **TK-HU016-09** · Escribir la prueba unit en `test/unit/llm/conversationState.test.ts` y la lógica mínima hasta verde: serializar y restaurar el estado → objeto idéntico · Tests: T-HU016-10
-- [ ] **TK-HU016-10** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU016-01…10
+- [x] **TK-HU016-01** · Migración: `<ts>_create_extraction_events.sql` con `conversations`, `messages` y `extraction_events` y RLS, y pgTAP `supabase/tests/conversations.test.sql`. *(2026-12-30: `20261230190000_create_extraction_events.sql`, aplicada solo en local)* Regenerar `database.types.ts`
+- [x] **TK-HU016-02** · Escribir la prueba unit en `test/unit/llm/tools.test.ts` y la lógica mínima hasta verde: nombres de `TOOLS` y llamada a `delete_answer` → los 6 nombres; `unknown_tool` · Tests: T-HU016-01
+- [x] **TK-HU016-03** · Escribir la prueba unit en `test/unit/llm/decideSave.test.ts` y la lógica mínima hasta verde: confianza 0,9 con valor válido → 'save'; confianza 0,6 → 'confirm' · Tests: T-HU016-02…03
+- [x] **TK-HU016-04** · Escribir la prueba unit en `test/unit/llm/decideSave.test.ts` y la lógica mínima hasta verde: valor 7 en una F5 → `{ reject: 'unknown_option' }` · Tests: T-HU016-04
+- [x] **TK-HU016-05** · Escribir la prueba unit en `test/unit/llm/runTool.test.ts` y la lógica mínima hasta verde: tercer argumento inválido en el mismo turno → deja de reintentar y responde al paciente · Tests: T-HU016-05
+- [x] **TK-HU016-06** · Escribir la prueba unit en `test/unit/repo/serviceRoleBoundary.test.ts` y la lógica mínima hasta verde: imports de `server/utils/llm` → no expone el cliente fuera de `tools/` · Tests: T-HU016-06
+- [x] **TK-HU016-07** · Escribir la prueba unit en `test/unit/llm/runTool.test.ts` y la lógica mínima hasta verde: save_answer exitoso → crea `extraction_events` con `action: saved`; corrección de SLP_001 de 5 a 6 → upsert con 6 y evento `updated` · Tests: T-HU016-07…08
+- [x] **TK-HU016-08** · Escribir la prueba unit en `test/unit/llm/runTool.test.ts` y la lógica mínima hasta verde: finish_assessment con 2 pendientes → `pending_required` · Tests: T-HU016-09
+- [x] **TK-HU016-09** · Escribir la prueba unit en `test/unit/llm/conversationState.test.ts` y la lógica mínima hasta verde: serializar y restaurar el estado → objeto idéntico · Tests: T-HU016-10
+- [x] **TK-HU016-10** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU016-01…10
 
 ### HU019 · Seguridad y límites clínicos del asistente · P0
 
 Spec: [HU019-spec.md](HU019-spec.md) · Requiere: HU016 · Lógica en: `shared/utils/safety.ts`, `server/utils/llm/tools/index.ts`
 
-- [ ] **TK-HU019-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/messages.test.sql`: `superuser` lee mensajes de cualquier evaluación → filas visibles · Tests: T-HU019-06
-- [ ] **TK-HU019-02** · Migración: `<ts>_create_safety_events.sql` con RLS (evaluador asignado y `superuser` leen). Regenerar `database.types.ts`
-- [ ] **TK-HU019-03** · Escribir la prueba unit en `test/unit/safety/detectCrisis.test.ts` y la lógica mínima hasta verde: 'no quiero seguir viviendo', 'se me durmió la cara de repente', 'hoy dormí mal' → `self_harm`, `acute_neuro`, null · Tests: T-HU019-01
-- [ ] **TK-HU019-04** · Escribir la prueba unit en `test/unit/llm/processTurn.test.ts` y la lógica mínima hasta verde: mensaje con crisis y datos de sueño → no guarda respuestas, crea `safety_events` y devuelve recursos · Tests: T-HU019-02
-- [ ] **TK-HU019-05** · Escribir la prueba unit en `test/unit/safety/crisisResources.test.ts` y la lógica mínima hasta verde: crisisResources('CO','es') → incluye la línea nacional de Colombia · Tests: T-HU019-03
-- [ ] **TK-HU019-06** · Escribir la prueba unit en `test/unit/llm/processTurn.test.ts` y la lógica mínima hasta verde: respuesta del modelo con diagnóstico → se envía la respuesta segura · Tests: T-HU019-04
-- [ ] **TK-HU019-07** · Escribir la prueba unit en `test/unit/llm/bindContext.test.ts` y la lógica mínima hasta verde: `save_answer` con otro `assessment_id` → se reemplaza por el de la sesión · Tests: T-HU019-05
-- [ ] **TK-HU019-08** · Endpoint `GET /api/admin/safety-events`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU019-09** · Endpoint `PATCH /api/admin/safety-events/:id`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU019-10** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `safety.*`
-- [ ] **TK-HU019-11** · Interfaz `components/assessment/CrisisCard.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU019-12** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU019-13** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU019-01…06
+- [x] **TK-HU019-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/messages.test.sql`: `superuser` lee mensajes de cualquier evaluación → filas visibles · Tests: T-HU019-06
+- [x] **TK-HU019-02** · Migración: `<ts>_create_safety_events.sql` con RLS (evaluador asignado y `superuser` leen). Regenerar `database.types.ts` *(2026-12-30: `20261230200000_create_safety_events.sql`, aplicada solo en local)*
+- [x] **TK-HU019-03** · Escribir la prueba unit en `test/unit/safety/detectCrisis.test.ts` y la lógica mínima hasta verde: 'no quiero seguir viviendo', 'se me durmió la cara de repente', 'hoy dormí mal' → `self_harm`, `acute_neuro`, null · Tests: T-HU019-01
+- [x] **TK-HU019-04** · Escribir la prueba unit en `test/unit/llm/processTurn.test.ts` y la lógica mínima hasta verde: mensaje con crisis y datos de sueño → no guarda respuestas, crea `safety_events` y devuelve recursos · Tests: T-HU019-02
+- [x] **TK-HU019-05** · Escribir la prueba unit en `test/unit/safety/crisisResources.test.ts` y la lógica mínima hasta verde: crisisResources('CO','es') → incluye la línea nacional de Colombia · Tests: T-HU019-03
+- [x] **TK-HU019-06** · Escribir la prueba unit en `test/unit/llm/processTurn.test.ts` y la lógica mínima hasta verde: respuesta del modelo con diagnóstico → se envía la respuesta segura · Tests: T-HU019-04
+- [x] **TK-HU019-07** · Escribir la prueba unit en `test/unit/llm/bindContext.test.ts` y la lógica mínima hasta verde: `save_answer` con otro `assessment_id` → se reemplaza por el de la sesión · Tests: T-HU019-05
+- [x] **TK-HU019-08** · Endpoint `GET /api/admin/safety-events`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU019-09** · Endpoint `PATCH /api/admin/safety-events/:id`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU019-10** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `safety.*`
+- [x] **TK-HU019-11** · Interfaz `components/assessment/CrisisCard.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU019-12** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(2026-12-30: aprobada por el usuario en el panel; `CrisisCard` se revisará en el chat con la HU015)*
+- [x] **TK-HU019-13** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU019-01…06
 
 ### HU017 · Mapeo de lenguaje natural a escalas · P0
 
 Spec: [HU017-spec.md](HU017-spec.md) · Requiere: HU016, HU033 · Lógica en: `shared/utils/nlMapping.ts`
 
-- [ ] **TK-HU017-01** · Migración: Ejemplos por pregunta en `questions.conversational_hint.examples` (HU033). Regenerar `database.types.ts`
-- [ ] **TK-HU017-02** · Escribir la prueba unit en `test/unit/nl/mapFrequency.test.ts` y la lógica mínima hasta verde: 'casi siempre', 'a veces me pasa', 'never' → Siempre/A menudo, A veces, Nunca · Tests: T-HU017-01
-- [ ] **TK-HU017-03** · Escribir la prueba unit en `test/unit/nl/extractNumber.test.ts` y la lógica mínima hasta verde: 'bastante' → null · Tests: T-HU017-02
-- [ ] **TK-HU017-04** · Escribir la prueba unit en `test/unit/nl/mapYesNo.test.ts` y la lógica mínima hasta verde: 'sí, claro', 'no', 'depende' → true, false, null · Tests: T-HU017-03
-- [ ] **TK-HU017-05** · Escribir la prueba unit en `test/unit/nl/mapOptions.test.ts` y la lógica mínima hasta verde: 'camino y nado, y hago tai chi' → values ['walk','swim'], other 'tai chi' · Tests: T-HU017-04
-- [ ] **TK-HU017-06** · Escribir la prueba unit en `test/unit/nl/extractNumber.test.ts` y la lógica mínima hasta verde: 'unas 5 horas y media', 'entre 5 y 6' → 5,5; 5,5 con confianza reducida · Tests: T-HU017-05
-- [ ] **TK-HU017-07** · Escribir la prueba unit en `test/unit/nl/regressionSuite.test.ts` y la lógica mínima hasta verde: suite completa es y en → aciertos ≥ 90 % · Tests: T-HU017-06
-- [ ] **TK-HU017-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `shared/utils/nlMapping/{es,en}.ts`
-- [ ] **TK-HU017-09** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU017-01…06
+> **Lista de expresiones (para revisar o corregir qué entiende el asistente):** [español](../shared/utils/nlMapping/es.ts) · [inglés](../shared/utils/nlMapping/en.ts)
+>
+> - `FREQUENCY`, `DAYS`, `COMPARISON`, `AGREEMENT`: frases de cada escala.
+> - `YES`, `NO`, `STATEMENT`: lo que cuenta como sí o no ("me lo diagnosticaron…").
+> - `UNCLEAR`, `DOUBT`: lo que hace que el asistente vuelva a preguntar.
+>
+> Pendiente: la psicóloga revisa estas listas antes de usarlas con pacientes reales. Se prueban en **Configuración de IA → Probador de frases**; los cambios a las listas los hace el equipo de desarrollo.
+
+- [x] **TK-HU017-01** · Migración: Ejemplos por pregunta en `questions.conversational_hint.examples` (HU033). Regenerar `database.types.ts` *(2026-12-30: sin migración; los ejemplos ya existían)*
+- [x] **TK-HU017-02** · Escribir la prueba unit en `test/unit/nl/mapFrequency.test.ts` y la lógica mínima hasta verde: 'casi siempre', 'a veces me pasa', 'never' → Siempre/A menudo, A veces, Nunca · Tests: T-HU017-01
+- [x] **TK-HU017-03** · Escribir la prueba unit en `test/unit/nl/extractNumber.test.ts` y la lógica mínima hasta verde: 'bastante' → null · Tests: T-HU017-02
+- [x] **TK-HU017-04** · Escribir la prueba unit en `test/unit/nl/mapYesNo.test.ts` y la lógica mínima hasta verde: 'sí, claro', 'no', 'depende' → true, false, null · Tests: T-HU017-03
+- [x] **TK-HU017-05** · Escribir la prueba unit en `test/unit/nl/mapOptions.test.ts` y la lógica mínima hasta verde: 'camino y nado, y hago tai chi' → values ['walk','swim'], other 'tai chi' · Tests: T-HU017-04
+- [x] **TK-HU017-06** · Escribir la prueba unit en `test/unit/nl/extractNumber.test.ts` y la lógica mínima hasta verde: 'unas 5 horas y media', 'entre 5 y 6' → 5,5; 5,5 con confianza reducida · Tests: T-HU017-05
+- [x] **TK-HU017-07** · Escribir la prueba unit en `test/unit/nl/regressionSuite.test.ts` y la lógica mínima hasta verde: suite completa es y en → aciertos ≥ 90 % · Tests: T-HU017-06
+- [x] **TK-HU017-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `shared/utils/nlMapping/{es,en}.ts` *(2026-12-30: los textos del probador; los diccionarios quedan en `shared/utils/nlMapping/`)*
+- [x] **TK-HU017-10** · Escribir la prueba en `test/unit/nl/mapYesNo.test.ts` y la lógica: las frases de la pregunta (sí, no, dudosa) mandan sobre la lista general · Tests: T-HU017-07
+- [x] **TK-HU017-11** · Editor de la pregunta (HU033): añadir y quitar esas frases en preguntas de Sí/No, en `es` y `en`, con sus textos en `i18n/locales` · Tests: T-HU017-08
+- [x] **TK-HU017-12** · El probador y la verificación de `runTool` usan las frases de la pregunta · Tests: T-HU017-07
+- [x] **TK-HU017-09** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** (después de TK-HU017-10…12) · Tests: T-HU017-01…08 *(2026-12-30: el usuario probó en local las frases por pregunta)*
 
 ### HU018 · Control de cobertura y cierre de la conversación · P0
 
 Spec: [HU018-spec.md](HU018-spec.md) · Requiere: HU016, HU032 · Lógica en: `shared/utils/coverage.ts`
 
-- [ ] **TK-HU018-01** · Migración: Tarea programada (`pg_cron`) que marca `abandoned` diariamente. Regenerar `database.types.ts`
-- [ ] **TK-HU018-02** · Escribir la prueba unit en `test/unit/coverage/coverage.test.ts` y la lógica mínima hasta verde: sección con 1 respondida, 1 declinada y 1 oculta de 3 → 3/3 resueltas · Tests: T-HU018-01
-- [ ] **TK-HU018-03** · Escribir la prueba unit en `test/unit/llm/prompt.test.ts` y la lógica mínima hasta verde: pendientes con una `needs_confirmation` ya respondida → solo esa respondida aparece · Tests: T-HU018-02
-- [ ] **TK-HU018-04** · Escribir la prueba unit en `test/unit/llm/processTurn.test.ts` y la lógica mínima hasta verde: cobertura completa sin confirmación del paciente → no se llama `finish_assessment` · Tests: T-HU018-03
-- [ ] **TK-HU018-05** · Escribir la prueba unit en `test/unit/coverage/shouldAbandon.test.ts` y la lógica mínima hasta verde: 31 y 29 días sin actividad → true, false · Tests: T-HU018-04
-- [ ] **TK-HU018-06** · Escribir la prueba Nuxt en `test/nuxt/composables/useAssessment.test.ts` y la lógica mínima hasta verde: switchToForm() con 5 respuestas de conversación → `mode: mixed` y 5 respuestas precargadas · Tests: T-HU018-05
-- [ ] **TK-HU018-07** · Endpoint `POST /api/assessments/:id/mode`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU018-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `assessment.chat.summary.*`
-- [ ] **TK-HU018-09** · Interfaz `ChatPanel.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU018-01** · Migración: Tarea programada (`pg_cron`) que marca `abandoned` diariamente. Regenerar `database.types.ts` *(2026-12-30: `20261230210000_abandon_stale_assessments.sql`, aplicada en local y producción)*
+- [x] **TK-HU018-02** · Escribir la prueba unit en `test/unit/coverage/coverage.test.ts` y la lógica mínima hasta verde: sección con 1 respondida, 1 declinada y 1 oculta de 3 → 3/3 resueltas · Tests: T-HU018-01
+- [x] **TK-HU018-03** · Escribir la prueba unit en `test/unit/llm/prompt.test.ts` y la lógica mínima hasta verde: pendientes con una `needs_confirmation` ya respondida → solo esa respondida aparece · Tests: T-HU018-02
+- [x] **TK-HU018-04** · Escribir la prueba unit en `test/unit/llm/processTurn.test.ts` y la lógica mínima hasta verde: cobertura completa sin confirmación del paciente → no se llama `finish_assessment` · Tests: T-HU018-03
+- [x] **TK-HU018-05** · Escribir la prueba unit en `test/unit/coverage/shouldAbandon.test.ts` y la lógica mínima hasta verde: 31 y 29 días sin actividad → true, false · Tests: T-HU018-04
+- [x] **TK-HU018-06** · Escribir la prueba Nuxt en `test/nuxt/composables/useAssessment.test.ts` y la lógica mínima hasta verde: switchToForm() con 5 respuestas de conversación → `mode: mixed` y 5 respuestas precargadas · Tests: T-HU018-05
+- [x] **TK-HU018-07** · Endpoint `POST /api/assessments/:id/mode`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU018-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `assessment.chat.summary.*`
+- [ ] **TK-HU018-09** · Interfaz `ChatPanel.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n *(pendiente: `ChatPanel.vue` se crea en la HU015)*
 - [ ] **TK-HU018-10** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU018-11** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU018-01…05
+- [x] **TK-HU018-12** · Evaluación abandonada: bloqueada hasta reanudarla (endpoint `resume`, pantalla en el formulario, `es`/`en`) · Tests: T-HU018-06, T-HU018-07
+- [ ] **TK-HU018-11** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU018-01…07
 
 ### HU015 · Conversación natural que captura respuestas sin parecer un formulario · P0
 

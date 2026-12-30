@@ -1,5 +1,5 @@
 import { AnswerError } from '../../../utils/answers'
-import { loadAiEnv } from '../../../utils/llm/loadKeys'
+import { loadAiEnv } from '../../../utils/aiDeps'
 import { saveAiSettings } from '../../../utils/llm/settings'
 import { requireRole } from '../../../utils/requireRole'
 import type { Database } from '~~/app/types/database.types'

@@ -27,7 +27,7 @@ export default defineEventHandler(async (event) => {
   const result = completeAssessment(view.assessment, view.questions, view.answers)
   if (!result.ok) {
     throw createError({
-      statusCode: result.code === 'assessment_closed' ? 409 : 422,
+      statusCode: result.code === 'pending_questions' ? 422 : 409,
       statusMessage: result.code,
       data: { code: result.code, pending: result.pending },
     })

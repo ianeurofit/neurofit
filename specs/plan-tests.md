@@ -608,11 +608,11 @@ Spec: [HU016-spec.md](HU016-spec.md) · Depende de: [HU013](HU013-spec.md), [HU0
 
 | Tarea | | Descripción | Cubre | Tras |
 |---|---|---|---|---|
-| `TA-HU016-01` | ☐ | Escribir primero las pruebas y verlas fallar: `test/unit/llm/conversationState.test.ts`, `test/unit/llm/decideSave.test.ts`, `test/unit/llm/runTool.test.ts`, `test/unit/llm/tools.test.ts`, `test/unit/repo/serviceRoleBoundary.test.ts` | T-HU016-01…10 | — |
-| `TA-HU016-02` | ☐ | Migración y RLS: `<ts>_create_extraction_events.sql` con RLS (solo `service_role` escribe) | §4 Datos | TA-HU016-01 |
-| `TA-HU016-03` | ☐ | Implementar en `server/utils/llm/tools/index.ts`: `TOOLS`, `runTool` | §4 Lógica | TA-HU016-02 |
-| `TA-HU016-04` | ☐ | Implementar en `server/utils/llm/tools/saveAnswer.ts`: `decideSave` | §4 Lógica | TA-HU016-03 |
-| `TA-HU016-05` | ☐ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU016-01…10 | TA-HU016-04 |
+| `TA-HU016-01` | ☑ | Escribir primero las pruebas y verlas fallar: `test/unit/llm/conversationState.test.ts`, `test/unit/llm/decideSave.test.ts`, `test/unit/llm/runTool.test.ts`, `test/unit/llm/tools.test.ts`, `test/unit/repo/serviceRoleBoundary.test.ts` | T-HU016-01…10 | — |
+| `TA-HU016-02` | ☑ | Migración y RLS: `<ts>_create_extraction_events.sql` con RLS (solo `service_role` escribe) | §4 Datos | TA-HU016-01 |
+| `TA-HU016-03` | ☑ | Implementar en `server/utils/llm/tools/index.ts`: `TOOLS`, `runTool` | §4 Lógica | TA-HU016-02 |
+| `TA-HU016-04` | ☑ | Implementar en `server/utils/llm/tools/saveAnswer.ts`: `decideSave` | §4 Lógica | TA-HU016-03 |
+| `TA-HU016-05` | ☑ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU016-01…10 | TA-HU016-04 |
 
 #### HU019 · Seguridad y límites clínicos del asistente · P0
 
@@ -620,13 +620,13 @@ Spec: [HU019-spec.md](HU019-spec.md) · Depende de: [HU016](HU016-spec.md) · 5 
 
 | Tarea | | Descripción | Cubre | Tras |
 |---|---|---|---|---|
-| `TA-HU019-01` | ☐ | Escribir primero las pruebas y verlas fallar: `test/unit/llm/bindContext.test.ts`, `test/unit/llm/processTurn.test.ts`, `test/unit/safety/crisisResources.test.ts`, `test/unit/safety/detectCrisis.test.ts` | T-HU019-01…05 | — |
-| `TA-HU019-02` | ☐ | Migración y RLS: `<ts>_create_safety_events.sql` con RLS (evaluador asignado y `superuser` leen); escribir las pruebas pgTAP primero | T-HU019-06 | TA-HU019-01 |
-| `TA-HU019-03` | ☐ | Implementar en `shared/utils/safety.ts`: `detectCrisis`, `crisisResources` | §4 Lógica | TA-HU019-02 |
-| `TA-HU019-04` | ☐ | Implementar en `server/utils/llm/tools/index.ts`: `bindContext` | §4 Lógica | TA-HU019-03 |
-| `TA-HU019-05` | ☐ | Endpoints: `GET /api/admin/safety-events` · `PATCH /api/admin/safety-events/:id` (marcar revisado) | §4 API | TA-HU019-04 |
-| `TA-HU019-06` | ☐ | Interfaz: `components/assessment/CrisisCard.vue`; alerta en el panel del evaluador. Textos en `es` y `en` (`safety.*`). | §4 Interfaz, §4 i18n | TA-HU019-05 |
-| `TA-HU019-07` | ☐ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU019-01…06 | TA-HU019-06 |
+| `TA-HU019-01` | ☑ | Escribir primero las pruebas y verlas fallar: `test/unit/llm/bindContext.test.ts`, `test/unit/llm/processTurn.test.ts`, `test/unit/safety/crisisResources.test.ts`, `test/unit/safety/detectCrisis.test.ts` | T-HU019-01…05 | — |
+| `TA-HU019-02` | ☑ | Migración y RLS: `<ts>_create_safety_events.sql` con RLS (evaluador asignado y `superuser` leen); escribir las pruebas pgTAP primero | T-HU019-06 | TA-HU019-01 |
+| `TA-HU019-03` | ☑ | Implementar en `shared/utils/safety.ts`: `detectCrisis`, `crisisResources` | §4 Lógica | TA-HU019-02 |
+| `TA-HU019-04` | ☑ | Implementar en `server/utils/llm/tools/index.ts`: `bindContext` | §4 Lógica | TA-HU019-03 |
+| `TA-HU019-05` | ☑ | Endpoints: `GET /api/admin/safety-events` · `PATCH /api/admin/safety-events/:id` (marcar revisado) | §4 API | TA-HU019-04 |
+| `TA-HU019-06` | ☑ | Interfaz: `components/assessment/CrisisCard.vue`; alerta en el panel del evaluador. Textos en `es` y `en` (`safety.*`). | §4 Interfaz, §4 i18n | TA-HU019-05 |
+| `TA-HU019-07` | ☑ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU019-01…06 | TA-HU019-06 |
 
 #### HU017 · Mapeo de lenguaje natural a escalas · P0
 
@@ -634,10 +634,10 @@ Spec: [HU017-spec.md](HU017-spec.md) · Depende de: [HU016](HU016-spec.md), [HU0
 
 | Tarea | | Descripción | Cubre | Tras |
 |---|---|---|---|---|
-| `TA-HU017-01` | ☐ | Escribir primero las pruebas y verlas fallar: `test/unit/nl/extractNumber.test.ts`, `test/unit/nl/mapFrequency.test.ts`, `test/unit/nl/mapOptions.test.ts`, `test/unit/nl/mapYesNo.test.ts`, `test/unit/nl/regressionSuite.test.ts` | T-HU017-01…06 | — |
-| `TA-HU017-02` | ☐ | Migración y RLS: Ejemplos por pregunta en `questions.conversational_hint.examples` (HU033) | §4 Datos | TA-HU017-01 |
-| `TA-HU017-03` | ☐ | Implementar en `shared/utils/nlMapping.ts`: `mapFrequency`, `mapYesNo`, `mapOptions`, `extractNumber` | §4 Lógica | TA-HU017-02 |
-| `TA-HU017-04` | ☐ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU017-01…06 | TA-HU017-03 |
+| `TA-HU017-01` | ☑ | Escribir primero las pruebas y verlas fallar: `test/unit/nl/extractNumber.test.ts`, `test/unit/nl/mapFrequency.test.ts`, `test/unit/nl/mapOptions.test.ts`, `test/unit/nl/mapYesNo.test.ts`, `test/unit/nl/regressionSuite.test.ts` | T-HU017-01…06 | — |
+| `TA-HU017-02` | ☑ | Migración y RLS: Ejemplos por pregunta en `questions.conversational_hint.examples` (HU033) | §4 Datos | TA-HU017-01 |
+| `TA-HU017-03` | ☑ | Implementar en `shared/utils/nlMapping.ts`: `mapFrequency`, `mapYesNo`, `mapOptions`, `extractNumber` | §4 Lógica | TA-HU017-02 |
+| `TA-HU017-04` | ☑ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU017-01…06 | TA-HU017-03 |
 
 #### HU018 · Control de cobertura y cierre de la conversación · P0
 
@@ -645,10 +645,10 @@ Spec: [HU018-spec.md](HU018-spec.md) · Depende de: [HU016](HU016-spec.md), [HU0
 
 | Tarea | | Descripción | Cubre | Tras |
 |---|---|---|---|---|
-| `TA-HU018-01` | ☐ | Escribir primero las pruebas y verlas fallar: `test/nuxt/composables/useAssessment.test.ts`, `test/unit/coverage/coverage.test.ts`, `test/unit/coverage/shouldAbandon.test.ts`, `test/unit/llm/processTurn.test.ts`, `test/unit/llm/prompt.test.ts` | T-HU018-01…05 | — |
-| `TA-HU018-02` | ☐ | Migración y RLS: Tarea programada (`pg_cron`) que marca `abandoned` diariamente | §4 Datos | TA-HU018-01 |
-| `TA-HU018-03` | ☐ | Implementar en `shared/utils/coverage.ts`: `coverage`, `isComplete`, `shouldAbandon` | §4 Lógica | TA-HU018-02 |
-| `TA-HU018-04` | ☐ | Endpoints: `POST /api/assessments/:id/mode` (`{ mode: 'mixed' }`) | §4 API | TA-HU018-03 |
+| `TA-HU018-01` | ☑ | Escribir primero las pruebas y verlas fallar: `test/nuxt/composables/useAssessment.test.ts`, `test/unit/coverage/coverage.test.ts`, `test/unit/coverage/shouldAbandon.test.ts`, `test/unit/llm/processTurn.test.ts`, `test/unit/llm/prompt.test.ts` | T-HU018-01…05 | — |
+| `TA-HU018-02` | ☑ | Migración y RLS: Tarea programada (`pg_cron`) que marca `abandoned` diariamente | §4 Datos | TA-HU018-01 |
+| `TA-HU018-03` | ☑ | Implementar en `shared/utils/coverage.ts`: `coverage`, `isComplete`, `shouldAbandon` | §4 Lógica | TA-HU018-02 |
+| `TA-HU018-04` | ☑ | Endpoints: `POST /api/assessments/:id/mode` (`{ mode: 'mixed' }`) | §4 API | TA-HU018-03 |
 | `TA-HU018-05` | ☐ | Interfaz: Indicador discreto de avance en `ChatPanel.vue` (sin números de pregunta). Textos en `es` y `en` (`assessment.chat.summary.*`). | §4 Interfaz, §4 i18n | TA-HU018-04 |
 | `TA-HU018-06` | ☐ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU018-01…05 | TA-HU018-05 |
 

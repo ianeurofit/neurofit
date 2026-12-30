@@ -5,7 +5,47 @@ export type Database = {
   
   "public": {
           Tables: {
-            "alert_rules": {
+            "ai_provider_keys": {
+                  Row: {
+                    "hint": string,"id": string,"provider": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "hint": string,"id"?: string,"provider": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "hint"?: string,"id"?: string,"provider"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ai_provider_keys_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"ai_settings": {
+                  Row: {
+                    "active": boolean,"id": string,"model": string,"provider": string,"region": string,"retention_days": number,"singleton": boolean,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"id"?: string,"model": string,"provider": string,"region": string,"retention_days": number,"singleton"?: boolean,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "active"?: boolean,"id"?: string,"model"?: string,"provider"?: string,"region"?: string,"retention_days"?: number,"singleton"?: boolean,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ai_settings_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"alert_rules": {
                   Row: {
                     "active": boolean,"code": string,"created_at": string,"expression": NonNullable<Json>,"id": string,"level": Database["public"]['Enums']["alert_level"],"message": NonNullable<Json>,"test_code": string,"updated_at": string
                   }
@@ -121,7 +161,7 @@ isOneToOne: false
                   }
                   ComputedFields: never
                   Insert: {
-                    "completed_at"?: string | null,"consent_id"?: string | null,"created_at"?: string,"evaluator_id"?: string | null,"id"?: string,"mode"?: Database["public"]['Enums']["assessment_mode"],"patient_id": string,"started_at"?: string | null,"status"?: Database["public"]['Enums']["assessment_status"],"test_id": string,"test_version": number,"updated_at"?: string
+                    "completed_at"?: string | null,"consent_id"?: string | null,"created_at"?: string,"evaluator_id"?: string | null,"id"?: string,"mode"?: Database["public"]['Enums']["assessment_mode"],"patient_id"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["assessment_status"],"test_id": string,"test_version": number,"updated_at"?: string
                   }
                   Update: {
                     "completed_at"?: string | null,"consent_id"?: string | null,"created_at"?: string,"evaluator_id"?: string | null,"id"?: string,"mode"?: Database["public"]['Enums']["assessment_mode"],"patient_id"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["assessment_status"],"test_id"?: string,"test_version"?: number,"updated_at"?: string
@@ -207,6 +247,46 @@ isOneToOne: false
       referencedColumns: ["version"]
     }
                   ]
+                },"conversations": {
+                  Row: {
+                    "assessment_id": string,"created_at": string,"id": string,"state": NonNullable<Json>,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assessment_id": string,"created_at"?: string,"id"?: string,"state"?: NonNullable<Json>,"updated_at"?: string
+                  }
+                  Update: {
+                    "assessment_id"?: string,"created_at"?: string,"id"?: string,"state"?: NonNullable<Json>,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "conversations_assessment_id_fkey"
+      columns: ["assessment_id"]
+isOneToOne: true
+      referencedRelation: "assessments"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"data_requests": {
+                  Row: {
+                    "completed_at": string | null,"id": string,"kind": string,"patient_id": string | null,"requested_at": string,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "completed_at"?: string | null,"id"?: string,"kind": string,"patient_id"?: string | null,"requested_at"?: string,"status"?: string
+                  }
+                  Update: {
+                    "completed_at"?: string | null,"id"?: string,"kind"?: string,"patient_id"?: string | null,"requested_at"?: string,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "data_requests_patient_id_fkey"
+      columns: ["patient_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"education_programs": {
                   Row: {
                     "created_at": string,"duration": string,"duration_en": string | null,"icon": string,"id": string,"is_published": boolean,"line": Database["public"]['Enums']["education_line"],"modality": string,"objective": string,"objective_en": string | null,"position": number,"slug": string,"title": string,"title_en": string | null,"topics": (string)[],"topics_en": (string)[],"updated_at": string
@@ -250,6 +330,64 @@ isOneToOne: false
       columns: ["patient_id"]
 isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"extraction_events": {
+                  Row: {
+                    "action": string,"assessment_id": string,"created_at": string,"id": string,"message_id": string | null,"payload": NonNullable<Json>,"question_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action": string,"assessment_id": string,"created_at"?: string,"id"?: string,"message_id"?: string | null,"payload"?: NonNullable<Json>,"question_id"?: string | null
+                  }
+                  Update: {
+                    "action"?: string,"assessment_id"?: string,"created_at"?: string,"id"?: string,"message_id"?: string | null,"payload"?: NonNullable<Json>,"question_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "extraction_events_assessment_id_fkey"
+      columns: ["assessment_id"]
+isOneToOne: false
+      referencedRelation: "assessments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "extraction_events_message_id_fkey"
+      columns: ["message_id"]
+isOneToOne: false
+      referencedRelation: "messages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "extraction_events_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "questions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "extraction_events_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "questions_public"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"messages": {
+                  Row: {
+                    "content": string,"conversation_id": string,"created_at": string,"id": string,"role": string,"tool_calls": Json | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "content"?: string,"conversation_id": string,"created_at"?: string,"id"?: string,"role": string,"tool_calls"?: Json | null
+                  }
+                  Update: {
+                    "content"?: string,"conversation_id"?: string,"created_at"?: string,"id"?: string,"role"?: string,"tool_calls"?: Json | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "messages_conversation_id_fkey"
+      columns: ["conversation_id"]
+isOneToOne: false
+      referencedRelation: "conversations"
       referencedColumns: ["id"]
     }
                   ]
@@ -319,31 +457,7 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },ai_provider_keys: {
-        Row: { hint: string, id: string, provider: string, updated_at: string, updated_by: string | null }
-        ComputedFields: never
-        Insert: { hint: string, id?: string, provider: string, updated_at?: string, updated_by?: string | null }
-        Update: { hint?: string, id?: string, provider?: string, updated_at?: string, updated_by?: string | null }
-        Relationships: []
-      },ai_settings: {
-        Row: { active: boolean, id: string, model: string, provider: string, region: string, retention_days: number, singleton: boolean, updated_at: string, updated_by: string | null }
-        ComputedFields: never
-        Insert: { active?: boolean, id?: string, model: string, provider: string, region: string, retention_days: number, singleton?: boolean, updated_at?: string, updated_by?: string | null }
-        Update: { active?: boolean, id?: string, model?: string, provider?: string, region?: string, retention_days?: number, singleton?: boolean, updated_at?: string, updated_by?: string | null }
-        Relationships: []
-      },data_requests: {
-        Row: { completed_at: string | null, id: string, kind: string, patient_id: string | null, requested_at: string, status: string }
-        ComputedFields: never
-        Insert: { completed_at?: string | null, id?: string, kind: string, patient_id?: string | null, requested_at?: string, status?: string }
-        Update: { completed_at?: string | null, id?: string, kind?: string, patient_id?: string | null, requested_at?: string, status?: string }
-        Relationships: []
-      },scoring_models: {
-        Row: { created_at: string, document: NonNullable<Json>, id: string, published_at: string | null, status: string, test_code: string, updated_at: string, version: string | null }
-        ComputedFields: never
-        Insert: { created_at?: string, document: NonNullable<Json>, id?: string, published_at?: string | null, status?: string, test_code: string, updated_at?: string, version?: string | null }
-        Update: { created_at?: string, document?: NonNullable<Json>, id?: string, published_at?: string | null, status?: string, test_code?: string, updated_at?: string, version?: string | null }
-        Relationships: []
-      },"recommendation_templates": {
+                },"recommendation_templates": {
                   Row: {
                     "body": NonNullable<Json>,"created_at": string,"factor": string,"horizon_days": number,"id": string,"status": string,"updated_at": string
                   }
@@ -397,6 +511,38 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"safety_events": {
+                  Row: {
+                    "assessment_id": string,"created_at": string,"id": string,"message_id": string | null,"reason": string,"reviewed_at": string | null,"reviewed_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assessment_id": string,"created_at"?: string,"id"?: string,"message_id"?: string | null,"reason": string,"reviewed_at"?: string | null,"reviewed_by"?: string | null
+                  }
+                  Update: {
+                    "assessment_id"?: string,"created_at"?: string,"id"?: string,"message_id"?: string | null,"reason"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "safety_events_assessment_id_fkey"
+      columns: ["assessment_id"]
+isOneToOne: false
+      referencedRelation: "assessments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "safety_events_message_id_fkey"
+      columns: ["message_id"]
+isOneToOne: false
+      referencedRelation: "messages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "safety_events_reviewed_by_fkey"
+      columns: ["reviewed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"scale_options": {
                   Row: {
                     "created_at": string,"id": string,"label": NonNullable<Json>,"position": number,"scale_code": string,"score": number | null,"updated_at": string,"value": string
@@ -427,6 +573,20 @@ isOneToOne: false
                   }
                   Update: {
                     "code"?: string,"created_at"?: string,"name"?: NonNullable<Json>,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"scoring_models": {
+                  Row: {
+                    "created_at": string,"document": NonNullable<Json>,"id": string,"published_at": string | null,"status": string,"test_code": string,"updated_at": string,"version": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"document": NonNullable<Json>,"id"?: string,"published_at"?: string | null,"status"?: string,"test_code": string,"updated_at"?: string,"version"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"document"?: NonNullable<Json>,"id"?: string,"published_at"?: string | null,"status"?: string,"test_code"?: string,"updated_at"?: string,"version"?: string | null
                   }
                   Relationships: [
                     
@@ -535,12 +695,14 @@ isOneToOne: false
                 }
           }
           Functions: {
-      "set_ai_key": { Args: { "p_provider": string, "p_secret": string }, Returns: undefined },
-      "delete_ai_key": { Args: { "p_provider": string }, Returns: undefined },
-      "read_ai_keys": { Args: never, Returns: { "provider": string, "secret": string }[] },
-      "anonymize_patient": { Args: { "patient": string }, Returns: undefined },
-            "create_test_version":
+            "anonymize_patient":
+{ Args: { "patient": string }; Returns: undefined
+                           },
+"create_test_version":
 { Args: { "tree": Json }; Returns: string
+                           },
+"delete_ai_key":
+{ Args: { "p_provider": string }; Returns: undefined
                            },
 "import_hints":
 { Args: { "hints": Json,"test": string }; Returns: number
@@ -550,6 +712,11 @@ isOneToOne: false
                            },
 "publish_test":
 { Args: { "test": string }; Returns: undefined
+                           },
+"read_ai_keys":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "provider": string,"secret": string
+            }[]
                            },
 "reorder_section_questions":
 { Args: { "question_ids": (string)[],"section": string }; Returns: undefined
@@ -562,6 +729,9 @@ isOneToOne: false
                            },
 "save_question":
 { Args: { "options": Json,"question": Json,"question_id": string,"test": string }; Returns: string
+                           },
+"set_ai_key":
+{ Args: { "p_provider": string,"p_secret": string }; Returns: undefined
                            },
 "set_question_hint":
 { Args: { "hint": Json,"question": string,"status": Database["public"]['Enums']["hint_status"] }; Returns: undefined

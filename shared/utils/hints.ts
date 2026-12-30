@@ -29,6 +29,9 @@ export function needsExamples(question: { type: QuestionType, options: QuestionO
   return EXAMPLE_SCALES.some(scale => scale.join(',') === values)
 }
 
+/** HU017 CA-07: what a phrase of a yes/no question may stand for. */
+export const YES_NO_VALUES = ['yes', 'no', 'unclear'] as const
+
 /** What `validateHint` needs to know about a question. */
 export interface HintQuestion {
   code: string
@@ -54,7 +57,7 @@ export function validateHint(question: HintQuestion): HintError[] {
   }
 
   const examples = hint.examples ?? []
-  const values = new Set(question.options.map(option => option.value))
+  const values = new Set<string>(question.type === 'true_false' ? YES_NO_VALUES : question.options.map(option => option.value))
   if (examples.some(example => !values.has(example.value))) errors.push({ field: 'conversationalHint.examples', code: 'invalid_example' })
 
   if (needsExamples(question)) {
@@ -76,11 +79,11 @@ export function normalizeHint(value: unknown): ConversationalHint | null {
   const raw = value as Record<string, unknown>
   const es = text(raw.es)
   const en = text(raw.en)
-  if (!es && !en) return null
-
   const examples: HintExample[] = (Array.isArray(raw.examples) ? raw.examples : [])
     .map((item: Record<string, unknown>) => ({ text: text(item?.text), locale: item?.locale as HintExample['locale'], value: text(item?.value) }))
     .filter(example => example.text && example.value && (LOCALES as readonly string[]).includes(example.locale))
+  // Phrases alone are kept (HU017): approving still asks for both texts.
+  if (!es && !en && !examples.length) return null
 
   return {
     es,

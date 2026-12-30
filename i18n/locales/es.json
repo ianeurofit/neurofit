@@ -120,7 +120,8 @@
       "alert_rules": "Reglas de alerta",
       "recommendation_templates": "Plantillas de recomendación",
       "ai_settings": "Configuración de IA",
-      "ai_provider_keys": "Claves de IA"
+      "ai_provider_keys": "Claves de IA",
+      "safety_events": "Alertas de seguridad"
     },
     "system": "Sistema",
     "empty": "Aún no hay cambios registrados.",
@@ -697,7 +698,8 @@
       "question_not_in_version": "La pregunta no pertenece a la versión del test de esta evaluación.",
       "assessment_not_found": "No encontramos la evaluación.",
       "forbidden": "No puedes responder en esta evaluación.",
-      "unknown": "No pudimos guardar la respuesta. Inténtalo de nuevo."
+      "unknown": "No pudimos guardar la respuesta. Inténtalo de nuevo.",
+      "assessment_abandoned": "La evaluación está en pausa: hay que reanudarla para hacer cambios."
     }
   },
   "evaluation": {
@@ -1634,7 +1636,13 @@
       "approve": "Aprobar pista",
       "approveHelp": "Guarda la pregunta antes de aprobar su pista.",
       "approved": "Pista aprobada",
-      "editResets": "Si cambias una pista aprobada y guardas, vuelve a borrador."
+      "editResets": "Si cambias una pista aprobada y guardas, vuelve a borrador.",
+      "yesNo": {
+        "yes": "Cuenta como sí",
+        "no": "Cuenta como no",
+        "unclear": "Dudosa: volver a preguntar"
+      },
+      "examplesYesNo": "Frases propias de esta pregunta. Mandan sobre la lista general."
     },
     "scoringOpen": "Puntaje y alertas"
   },
@@ -1896,6 +1904,13 @@
           "test_unavailable": "Esta evaluación ya no está disponible.",
           "unknown": "No pudimos iniciar la evaluación. Inténtalo de nuevo."
         }
+      },
+      "abandoned": {
+        "title": "Esta evaluación quedó en pausa",
+        "body": "Pasaron 30 días sin actividad. Tus respuestas se conservan: reanúdala para continuar.",
+        "resume": "Reanudar evaluación",
+        "error": "No se pudo reanudar. Inténtalo de nuevo.",
+        "consent": "Antes de reanudar hay que aceptar el consentimiento vigente."
       }
     },
     "evaluator": {
@@ -1934,6 +1949,14 @@
       "done": {
         "title": "Evaluación completada",
         "body": "Las respuestas quedaron guardadas. Los resultados estarán disponibles cuando se procesen."
+      }
+    },
+    "chat": {
+      "summary": {
+        "title": "Resumen de la conversación",
+        "intro": "Esto es lo que entendí. Revísalo antes de generar tus resultados.",
+        "confirm": "Sí, está bien",
+        "change": "Quiero cambiar algo"
       }
     }
   },
@@ -2099,6 +2122,42 @@
         "fromServer": "Se usa la clave definida en el servidor. Si pegas una aquí, tendrá prioridad.",
         "invalid": "Esa clave no parece válida: revisa que esté completa y sin espacios."
       }
+    },
+    "tester": {
+      "title": "Probador de frases",
+      "intro": "Escribe como hablaría un paciente y mira qué respuesta se entendería. No guarda nada ni usa la clave de IA.",
+      "question": "Pregunta",
+      "phrase": "Frase",
+      "understood": "Se entendería",
+      "clarify": "No es clara: el asistente pediría una aclaración.",
+      "anchor": "Falta el número: el asistente preguntaría con una escala.",
+      "unknown": "No se reconoce: decidiría el modelo.",
+      "yes": "Sí",
+      "no": "No",
+      "loadError": "No se pudieron leer las preguntas.",
+      "empty": "No hay preguntas en los tests.",
+      "draft": "borrador"
+    }
+  },
+  "safety": {
+    "card": {
+      "title": "Ayuda disponible",
+      "noCall": "La aplicación no llama a nadie. Toca un número si quieres llamar."
+    },
+    "alerts": {
+      "title": "Alertas de seguridad",
+      "intro": "Señales de riesgo detectadas en las conversaciones. No se avisa a nadie fuera de este panel.",
+      "empty": "No hay alertas de seguridad.",
+      "loadError": "No se pudieron leer las alertas.",
+      "retry": "Reintentar",
+      "review": "Marcar como revisada",
+      "reviewed": "Revisada",
+      "reviewError": "No se pudo marcar la alerta."
+    },
+    "reasons": {
+      "self_harm": "Posible riesgo de autolesión",
+      "acute_neuro": "Posible síntoma neurológico súbito",
+      "other": "Otra señal de riesgo"
     }
   }
 }

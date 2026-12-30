@@ -120,7 +120,8 @@
       "alert_rules": "Alert rules",
       "recommendation_templates": "Recommendation templates",
       "ai_settings": "AI settings",
-      "ai_provider_keys": "AI keys"
+      "ai_provider_keys": "AI keys",
+      "safety_events": "Safety alerts"
     },
     "system": "System",
     "empty": "No changes have been recorded yet.",
@@ -697,7 +698,8 @@
       "question_not_in_version": "The question is not part of the version of the test of this assessment.",
       "assessment_not_found": "We couldn't find the assessment.",
       "forbidden": "You cannot answer in this assessment.",
-      "unknown": "We couldn't save the answer. Please try again."
+      "unknown": "We couldn't save the answer. Please try again.",
+      "assessment_abandoned": "The assessment is paused: resume it to make changes."
     }
   },
   "evaluation": {
@@ -1634,7 +1636,13 @@
       "approve": "Approve hint",
       "approveHelp": "Save the question before approving its hint.",
       "approved": "Hint approved",
-      "editResets": "If you change an approved hint and save, it goes back to draft."
+      "editResets": "If you change an approved hint and save, it goes back to draft.",
+      "yesNo": {
+        "yes": "Counts as yes",
+        "no": "Counts as no",
+        "unclear": "Doubtful: ask again"
+      },
+      "examplesYesNo": "Phrases of this question. They come before the general list."
     },
     "scoringOpen": "Scoring and alerts"
   },
@@ -1896,6 +1904,13 @@
           "test_unavailable": "This assessment is no longer available.",
           "unknown": "We couldn't start the assessment. Please try again."
         }
+      },
+      "abandoned": {
+        "title": "This assessment is paused",
+        "body": "It has been 30 days without activity. Your answers are kept: resume it to go on.",
+        "resume": "Resume assessment",
+        "error": "It could not be resumed. Try again.",
+        "consent": "The consent in force has to be accepted before resuming."
       }
     },
     "evaluator": {
@@ -1934,6 +1949,14 @@
       "done": {
         "title": "Assessment completed",
         "body": "The answers are saved. The results will be available once they are processed."
+      }
+    },
+    "chat": {
+      "summary": {
+        "title": "Summary of the conversation",
+        "intro": "This is what I understood. Check it before your results are generated.",
+        "confirm": "Yes, that is right",
+        "change": "I want to change something"
       }
     }
   },
@@ -2099,6 +2122,42 @@
         "fromServer": "The key set on the server is used. One pasted here takes priority.",
         "invalid": "That key does not look valid: check it is complete and has no spaces."
       }
+    },
+    "tester": {
+      "title": "Phrase tester",
+      "intro": "Write as a patient would speak and see which answer would be understood. Nothing is saved and the AI key is not used.",
+      "question": "Question",
+      "phrase": "Phrase",
+      "understood": "It would be understood as",
+      "clarify": "Not clear: the assistant would ask again.",
+      "anchor": "The number is missing: the assistant would ask with a scale.",
+      "unknown": "Not recognised: the model would decide.",
+      "yes": "Yes",
+      "no": "No",
+      "loadError": "The questions could not be read.",
+      "empty": "The tests have no questions.",
+      "draft": "draft"
+    }
+  },
+  "safety": {
+    "card": {
+      "title": "Help is available",
+      "noCall": "The app does not call anyone. Tap a number if you want to call."
+    },
+    "alerts": {
+      "title": "Safety alerts",
+      "intro": "Signs of risk found in the conversations. Nobody is notified outside this panel.",
+      "empty": "There are no safety alerts.",
+      "loadError": "The alerts could not be read.",
+      "retry": "Retry",
+      "review": "Mark as reviewed",
+      "reviewed": "Reviewed",
+      "reviewError": "The alert could not be marked."
+    },
+    "reasons": {
+      "self_harm": "Possible risk of self-harm",
+      "acute_neuro": "Possible sudden neurological symptom",
+      "other": "Another sign of risk"
     }
   }
 }
