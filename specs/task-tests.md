@@ -1,6 +1,6 @@
 # Tareas de implementación — Módulo de Evaluaciones
 
-> **Reglas:** [`docs/constitution.md`](../docs/constitution.md) · **Especificación:** [`specs.md`](specs.md) · **Plan:** [`plan-tests.md`](plan-tests.md) · **Specs:** `HU001-spec.md` … `HU044-spec.md`  
+> **Reglas:** [`docs/constitution.md`](../docs/constitution.md) · **Especificación:** [`specs.md`](specs.md) · **Plan:** [`plan-tests.md`](plan-tests.md) · **Specs:** `HU001-spec.md` … `HU045-spec.md`  
 > **Estado:** Borrador para aprobación · **Fecha:** 2026-10-09 · Este documento solo planifica: no contiene código
 
 Lista de chequeo para ejecutar el plan paso a paso. Cada tarea es pequeña y se completa de una vez, tiene sus pruebas y pertenece a un solo sprint.
@@ -460,7 +460,7 @@ Etapas del plan original: Fase 3 + Fase 4.
 ### Bloqueos externos del Sprint 3 (no son tareas de código)
 
 - [ ] Resultados esperados por perfil y umbrales iniciales del semáforo definidos por el equipo clínico — *Bloquea HU038, HU020 y HU022*
-- [ ] Proveedor y modelo de LLM y región de procesamiento decididos (D-6) — *Bloquea HU015 a HU019 y HU037*
+- [ ] Proveedor y modelo de LLM y región de procesamiento decididos (D-6) — *Se cambian desde HU045; falta elegir el primer proveedor para su adaptador. Bloquea HU015 a HU019 y HU037 con IA real*
 - [ ] Lista oficial de líneas de ayuda por país — *Bloquea HU019*
 - [x] Texto legal del consentimiento revisado por asesor legal — *Bloquea producción, no desarrollo* *(2026-11-23: el texto actual de la v1.0.0 fue aceptado; publicado en producción)*
 
@@ -468,44 +468,44 @@ Etapas del plan original: Fase 3 + Fase 4.
 
 Spec: [HU038-spec.md](HU038-spec.md) · Requiere: HU030 · Lógica en: `scripts/seed-demo.ts`
 
-- [ ] **TK-HU038-01** · Migración: Script `scripts/seed-demo.ts`. Regenerar `database.types.ts`
-- [ ] **TK-HU038-02** · Escribir la prueba unit en `test/unit/fixtures/profiles.test.ts` y la lógica mínima hasta verde: cada perfil contra `visibleQuestions` → sin preguntas aplicables sin respuesta; cada perfil → tiene `expected` con dominios, factores y alerta · Tests: T-HU038-01…02
-- [ ] **TK-HU038-03** · Escribir la prueba unit en `test/unit/fixtures/assertNotProduction.test.ts` y la lógica mínima hasta verde: env 'production' y 'development' → lanza; no lanza · Tests: T-HU038-03
-- [ ] **TK-HU038-04** · Escribir la prueba unit en `test/unit/results/brainIndex.test.ts` y la lógica mínima hasta verde: perfiles como entrada → usan `expected` de los fixtures · Tests: T-HU038-04
-- [ ] **TK-HU038-05** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU038-01…04
+- [x] **TK-HU038-01** · Migración: Script `scripts/seed-demo.ts`. Regenerar `database.types.ts` *(2026-12-30: `pnpm seed:demo` cargó 15 perfiles en la base local; el script no crea tablas)*
+- [x] **TK-HU038-02** · Escribir la prueba unit en `test/unit/fixtures/profiles.test.ts` y la lógica mínima hasta verde: cada perfil contra `visibleQuestions` → sin preguntas aplicables sin respuesta; cada perfil → tiene `expected` con dominios, factores y alerta · Tests: T-HU038-01…02
+- [x] **TK-HU038-03** · Escribir la prueba unit en `test/unit/fixtures/assertNotProduction.test.ts` y la lógica mínima hasta verde: env 'production' y 'development' → lanza; no lanza · Tests: T-HU038-03
+- [x] **TK-HU038-04** · Escribir la prueba unit en `test/unit/results/brainIndex.test.ts` y la lógica mínima hasta verde: perfiles como entrada → usan `expected` de los fixtures · Tests: T-HU038-04
+- [x] **TK-HU038-05** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU038-01…04 *(2026-12-30: 631 tests, lint, typecheck y 252 pgTAP en local)*
 
 ### HU022 · Índice Brain Intelligence (Neurofit Brain Score™) · P0
 
 Spec: [HU022-spec.md](HU022-spec.md) · Requiere: HU014 · Lógica en: `shared/utils/brainIndex.ts`
 
-- [ ] **TK-HU022-01** · Migración: `assessment_results.brain_index`, `completeness`, `model_version`. Regenerar `database.types.ts`
-- [ ] **TK-HU022-02** · Escribir la prueba unit en `test/unit/results/brainIndex.test.ts` y la lógica mínima hasta verde: perfiles de HU038 → índices esperados ± 0,5 · Tests: T-HU022-01
-- [ ] **TK-HU022-03** · Escribir la prueba Nuxt en `test/nuxt/components/BrainIndexCard.test.ts` y la lógica mínima hasta verde: montar sin subíndices → no renderiza el número · Tests: T-HU022-02
-- [ ] **TK-HU022-04** · Escribir la prueba unit en `test/unit/results/brainIndex.test.ts` y la lógica mínima hasta verde: modelo con un peso null → `preliminary: true`; completitud 0,75 y 0,85 → `overall` null; número · Tests: T-HU022-03…04
-- [ ] **TK-HU022-05** · Escribir la prueba unit en `test/unit/results/brainIndex.test.ts` y la lógica mínima hasta verde: resultado → `modelVersion` = versión del modelo; respuestas EMO extremas → mismo índice que sin ellas · Tests: T-HU022-05…06
-- [ ] **TK-HU022-06** · Escribir la prueba unit en `test/unit/results/brainIndex.test.ts` y la lógica mínima hasta verde: calcular dos veces la misma entrada → resultados iguales · Tests: T-HU022-07
-- [ ] **TK-HU022-07** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `results.index.*`
-- [ ] **TK-HU022-08** · Interfaz `components/results/BrainIndexCard.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n · Tests: T-HU022-02
-- [ ] **TK-HU022-09** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU022-10** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU022-01…07
+- [x] **TK-HU022-01** · Migración: `assessment_results.brain_index`, `completeness`, `model_version`. Regenerar `database.types.ts` *(`20261230130000_create_assessment_results.sql`, aplicada solo en local)*
+- [x] **TK-HU022-02** · Escribir la prueba unit en `test/unit/results/brainIndex.test.ts` y la lógica mínima hasta verde: perfiles de HU038 → índices esperados ± 0,5 · Tests: T-HU022-01
+- [x] **TK-HU022-03** · Escribir la prueba Nuxt en `test/nuxt/components/BrainIndexCard.test.ts` y la lógica mínima hasta verde: montar sin subíndices → no renderiza el número · Tests: T-HU022-02
+- [x] **TK-HU022-04** · Escribir la prueba unit en `test/unit/results/brainIndex.test.ts` y la lógica mínima hasta verde: modelo con un peso null → `preliminary: true`; completitud 0,75 y 0,85 → `overall` null; número · Tests: T-HU022-03…04
+- [x] **TK-HU022-05** · Escribir la prueba unit en `test/unit/results/brainIndex.test.ts` y la lógica mínima hasta verde: resultado → `modelVersion` = versión del modelo; respuestas EMO extremas → mismo índice que sin ellas · Tests: T-HU022-05…06
+- [x] **TK-HU022-06** · Escribir la prueba unit en `test/unit/results/brainIndex.test.ts` y la lógica mínima hasta verde: calcular dos veces la misma entrada → resultados iguales · Tests: T-HU022-07
+- [x] **TK-HU022-07** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `results.index.*`
+- [x] **TK-HU022-08** · Interfaz `components/results/BrainIndexCard.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n · Tests: T-HU022-02
+- [x] **TK-HU022-09** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(confirmada por el usuario el 2026-12-30, en la vista previa local)*
+- [x] **TK-HU022-10** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU022-01…07
 
 ### HU021 · Riesgos y factores · P0
 
 Spec: [HU021-spec.md](HU021-spec.md) · Requiere: HU022 · Lógica en: `shared/utils/factors.ts`
 
-- [ ] **TK-HU021-01** · Escribir la prueba unit en `test/unit/results/classifyFactors.test.ts` y la lógica mínima hasta verde: perfil con sedentarismo, antecedente familiar y lectura frecuente → uno en cada grupo; factor sueño → `level` y `evidence` con códigos SLP · Tests: T-HU021-01…02
-- [ ] **TK-HU021-02** · Escribir la prueba unit en `test/unit/results/buildResult.test.ts` y la lógica mínima hasta verde: resultado completo → `cognitive_signals` y `future_risk` separados · Tests: T-HU021-03
-- [ ] **TK-HU021-03** · Escribir la prueba unit en `test/unit/results/classifyFactors.test.ts` y la lógica mínima hasta verde: solo presión 160/100, sin otros factores → ningún factor `high`; medicamento con `cognitive_flag` → factor `medication_review` · Tests: T-HU021-04…05
-- [ ] **TK-HU021-04** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `results.factors.*`
-- [ ] **TK-HU021-05** · Interfaz `components/results/FactorsPanel.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU021-06** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU021-07** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; marcar la spec como **Implementada** · Tests: T-HU021-01…05
+- [x] **TK-HU021-01** · Escribir la prueba unit en `test/unit/results/classifyFactors.test.ts` y la lógica mínima hasta verde: perfil con sedentarismo, antecedente familiar y lectura frecuente → uno en cada grupo; factor sueño → `level` y `evidence` con códigos SLP · Tests: T-HU021-01…02
+- [x] **TK-HU021-02** · Escribir la prueba unit en `test/unit/results/buildResult.test.ts` y la lógica mínima hasta verde: resultado completo → `cognitive_signals` y `future_risk` separados · Tests: T-HU021-03
+- [x] **TK-HU021-03** · Escribir la prueba unit en `test/unit/results/classifyFactors.test.ts` y la lógica mínima hasta verde: solo presión 160/100, sin otros factores → ningún factor `high`; medicamento con `cognitive_flag` → factor `medication_review` · Tests: T-HU021-04…05
+- [x] **TK-HU021-04** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `results.factors.*`
+- [x] **TK-HU021-05** · Interfaz `components/results/FactorsPanel.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU021-06** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(confirmada por el usuario el 2026-12-30, en la vista previa local)*
+- [x] **TK-HU021-07** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; marcar la spec como **Implementada** · Tests: T-HU021-01…05
 
 ### HU020 · Hallazgos · P0
 
 Spec: [HU020-spec.md](HU020-spec.md) · Requiere: HU022, HU036 · Lógica en: `shared/utils/findings.ts`
 
-- [ ] **TK-HU020-01** · Migración: `<ts>_create_assessment_results.sql`: tabla `assessment_results` (§7.3), solo `service_role` escribe. Regenerar `database.types.ts`
+- [x] **TK-HU020-01** · Migración: `<ts>_create_assessment_results.sql`: tabla `assessment_results` (§7.3), solo `service_role` escribe. Regenerar `database.types.ts` *(hecha con TK-HU022-01: `20261230130000_create_assessment_results.sql`, aplicada solo en local)*
 - [ ] **TK-HU020-02** · Escribir la prueba unit en `test/unit/results/buildFindings.test.ts` y la lógica mínima hasta verde: perfiles "sin señales" y "alerta" de HU038 → niveles esperados por dominio · Tests: T-HU020-01
 - [ ] **TK-HU020-03** · Escribir la prueba Nuxt en `test/nuxt/components/ResultLevel.test.ts` y la lógica mínima hasta verde: nivel `orange` → renderiza ícono y texto · Tests: T-HU020-02
 - [ ] **TK-HU020-04** · Escribir la prueba unit en `test/unit/results/buildFindings.test.ts` y la lógica mínima hasta verde: dominio memoria con MEM_001 y MEM_004 altos → `evidence` contiene ambos códigos · Tests: T-HU020-03
@@ -585,6 +585,22 @@ Spec: [HU025-spec.md](HU025-spec.md) · Requiere: HU014 · Lógica en: `shared/u
 
 - [ ] **TK-S3-01** · Definir la interfaz `LlmClient` y sus tipos (mensaje, llamada de herramienta, respuesta en flujo) en `server/utils/llm/`; sin proveedor concreto
 - [ ] **TK-S3-02** · Doble de pruebas `createMockLlm(script)` que devuelve llamadas de herramienta predefinidas, con una prueba que lo demuestra
+
+### HU045 · Configurar el proveedor de IA · P0
+
+Spec: [HU045-spec.md](HU045-spec.md) · Requiere: HU001, HU024, TK-S3-01 · Lógica en: `shared/utils/aiSettings.ts`, `server/utils/llm/client.ts`
+
+- [ ] **TK-HU045-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/ai_settings.test.sql`: `user` y `evaluator` leen → 0 filas; `superuser` cambia el modelo → fila en `audit_log` · Tests: T-HU045-04
+- [ ] **TK-HU045-02** · Migración: `<ts>_create_ai_settings.sql`: tabla `ai_settings` con RLS y auditoría. Regenerar `database.types.ts`
+- [ ] **TK-HU045-03** · Escribir la prueba unit en `test/unit/llm/aiSettings.test.ts` y la lógica mínima hasta verde: validación y `publicAiInfo` · Tests: T-HU045-01, T-HU045-08
+- [ ] **TK-HU045-04** · Escribir la prueba unit en `test/unit/llm/createLlmClient.test.ts` y la lógica mínima hasta verde: adaptador según configuración; sin configuración o clave → `assistant_unavailable` · Tests: T-HU045-02, T-HU045-06
+- [ ] **TK-HU045-05** · Adaptador de `LlmClient` para el primer proveedor elegido (D-6), leyendo la documentación vigente de su API
+- [ ] **TK-HU045-06** · Endpoints `GET` y `PUT /api/admin/ai-settings`: `requireRole` de `superuser`, sin devolver la clave · Tests: T-HU045-03
+- [ ] **TK-HU045-07** · Endpoint `POST /api/admin/ai-settings/test` · Tests: T-HU045-05
+- [ ] **TK-HU045-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `ai.settings.*`
+- [ ] **TK-HU045-09** · Interfaz `pages/dashboard/ia.vue` y entrada en el menú del superusuario; `/politicas` muestra proveedor y retención · Tests: T-HU045-07
+- [ ] **TK-HU045-10** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
+- [ ] **TK-HU045-11** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU045-01…08
 
 ### HU016 · Slot-filling con function calling y salidas estructuradas · P0
 

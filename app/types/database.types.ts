@@ -95,6 +95,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"assessment_results": {
+                  Row: {
+                    "alert_level": Database["public"]['Enums']["alert_level"] | null,"assessment_id": string,"brain_index": Json | null,"completeness": number,"findings": NonNullable<Json>,"generated_at": string,"id": string,"model_version": string,"recommendation_plan": Json | null,"risk_factors": NonNullable<Json>
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alert_level"?: Database["public"]['Enums']["alert_level"] | null,"assessment_id": string,"brain_index"?: Json | null,"completeness": number,"findings"?: NonNullable<Json>,"generated_at"?: string,"id"?: string,"model_version": string,"recommendation_plan"?: Json | null,"risk_factors"?: NonNullable<Json>
+                  }
+                  Update: {
+                    "alert_level"?: Database["public"]['Enums']["alert_level"] | null,"assessment_id"?: string,"brain_index"?: Json | null,"completeness"?: number,"findings"?: NonNullable<Json>,"generated_at"?: string,"id"?: string,"model_version"?: string,"recommendation_plan"?: Json | null,"risk_factors"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "assessment_results_assessment_id_fkey"
+      columns: ["assessment_id"]
+isOneToOne: false
+      referencedRelation: "assessments"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"assessments": {
                   Row: {
                     "completed_at": string | null,"consent_id": string | null,"created_at": string,"evaluator_id": string | null,"id": string,"mode": Database["public"]['Enums']["assessment_mode"],"patient_id": string,"started_at": string | null,"status": Database["public"]['Enums']["assessment_status"],"test_id": string,"test_version": number,"updated_at": string

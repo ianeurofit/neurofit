@@ -32,6 +32,7 @@ Se organiza por **dominio**, no por tipo de archivo. Cada módulo agrupa lógica
 | `engine` | Motor del cuestionario: validación, condiciones, progreso, cobertura, puntaje por respuesta | HU013, HU032 | — |
 | `assessment` | Evaluaciones, respuestas, formulario, notas del evaluador | HU011, HU012, HU014 | `assessments`, `answers`, `answer_history`, `section_notes` |
 | `conversation` | Asistente, herramientas, mapeo de lenguaje natural, cobertura, seguridad | HU015, HU016, HU017, HU018, HU019 | `conversations`, `messages`, `extraction_events`, `safety_events` |
+| `ai-settings` | Proveedor y modelo de IA configurables desde el panel | HU045 | `ai_settings` |
 | `scoring` | Modelos de puntaje, alertas, plantillas y su edición | HU010, HU036 | `scoring_models`, `alert_rules`, `recommendation_templates` |
 | `results` | Hallazgos, factores, índice, plan, recordatorios, comparación en el tiempo | HU020, HU021, HU022, HU023, HU026 | `assessment_results`, `reminders` |
 | `privacy` | Exportar, eliminar, anonimizar y redactar datos | HU025 | `data_requests` |
@@ -112,6 +113,7 @@ Una migración por fila, con marca de tiempo creciente. **Ninguna tabla se crea 
 | 15 | S3 | `assessment_results` | `assessment_results`; solo `service_role` escribe | assessments, scoring_models | HU020 | `model_version` inmutable |
 | 16 | S3 | `recommendation_templates` | `recommendation_templates`, `reminders` | assessments | HU023 | solo aprobadas se usan |
 | 17 | S3 | `data_requests` | `data_requests` | profiles | HU025 | aislamiento |
+| 17b | S3 | `ai_settings` | `ai_settings` | profiles, audit_log | HU045 | solo `superuser` lee; auditoría |
 | 18 | S3 | `conversations` | `conversations`, `messages` | assessments | HU015 | lectura por rol |
 | 19 | S3 | `extraction_events` | `extraction_events` | messages, questions | HU016 | solo `service_role` escribe |
 | 20 | S3 | `safety_events` | `safety_events` | messages | HU019 | lectura por evaluador y `superuser` |
@@ -147,9 +149,9 @@ Una migración por fila, con marca de tiempo creciente. **Ninguna tabla se crea 
 |---|---|---|---|---|---|
 | **S1** | Fundamentos y gestión de tests | El equipo puede probar y desplegar con seguridad, y el `superuser` crea, importa, versiona y publica tests. | 9 | 60 | 55 / 2 / 14 / 0 |
 | **S2** | Test 1 y respuestas por formulario | El Test 1 queda cargado, validado y publicado, y un paciente o evaluador lo completa por formulario con datos seguros. | 10 | 59 | 55 / 6 / 9 / 0 |
-| **S3** | Resultados y conversación | Al completar se generan hallazgos, factores, índice y plan, con privacidad básica; el asistente llena el mismo Test 1 por conversación. Cierra el MVP. | 13 | 75 | 66 / 6 / 3 / 4 |
+| **S3** | Resultados y conversación | Al completar se generan hallazgos, factores, índice y plan, con privacidad básica; el asistente llena el mismo Test 1 por conversación. Cierra el MVP. | 14 | 83 | 72 / 7 / 4 / 4 |
 | **S4** | Profesionales y evolución | Rol profesional con pacientes asignados y revisión del plan; medicamentos, vista previa, seguimiento, informante, pruebas digitales y analítica. | 12 | 83 | 59 / 9 / 19 / 0 |
-| | **Total** | | **44** | **277** | **235 / 23 / 45 / 4** |
+| | **Total** | | **45** | **285** | **241 / 24 / 46 / 4** |
 
 Los 4 sprints agrupan las ocho etapas del plan original **sin cambiar su orden**: Sprint 1 = Fase 0 + Fase 1; Sprint 2 = Fase 1b + Fase 2; Sprint 3 = Fase 3 + Fase 4; Sprint 4 = Fase 5 + Fase 6. **No se asignan fechas ni duración**: no hay datos del equipo para estimarlas. La carga por sprint (RF y pruebas) está en la tabla anterior.
 
@@ -159,7 +161,7 @@ Los 4 sprints agrupan las ocho etapas del plan original **sin cambiar su orden**
 
 **S2 · Test 1 y respuestas por formulario.** HU030 → HU032 → HU033 → HU036 → HU034 → HU002 → HU014 → HU013 → HU011 → HU012
 
-**S3 · Resultados y conversación.** HU038 → HU022 → HU021 → HU020 → HU023 → HU010 → HU025 → HU016 → HU019 → HU017 → HU018 → HU015 → HU037
+**S3 · Resultados y conversación.** HU038 → HU022 → HU021 → HU020 → HU023 → HU010 → HU025 → HU045 → HU016 → HU019 → HU017 → HU018 → HU015 → HU037
 
 **S4 · Profesionales y evolución.** HU039 → HU040 → HU041 → HU042 → HU043 → HU044 → HU009 → HU026 → HU035 → HU027 → HU028 → HU029
 
@@ -587,6 +589,19 @@ Spec: [HU025-spec.md](HU025-spec.md) · Depende de: [HU014](HU014-spec.md) · 5 
 | `TA-HU025-06` | ☐ | Interfaz: Sección "Mis datos" en el perfil del paciente. Textos en `es` y `en` (`privacy.*`). | §4 Interfaz, §4 i18n | TA-HU025-05 |
 | `TA-HU025-07` | ☐ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU025-01…05 | TA-HU025-06 |
 
+#### HU045 · Configurar el proveedor de IA · P0
+
+Spec: [HU045-spec.md](HU045-spec.md) · Depende de: [HU001](HU001-spec.md), [HU024](HU024-spec.md), TA-S3-02 · 8 RF · 8 pruebas (6 unit, 1 nuxt, 1 pgTAP, 0 e2e)
+
+| Tarea | | Descripción | Cubre | Tras |
+|---|---|---|---|---|
+| `TA-HU045-01` | ☐ | Escribir primero las pruebas y verlas fallar | T-HU045-01…08 | — |
+| `TA-HU045-02` | ☐ | Migración y RLS: `<ts>_create_ai_settings.sql` | §4 Datos | TA-HU045-01 |
+| `TA-HU045-03` | ☐ | Implementar `shared/utils/aiSettings.ts`, `createLlmClient` y el primer adaptador | §4 Lógica | TA-HU045-02 |
+| `TA-HU045-04` | ☐ | Endpoints: `GET` · `PUT /api/admin/ai-settings` · `POST /api/admin/ai-settings/test` | §4 API | TA-HU045-03 |
+| `TA-HU045-05` | ☐ | Interfaz: `pages/dashboard/ia.vue` y proveedor en `/politicas` (`ai.settings.*`) | §4 Interfaz, §4 i18n | TA-HU045-04 |
+| `TA-HU045-06` | ☐ | Cierre: pruebas, lint y typecheck en verde; spec a **Implementada** | T-HU045-01…08 | TA-HU045-05 |
+
 #### HU016 · Slot-filling con function calling y salidas estructuradas · P0
 
 Spec: [HU016-spec.md](HU016-spec.md) · Depende de: [HU013](HU013-spec.md), [HU014](HU014-spec.md) · 9 RF · 10 pruebas (10 unit, 0 nuxt, 0 pgTAP, 0 e2e)
@@ -859,7 +874,7 @@ Cada decisión indica la alternativa que se descartó y por qué, para poder rea
 
 ## 7. Estrategia de tests
 
-Principio 4: **toda lógica nueva o modificada lleva unit tests con `@nuxt/test-utils` (Vitest)** en el mismo cambio. Total planificado: **307 pruebas** (235 unit, 23 nuxt, 45 pgTAP, 4 e2e).
+Principio 4: **toda lógica nueva o modificada lleva unit tests con `@nuxt/test-utils` (Vitest)** en el mismo cambio. Total planificado: **315 pruebas** (241 unit, 24 nuxt, 46 pgTAP, 4 e2e).
 
 ### 7.1 Niveles
 

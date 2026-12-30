@@ -435,6 +435,10 @@ $$ select role from profiles where id = auth.uid() $$;
 
 ### Épica 5 — Motor conversacional con slot-filling (Fase 2, objetivo final)
 
+#### HU-45 · Configurar el proveedor de IA · P0
+
+**Como** superusuario **quiero** elegir en una sección el proveedor y el modelo de IA **para** cambiarlos sin modificar código. Detalle en [`specs/HU045-spec.md`](../specs/HU045-spec.md).
+
 #### HU-15 · Conversación natural que captura respuestas sin que parezca un formulario · P0
 **Como** paciente **quiero** conversar con el asistente de Neurofit como en una charla cotidiana **para** compartir mi situación sin sentir que lleno un cuestionario.
 
@@ -863,7 +867,7 @@ Cuatro sprints, en el orden lógico del desarrollo (cada historia después de su
 |---|---|---|
 | **Sprint 1 – Fundamentos y gestión de tests** | Esquema, roles, RLS, auditoría y pruebas; CRUD de tests, secciones y preguntas; escalas; versionado; importación | HU-01, HU-03, HU-04, HU-05, HU-06, HU-07, HU-08, HU-24, HU-31 |
 | **Sprint 2 – Test 1 y respuestas por formulario** | Carga, condiciones, pistas, alertas y publicación del Test 1; consentimiento; almacenamiento y validación de respuestas; formularios de paciente y evaluador | HU-02, HU-11, HU-12, HU-13, HU-14, HU-30, HU-32, HU-33, HU-34, HU-36 |
-| **Sprint 3 – Resultados y conversación** | Hallazgos, riesgos y factores, índice, plan, reglas y datos de ejemplo; privacidad; motor conversacional (slot-filling, mapeo, cobertura, seguridad); recorrido end-to-end | HU-10, HU-15, HU-16, HU-17, HU-18, HU-19, HU-20, HU-21, HU-22, HU-23, HU-25, HU-37, HU-38 |
+| **Sprint 3 – Resultados y conversación** | Hallazgos, riesgos y factores, índice, plan, reglas y datos de ejemplo; privacidad; motor conversacional (slot-filling, mapeo, cobertura, seguridad); recorrido end-to-end | HU-10, HU-15, HU-16, HU-17, HU-18, HU-19, HU-20, HU-21, HU-22, HU-23, HU-25, HU-37, HU-38, HU-45 |
 | **Sprint 4 – Profesionales y evolución** | Rol profesional (profesión, pacientes asignados, lectura de resultados, revisión del plan); medicamentos; vista previa; seguimiento; informante; pruebas digitales; analítica; instrumento emocional | HU-09, HU-26, HU-27, HU-28, HU-29, HU-35, HU-39, HU-40, HU-41, HU-42, HU-43, HU-44 |
 
 El Sprint 3 cierra el MVP (todas las historias P0). Las fases anteriores (0, 1, 1b, 2, 3, 4, 5 y 6) se agrupan así: Sprint 1 = Fase 0 + Fase 1; Sprint 2 = Fase 1b + Fase 2; Sprint 3 = Fase 3 + Fase 4; Sprint 4 = Fase 5 + Fase 6.

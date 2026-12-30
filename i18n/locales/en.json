@@ -1652,6 +1652,80 @@
     "levelLabel": "{level} level"
   },
   "results": {
+    "factors": {
+      "signals": "Current cognitive signals",
+      "futureRisk": "Future risk and protection",
+      "none": "None identified in your answers.",
+      "empty": "There are no factors to show yet.",
+      "loading": "Loading the factors",
+      "error": "We couldn't load the factors",
+      "retry": "Try again",
+      "evidence": "Supporting answers: {codes}",
+      "medicationNote": "Talk to your doctor. Do not stop or change a medication on your own.",
+      "informative": "For information",
+      "informativeNote": "You reported these values and on their own they are not a diagnosis.",
+      "groups": {
+        "modifiable": "Factors you can change",
+        "non_modifiable": "Factors you cannot change",
+        "protective": "Factors that protect you"
+      },
+      "levels": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
+      "names": {
+        "physical_inactivity": "Physical inactivity",
+        "sleep": "Sleep",
+        "nutrition": "Nutrition",
+        "tobacco_alcohol": "Tobacco, alcohol and substances",
+        "isolation": "Isolation",
+        "cardiometabolic": "Blood pressure, sugar, cholesterol or heart (diagnosed)",
+        "emotional_health": "Emotional health",
+        "medication_review": "Medication review",
+        "age": "Age",
+        "family_history": "Family history",
+        "cognitive_activity": "Cognitive activity",
+        "social_activity": "Social activity",
+        "artistic_activity": "Artistic activity",
+        "physical_activity": "Physical activity"
+      },
+      "readings": {
+        "NUT_013": "Systolic blood pressure (mmHg)",
+        "NUT_014": "Diastolic blood pressure (mmHg)",
+        "NUT_015": "Fasting glucose (mg/dL)",
+        "NUT_016": "Total cholesterol (mg/dL)"
+      }
+    },
+    "index": {
+      "title": "Brain Intelligence Index",
+      "preliminary": "Preliminary / baseline",
+      "scaleHint": "From 0 to 100: a higher number means more signals.",
+      "incomplete": "You completed {percent}% of the required questions. At least 80% is needed to calculate the overall index.",
+      "empty": "There are no results to show yet.",
+      "loading": "Loading the index",
+      "error": "We couldn't load the index",
+      "retry": "Try again",
+      "noData": "No data",
+      "subindices": {
+        "cognitive": "Cognitive profile",
+        "brain_health": "Brain health",
+        "functional": "Daily functioning"
+      },
+      "areas": {
+        "ANT": "History and risk factors",
+        "MEM": "Memory",
+        "ATT": "Attention and concentration",
+        "EXEC": "Executive functions",
+        "LANG": "Language",
+        "ORI": "Orientation and visuospatial skills",
+        "FUNC": "Activities of daily living",
+        "SLP": "Sleep",
+        "PHY": "Physical activity",
+        "NUT": "Nutrition and metabolic health",
+        "SOCCOG": "Social and cognitive stimulation"
+      }
+    },
     "disclaimer": "This result comes from an automated measurement and is not a medical or neuropsychological diagnosis."
   },
   "consent": {

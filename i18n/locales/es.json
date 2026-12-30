@@ -1652,6 +1652,80 @@
     "levelLabel": "Nivel {level}"
   },
   "results": {
+    "factors": {
+      "signals": "Señales cognitivas actuales",
+      "futureRisk": "Riesgo futuro y protección",
+      "none": "No se identificaron en tus respuestas.",
+      "empty": "Todavía no hay factores para mostrar.",
+      "loading": "Cargando los factores",
+      "error": "No pudimos cargar los factores",
+      "retry": "Reintentar",
+      "evidence": "Respuestas que lo sustentan: {codes}",
+      "medicationNote": "Coméntalo con tu médico. No suspendas ni cambies un medicamento por tu cuenta.",
+      "informative": "Datos informativos",
+      "informativeNote": "Estos valores los reportaste tú y por sí solos no son un diagnóstico.",
+      "groups": {
+        "modifiable": "Factores que puedes cambiar",
+        "non_modifiable": "Factores que no puedes cambiar",
+        "protective": "Factores que te protegen"
+      },
+      "levels": {
+        "low": "Bajo",
+        "medium": "Medio",
+        "high": "Alto"
+      },
+      "names": {
+        "physical_inactivity": "Sedentarismo",
+        "sleep": "Sueño",
+        "nutrition": "Nutrición",
+        "tobacco_alcohol": "Tabaco, alcohol y sustancias",
+        "isolation": "Aislamiento",
+        "cardiometabolic": "Presión, azúcar, colesterol o corazón (diagnosticado)",
+        "emotional_health": "Salud emocional",
+        "medication_review": "Revisión de medicamentos",
+        "age": "Edad",
+        "family_history": "Antecedentes familiares",
+        "cognitive_activity": "Actividad cognitiva",
+        "social_activity": "Actividad social",
+        "artistic_activity": "Actividad artística",
+        "physical_activity": "Actividad física"
+      },
+      "readings": {
+        "NUT_013": "Presión arterial sistólica (mmHg)",
+        "NUT_014": "Presión arterial diastólica (mmHg)",
+        "NUT_015": "Glucosa en ayunas (mg/dL)",
+        "NUT_016": "Colesterol total (mg/dL)"
+      }
+    },
+    "index": {
+      "title": "Índice Brain Intelligence",
+      "preliminary": "Preliminar / línea base",
+      "scaleHint": "De 0 a 100: un número más alto indica más señales.",
+      "incomplete": "Completaste el {percent} % de las preguntas obligatorias. Se necesita al menos el 80 % para calcular el índice general.",
+      "empty": "Todavía no hay resultados para mostrar.",
+      "loading": "Cargando el índice",
+      "error": "No pudimos cargar el índice",
+      "retry": "Reintentar",
+      "noData": "Sin datos",
+      "subindices": {
+        "cognitive": "Perfil cognitivo",
+        "brain_health": "Salud cerebral",
+        "functional": "Funcionalidad"
+      },
+      "areas": {
+        "ANT": "Antecedentes y factores de riesgo",
+        "MEM": "Memoria",
+        "ATT": "Atención y concentración",
+        "EXEC": "Funciones ejecutivas",
+        "LANG": "Idioma",
+        "ORI": "Orientación y habilidades visoespaciales",
+        "FUNC": "Actividades de la vida diaria",
+        "SLP": "Sueño",
+        "PHY": "Actividad física",
+        "NUT": "Nutrición y salud metabólica",
+        "SOCCOG": "Socialización y estimulación cognitiva"
+      }
+    },
     "disclaimer": "Este resultado corresponde a una medición automatizada y no constituye un diagnóstico médico ni neuropsicológico."
   },
   "consent": {

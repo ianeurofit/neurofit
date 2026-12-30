@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "typecheck": "nuxt typecheck",
     "seed:test-1": "tsx scripts/seed-test-1.ts",
+    "seed:demo": "tsx scripts/seed-demo.ts",
     "db:types": "pnpm dlx supabase@2.120.0 gen types typescript --local --schema public > app/types/database.types.ts"
   },
   "dependencies": {

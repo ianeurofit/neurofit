@@ -2,7 +2,9 @@
 
 > **Prioridad:** P0 · **Sprint:** 3 · **Épica 6 — Resultados**  
 > **Dependencias:** [HU010](HU010-spec.md), [HU014](HU014-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Implementada
+
+> **Modelo de puntuación (aprobado 2026-12-30):** pesos, cortes, áreas, respuestas de alerta y pacientes de ejemplo se leen de [`docs/modelo-test-1.json`](../docs/modelo-test-1.json). Cambiar de modelo es reemplazar ese documento. Hoy contiene la simulación (`preliminary: true`).
 
 ## 1. Historia
 
@@ -16,6 +18,8 @@
 - **CA-04.** Si faltan respuestas, se muestra el nivel de completitud; con menos del 80 % de las preguntas obligatorias no se calcula el índice general.
 - **CA-05.** Se guarda la `model_version`; recalcular crea un resultado nuevo.
 - **CA-06.** Las preguntas en borrador (Módulo 9) no aportan peso.
+- **CA-08.** Se muestran las áreas del modelo (11 en la simulación) además del global y los subíndices: `cognitive` (memoria, atención, ejecutivas, idioma, orientación), `functional` (vida diaria) y `brain_health` (las demás).
+- **CA-09.** Un área en rojo no sube el nivel general; una alerta lo sube como mínimo a `alert_floor` (naranja).
 - **CA-07.** El cálculo es determinista: mismas respuestas y misma versión dan el mismo resultado.
 
 Se cumplen además los [criterios transversales](specs.md#10-criterios-transversales).
@@ -31,6 +35,8 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 | RF-05 | El resultado guarda `model_version`; recalcular crea otra fila (HU010). | CA-05 | T-HU022-05 |
 | RF-06 | Las preguntas con `isDraftContent` (Módulo 9) se excluyen del cálculo. | CA-06 | T-HU022-06 |
 | RF-07 | `computeBrainIndex` es una función pura: misma entrada, misma salida. | CA-07 | T-HU022-07 |
+
+**Reglas de cálculo.** Ítem de 0 a 1 ya orientado al riesgo; área y global = 100·Σ(peso·ítem)/Σ(peso). Una pregunta oculta por su condición cuenta 0; una visible sin responder no cuenta. Los cortes se comparan sin redondear. El documento se valida con `parseScoringModel` (`shared/utils/scoringModel.ts`), que rechaza un reemplazo incompleto.
 
 ## 4. Diseño técnico
 

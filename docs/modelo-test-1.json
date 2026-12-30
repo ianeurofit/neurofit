@@ -1,0 +1,2438 @@
+{
+ "status": "SIMULACION - sin validez clinica; la reemplaza la hoja que valide psicologia. Se carga en produccion por decision de Steevens (sitio aun sin lanzar); resultados siempre como preliminares; reemplazar antes del lanzamiento.",
+ "model_version": "0.0.0-simulacion",
+ "preliminary": true,
+ "scoring": {
+  "item": "respuesta normalizada 0..1 (invertida si protege)",
+  "area": "100*sum(peso*item)/sum(peso)",
+  "overall": "mismo calculo sobre todas las preguntas con peso",
+  "higher_means": "mas senales",
+  "alert_floor": "naranja",
+  "min_completeness": 0.8
+ },
+ "weights": {
+  "DAT_001": 0,
+  "DAT_002": 0,
+  "DAT_003": 0,
+  "DAT_004": 0,
+  "DAT_005": 0,
+  "DAT_006": 0,
+  "DAT_007": 0,
+  "DAT_008": 0,
+  "DAT_009": 0,
+  "DAT_010": 0,
+  "DAT_011": 0,
+  "DAT_012": 0,
+  "DAT_013": 0,
+  "DAT_014": 0,
+  "HIS_001": 2,
+  "GEN_001": 2,
+  "GEN_002": 0,
+  "GEN_003": 0,
+  "MED_001": 0,
+  "MED_002": 0,
+  "SUB_001": 2,
+  "SUB_002": 1,
+  "SUB_003": 1,
+  "SUB_004": 0,
+  "SUB_005": 2,
+  "MEM_001": 3,
+  "MEM_002": 2,
+  "MEM_003": 2,
+  "MEM_004": 2,
+  "MEM_005": 1,
+  "MEM_006": 2,
+  "MEM_007": 2,
+  "MEM_008": 1,
+  "MEM_009": 3,
+  "MEM_010": 3,
+  "MEM_011": 2,
+  "ATT_001": 2,
+  "ATT_002": 2,
+  "ATT_003": 2,
+  "ATT_004": 2,
+  "ATT_005": 2,
+  "ATT_006": 2,
+  "ATT_007": 2,
+  "EXEC_001": 2,
+  "EXEC_002": 2,
+  "EXEC_003": 2,
+  "EXEC_004": 2,
+  "EXEC_005": 2,
+  "EXEC_006": 2,
+  "EXEC_007": 2,
+  "EXEC_008": 3,
+  "LANG_001": 2,
+  "LANG_002": 2,
+  "LANG_003": 2,
+  "LANG_004": 2,
+  "LANG_005": 2,
+  "LANG_006": 2,
+  "ORI_001": 2,
+  "ORI_002": 3,
+  "ORI_003": 3,
+  "ORI_004": 2,
+  "ORI_005": 2,
+  "FUNC_001": 3,
+  "FUNC_002": 3,
+  "FUNC_003": 2,
+  "FUNC_004": 2,
+  "FUNC_005": 2,
+  "FUNC_006": 2,
+  "FUNC_007": 2,
+  "FUNC_008": 2,
+  "FUNC_009": 2,
+  "FUNC_010": 2,
+  "FUNC_011": 3,
+  "FUNC_012": 0,
+  "FUNC_013": 0,
+  "EMO_001": 0,
+  "EMO_002": 0,
+  "EMO_003": 0,
+  "EMO_004": 0,
+  "EMO_005": 0,
+  "EMO_006": 0,
+  "EMO_007": 0,
+  "EMO_008": 0,
+  "EMO_009": 0,
+  "SLP_001": 0,
+  "SLP_002": 2,
+  "SLP_003": 2,
+  "SLP_004": 2,
+  "SLP_005": 2,
+  "SLP_006": 1,
+  "SLP_007": 3,
+  "PHY_001": 0,
+  "PHY_002": 0,
+  "PHY_003": 0,
+  "PHY_004": 2,
+  "PHY_005": 0,
+  "PHY_006": 2,
+  "NUT_001": 1,
+  "NUT_002": 1,
+  "NUT_003": 1,
+  "NUT_004": 1,
+  "NUT_005": 1,
+  "NUT_006": 1,
+  "NUT_007": 1,
+  "NUT_008": 1,
+  "NUT_009": 1,
+  "NUT_010": 0,
+  "NUT_011": 0,
+  "NUT_012": 0,
+  "NUT_013": 0,
+  "NUT_014": 0,
+  "NUT_015": 0,
+  "NUT_016": 0,
+  "COG_001": 1,
+  "COG_002": 1,
+  "COG_003": 1,
+  "COG_004": 1,
+  "COG_005": 1,
+  "COG_006": 1,
+  "SOC_001": 2,
+  "SOC_002": 2,
+  "SOC_003": 2,
+  "SOC_004": 2,
+  "GLO_001": 0
+ },
+ "alert_answers": {
+  "DAT_014": "Han empeorado rápidamente",
+  "HIS_001": "Accidente cerebrovascular",
+  "MEM_009": "Siempre",
+  "MEM_010": "A menudo, Siempre",
+  "EXEC_008": "A menudo, Siempre",
+  "ORI_002": "A menudo, Siempre",
+  "ORI_003": "A menudo, Siempre",
+  "FUNC_001": "Necesita ayuda",
+  "FUNC_011": "Sí",
+  "SLP_007": "Sí"
+ },
+ "thresholds_upper_bound": {
+  "Antecedentes y factores de riesgo": {
+   "green": 30,
+   "yellow": 50,
+   "orange": 70
+  },
+  "Memoria": {
+   "green": 25,
+   "yellow": 45,
+   "orange": 65
+  },
+  "Atención y concentración": {
+   "green": 25,
+   "yellow": 45,
+   "orange": 65
+  },
+  "Funciones ejecutivas": {
+   "green": 25,
+   "yellow": 45,
+   "orange": 65
+  },
+  "Idioma": {
+   "green": 25,
+   "yellow": 45,
+   "orange": 65
+  },
+  "Orientación y habilidades visoespaciales": {
+   "green": 25,
+   "yellow": 45,
+   "orange": 65
+  },
+  "Actividades de la vida diaria": {
+   "green": 10,
+   "yellow": 20,
+   "orange": 40
+  },
+  "Sueño": {
+   "green": 30,
+   "yellow": 50,
+   "orange": 70
+  },
+  "Actividad física": {
+   "green": 30,
+   "yellow": 50,
+   "orange": 70
+  },
+  "Nutrición y salud metabólica": {
+   "green": 30,
+   "yellow": 50,
+   "orange": 70
+  },
+  "Socialización y estimulación cognitiva": {
+   "green": 30,
+   "yellow": 50,
+   "orange": 70
+  },
+  "Puntuación de salud cerebral (global)": {
+   "green": 20,
+   "yellow": 40,
+   "orange": 60
+  }
+ },
+ "profiles": [
+  {
+   "id": "perfil_01",
+   "name": "Sin señales",
+   "description": "Adulto de 52 años, activo, duerme bien, come variado. Casi nunca olvida cosas. Independiente en todo.",
+   "incomplete": false,
+   "answers_risk_0_to_1": {
+    "HIS_001": 0.0,
+    "GEN_001": 0.0,
+    "SUB_001": 0.0,
+    "SUB_002": 0.0,
+    "SUB_003": 0.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.0,
+    "MEM_002": 0.25,
+    "MEM_003": 0.0,
+    "MEM_004": 0.25,
+    "MEM_005": 0.0,
+    "MEM_006": 0.0,
+    "MEM_007": 0.25,
+    "MEM_008": 0.0,
+    "MEM_009": 0.25,
+    "MEM_010": 0.0,
+    "MEM_011": 0.0,
+    "ATT_001": 0.25,
+    "ATT_002": 0.0,
+    "ATT_003": 0.25,
+    "ATT_004": 0.0,
+    "ATT_005": 0.0,
+    "ATT_006": 0.25,
+    "ATT_007": 0.0,
+    "EXEC_001": 0.25,
+    "EXEC_002": 0.0,
+    "EXEC_003": 0.0,
+    "EXEC_004": 0.25,
+    "EXEC_005": 0.0,
+    "EXEC_006": 0.25,
+    "EXEC_007": 0.0,
+    "EXEC_008": 0.0,
+    "LANG_001": 0.25,
+    "LANG_002": 0.0,
+    "LANG_003": 0.25,
+    "LANG_004": 0.0,
+    "LANG_005": 0.0,
+    "LANG_006": 0.25,
+    "ORI_001": 0.0,
+    "ORI_002": 0.25,
+    "ORI_003": 0.0,
+    "ORI_004": 0.0,
+    "ORI_005": 0.25,
+    "FUNC_001": 0.0,
+    "FUNC_002": 0.0,
+    "FUNC_003": 0.0,
+    "FUNC_004": 0.0,
+    "FUNC_005": 0.0,
+    "FUNC_006": 0.0,
+    "FUNC_007": 0.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 0.0,
+    "SLP_002": 0.0,
+    "SLP_003": 0.25,
+    "SLP_004": 0.25,
+    "SLP_005": 0.25,
+    "SLP_006": 0.0,
+    "SLP_007": 0.0,
+    "PHY_004": 0.0,
+    "PHY_006": 0.0,
+    "NUT_001": 0.0,
+    "NUT_002": 0.0,
+    "NUT_003": 0.0,
+    "NUT_004": 0.0,
+    "NUT_005": 0.0,
+    "NUT_006": 0.0,
+    "NUT_007": 0.3333,
+    "NUT_008": 0.3333,
+    "NUT_009": 0.3333,
+    "COG_001": 0.25,
+    "COG_002": 0.25,
+    "COG_003": 0.25,
+    "COG_004": 0.0,
+    "COG_005": 0.25,
+    "COG_006": 0.25,
+    "SOC_001": 0.25,
+    "SOC_002": 0.25,
+    "SOC_003": 0.0,
+    "SOC_004": 0.0
+   },
+   "expected": {
+    "areas": {
+     "Antecedentes y factores de riesgo": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Memoria": {
+      "score": 9.78,
+      "level": "Verde"
+     },
+     "Atención y concentración": {
+      "score": 10.71,
+      "level": "Verde"
+     },
+     "Funciones ejecutivas": {
+      "score": 8.82,
+      "level": "Verde"
+     },
+     "Idioma": {
+      "score": 12.5,
+      "level": "Verde"
+     },
+     "Orientación y habilidades visoespaciales": {
+      "score": 10.42,
+      "level": "Verde"
+     },
+     "Actividades de la vida diaria": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Sueño": {
+      "score": 12.5,
+      "level": "Verde"
+     },
+     "Actividad física": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Nutrición y salud metabólica": {
+      "score": 11.11,
+      "level": "Verde"
+     },
+     "Socialización y estimulación cognitiva": {
+      "score": 16.07,
+      "level": "Verde"
+     }
+    },
+    "overall": 8.39,
+    "level": "Verde",
+    "alerts": [],
+    "recommendation": "Mantener hábitos y repetir la evaluación en 12 meses."
+   }
+  },
+  {
+   "id": "perfil_02",
+   "name": "Seguimiento",
+   "description": "Mujer de 63 años. Olvidos ocasionales y mal sueño. Activa a medias. Sin ayuda en el día a día.",
+   "incomplete": false,
+   "answers_risk_0_to_1": {
+    "HIS_001": 0.0,
+    "GEN_001": 0.0,
+    "SUB_001": 0.0,
+    "SUB_002": 1.0,
+    "SUB_003": 1.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.25,
+    "MEM_002": 0.5,
+    "MEM_003": 0.25,
+    "MEM_004": 0.5,
+    "MEM_005": 0.25,
+    "MEM_006": 0.25,
+    "MEM_007": 0.5,
+    "MEM_008": 0.25,
+    "MEM_009": 0.5,
+    "MEM_010": 0.25,
+    "MEM_011": 0.25,
+    "ATT_001": 0.5,
+    "ATT_002": 0.25,
+    "ATT_003": 0.5,
+    "ATT_004": 0.25,
+    "ATT_005": 0.25,
+    "ATT_006": 0.5,
+    "ATT_007": 0.25,
+    "EXEC_001": 0.5,
+    "EXEC_002": 0.25,
+    "EXEC_003": 0.25,
+    "EXEC_004": 0.5,
+    "EXEC_005": 0.25,
+    "EXEC_006": 0.5,
+    "EXEC_007": 0.25,
+    "EXEC_008": 0.25,
+    "LANG_001": 0.5,
+    "LANG_002": 0.25,
+    "LANG_003": 0.5,
+    "LANG_004": 0.25,
+    "LANG_005": 0.25,
+    "LANG_006": 0.5,
+    "ORI_001": 0.25,
+    "ORI_002": 0.5,
+    "ORI_003": 0.25,
+    "ORI_004": 0.25,
+    "ORI_005": 0.5,
+    "FUNC_001": 0.0,
+    "FUNC_002": 0.0,
+    "FUNC_003": 0.0,
+    "FUNC_004": 0.0,
+    "FUNC_005": 0.0,
+    "FUNC_006": 0.0,
+    "FUNC_007": 0.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 0.0,
+    "SLP_002": 0.5,
+    "SLP_003": 0.75,
+    "SLP_004": 0.75,
+    "SLP_005": 0.75,
+    "SLP_006": 0.5,
+    "SLP_007": 0.0,
+    "PHY_004": 1.0,
+    "PHY_006": 0.0,
+    "NUT_001": 0.3333,
+    "NUT_002": 0.3333,
+    "NUT_003": 0.3333,
+    "NUT_004": 0.3333,
+    "NUT_005": 0.0,
+    "NUT_006": 0.3333,
+    "NUT_007": 0.6667,
+    "NUT_008": 0.3333,
+    "NUT_009": 0.6667,
+    "COG_001": 0.5,
+    "COG_002": 0.5,
+    "COG_003": 0.5,
+    "COG_004": 0.25,
+    "COG_005": 0.5,
+    "COG_006": 0.5,
+    "SOC_001": 0.5,
+    "SOC_002": 0.5,
+    "SOC_003": 0.25,
+    "SOC_004": 0.0
+   },
+   "expected": {
+    "areas": {
+     "Antecedentes y factores de riesgo": {
+      "score": 20.0,
+      "level": "Verde"
+     },
+     "Memoria": {
+      "score": 34.78,
+      "level": "Amarillo"
+     },
+     "Atención y concentración": {
+      "score": 35.71,
+      "level": "Amarillo"
+     },
+     "Funciones ejecutivas": {
+      "score": 33.82,
+      "level": "Amarillo"
+     },
+     "Idioma": {
+      "score": 37.5,
+      "level": "Amarillo"
+     },
+     "Orientación y habilidades visoespaciales": {
+      "score": 35.42,
+      "level": "Amarillo"
+     },
+     "Actividades de la vida diaria": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Sueño": {
+      "score": 50.0,
+      "level": "Amarillo"
+     },
+     "Actividad física": {
+      "score": 50.0,
+      "level": "Amarillo"
+     },
+     "Nutrición y salud metabólica": {
+      "score": 37.04,
+      "level": "Amarillo"
+     },
+     "Socialización y estimulación cognitiva": {
+      "score": 37.5,
+      "level": "Amarillo"
+     }
+    },
+    "overall": 30.32,
+    "level": "Amarillo",
+    "alerts": [],
+    "recommendation": "Higiene del sueño, más actividad física y estimulación; repetir en 6 meses."
+   }
+  },
+  {
+   "id": "perfil_03",
+   "name": "Riesgo por estilo de vida",
+   "description": "Hombre de 58 años, sedentario, fuma, hipertensión, ronca y le han dicho que deja de respirar al dormir. Pocos olvidos.",
+   "incomplete": false,
+   "answers_risk_0_to_1": {
+    "HIS_001": 1.0,
+    "GEN_001": 0.0,
+    "SUB_001": 1.0,
+    "SUB_002": 0.0,
+    "SUB_003": 1.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.25,
+    "MEM_002": 0.25,
+    "MEM_003": 0.0,
+    "MEM_004": 0.25,
+    "MEM_005": 0.25,
+    "MEM_006": 0.25,
+    "MEM_007": 0.25,
+    "MEM_008": 0.0,
+    "MEM_009": 0.25,
+    "MEM_010": 0.25,
+    "MEM_011": 0.25,
+    "ATT_001": 0.25,
+    "ATT_002": 0.0,
+    "ATT_003": 0.25,
+    "ATT_004": 0.25,
+    "ATT_005": 0.25,
+    "ATT_006": 0.25,
+    "ATT_007": 0.0,
+    "EXEC_001": 0.25,
+    "EXEC_002": 0.25,
+    "EXEC_003": 0.25,
+    "EXEC_004": 0.25,
+    "EXEC_005": 0.0,
+    "EXEC_006": 0.25,
+    "EXEC_007": 0.25,
+    "EXEC_008": 0.25,
+    "LANG_001": 0.25,
+    "LANG_002": 0.0,
+    "LANG_003": 0.25,
+    "LANG_004": 0.25,
+    "LANG_005": 0.25,
+    "LANG_006": 0.25,
+    "ORI_001": 0.0,
+    "ORI_002": 0.25,
+    "ORI_003": 0.25,
+    "ORI_004": 0.25,
+    "ORI_005": 0.25,
+    "FUNC_001": 0.0,
+    "FUNC_002": 0.0,
+    "FUNC_003": 0.0,
+    "FUNC_004": 0.0,
+    "FUNC_005": 0.0,
+    "FUNC_006": 0.0,
+    "FUNC_007": 0.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 0.0,
+    "SLP_002": 0.75,
+    "SLP_003": 0.75,
+    "SLP_004": 0.75,
+    "SLP_005": 0.75,
+    "SLP_006": 0.5,
+    "SLP_007": 1.0,
+    "PHY_004": 1.0,
+    "PHY_006": 1.0,
+    "NUT_001": 0.6667,
+    "NUT_002": 0.6667,
+    "NUT_003": 0.6667,
+    "NUT_004": 0.6667,
+    "NUT_005": 0.3333,
+    "NUT_006": 0.6667,
+    "NUT_007": 1.0,
+    "NUT_008": 1.0,
+    "NUT_009": 1.0,
+    "COG_001": 0.75,
+    "COG_002": 0.75,
+    "COG_003": 0.75,
+    "COG_004": 0.5,
+    "COG_005": 0.75,
+    "COG_006": 0.75,
+    "SOC_001": 0.75,
+    "SOC_002": 0.75,
+    "SOC_003": 0.5,
+    "SOC_004": 0.0
+   },
+   "expected": {
+    "areas": {
+     "Antecedentes y factores de riesgo": {
+      "score": 50.0,
+      "level": "Amarillo"
+     },
+     "Memoria": {
+      "score": 21.74,
+      "level": "Verde"
+     },
+     "Atención y concentración": {
+      "score": 17.86,
+      "level": "Verde"
+     },
+     "Funciones ejecutivas": {
+      "score": 22.06,
+      "level": "Verde"
+     },
+     "Idioma": {
+      "score": 20.83,
+      "level": "Verde"
+     },
+     "Orientación y habilidades visoespaciales": {
+      "score": 20.83,
+      "level": "Verde"
+     },
+     "Actividades de la vida diaria": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Sueño": {
+      "score": 79.17,
+      "level": "Rojo"
+     },
+     "Actividad física": {
+      "score": 100.0,
+      "level": "Rojo"
+     },
+     "Nutrición y salud metabólica": {
+      "score": 74.07,
+      "level": "Rojo"
+     },
+     "Socialización y estimulación cognitiva": {
+      "score": 58.93,
+      "level": "Naranja"
+     }
+    },
+    "overall": 32.68,
+    "level": "Naranja",
+    "alerts": [
+     "Deja de respirar al dormir"
+    ],
+    "recommendation": "Consulta médica por sueño (posible apnea) y presión; plan de ejercicio, alimentación y dejar de fumar."
+   }
+  },
+  {
+   "id": "perfil_04",
+   "name": "Valoración recomendada",
+   "description": "Mujer de 71 años. Olvidos frecuentes que la familia nota, a veces se desorienta. Necesita ayuda con el dinero.",
+   "incomplete": false,
+   "answers_risk_0_to_1": {
+    "HIS_001": 0.0,
+    "GEN_001": 1.0,
+    "SUB_001": 0.0,
+    "SUB_002": 0.0,
+    "SUB_003": 0.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.5,
+    "MEM_002": 0.75,
+    "MEM_003": 0.5,
+    "MEM_004": 0.75,
+    "MEM_005": 0.5,
+    "MEM_006": 0.5,
+    "MEM_007": 0.75,
+    "MEM_008": 0.5,
+    "MEM_009": 0.75,
+    "MEM_010": 0.5,
+    "MEM_011": 0.5,
+    "ATT_001": 0.75,
+    "ATT_002": 0.5,
+    "ATT_003": 0.75,
+    "ATT_004": 0.5,
+    "ATT_005": 0.5,
+    "ATT_006": 0.75,
+    "ATT_007": 0.5,
+    "EXEC_001": 0.75,
+    "EXEC_002": 0.5,
+    "EXEC_003": 0.5,
+    "EXEC_004": 0.75,
+    "EXEC_005": 0.5,
+    "EXEC_006": 0.75,
+    "EXEC_007": 0.5,
+    "EXEC_008": 0.5,
+    "LANG_001": 0.75,
+    "LANG_002": 0.5,
+    "LANG_003": 0.75,
+    "LANG_004": 0.5,
+    "LANG_005": 0.5,
+    "LANG_006": 0.75,
+    "ORI_001": 0.5,
+    "ORI_002": 0.75,
+    "ORI_003": 0.5,
+    "ORI_004": 0.5,
+    "ORI_005": 0.75,
+    "FUNC_001": 1.0,
+    "FUNC_002": 1.0,
+    "FUNC_003": 0.0,
+    "FUNC_004": 0.0,
+    "FUNC_005": 0.0,
+    "FUNC_006": 0.0,
+    "FUNC_007": 0.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 0.0,
+    "SLP_002": 0.5,
+    "SLP_003": 0.75,
+    "SLP_004": 0.5,
+    "SLP_005": 0.5,
+    "SLP_006": 0.5,
+    "SLP_007": 0.0,
+    "PHY_004": 1.0,
+    "PHY_006": 0.0,
+    "NUT_001": 0.6667,
+    "NUT_002": 0.3333,
+    "NUT_003": 0.6667,
+    "NUT_004": 0.3333,
+    "NUT_005": 0.3333,
+    "NUT_006": 0.3333,
+    "NUT_007": 0.6667,
+    "NUT_008": 0.3333,
+    "NUT_009": 0.6667,
+    "COG_001": 0.5,
+    "COG_002": 0.75,
+    "COG_003": 0.5,
+    "COG_004": 0.5,
+    "COG_005": 0.75,
+    "COG_006": 0.5,
+    "SOC_001": 0.75,
+    "SOC_002": 0.5,
+    "SOC_003": 0.5,
+    "SOC_004": 1.0
+   },
+   "expected": {
+    "areas": {
+     "Antecedentes y factores de riesgo": {
+      "score": 20.0,
+      "level": "Verde"
+     },
+     "Memoria": {
+      "score": 59.78,
+      "level": "Naranja"
+     },
+     "Atención y concentración": {
+      "score": 60.71,
+      "level": "Naranja"
+     },
+     "Funciones ejecutivas": {
+      "score": 58.82,
+      "level": "Naranja"
+     },
+     "Idioma": {
+      "score": 62.5,
+      "level": "Naranja"
+     },
+     "Orientación y habilidades visoespaciales": {
+      "score": 60.42,
+      "level": "Naranja"
+     },
+     "Actividades de la vida diaria": {
+      "score": 24.0,
+      "level": "Naranja"
+     },
+     "Sueño": {
+      "score": 41.67,
+      "level": "Amarillo"
+     },
+     "Actividad física": {
+      "score": 50.0,
+      "level": "Amarillo"
+     },
+     "Nutrición y salud metabólica": {
+      "score": 48.15,
+      "level": "Amarillo"
+     },
+     "Socialización y estimulación cognitiva": {
+      "score": 64.29,
+      "level": "Naranja"
+     }
+    },
+    "overall": 49.56,
+    "level": "Naranja",
+    "alerts": [
+     "Se desorienta en lugares conocidos",
+     "Necesita ayuda con los medicamentos"
+    ],
+    "recommendation": "Valoración neuropsicológica y médica; acompañamiento familiar para dinero y medicamentos."
+   }
+  },
+  {
+   "id": "perfil_05",
+   "name": "Valoración prioritaria",
+   "description": "Hombre de 78 años. Cambios que empeoraron rápido en 6 meses, se pierde en lugares conocidos, necesita ayuda en casi todo.",
+   "incomplete": false,
+   "answers_risk_0_to_1": {
+    "HIS_001": 1.0,
+    "GEN_001": 1.0,
+    "SUB_001": 0.0,
+    "SUB_002": 0.0,
+    "SUB_003": 0.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.75,
+    "MEM_002": 1.0,
+    "MEM_003": 0.75,
+    "MEM_004": 1.0,
+    "MEM_005": 0.75,
+    "MEM_006": 0.75,
+    "MEM_007": 1.0,
+    "MEM_008": 0.75,
+    "MEM_009": 1.0,
+    "MEM_010": 0.75,
+    "MEM_011": 0.75,
+    "ATT_001": 1.0,
+    "ATT_002": 0.75,
+    "ATT_003": 1.0,
+    "ATT_004": 0.75,
+    "ATT_005": 0.75,
+    "ATT_006": 1.0,
+    "ATT_007": 0.75,
+    "EXEC_001": 1.0,
+    "EXEC_002": 0.75,
+    "EXEC_003": 0.75,
+    "EXEC_004": 1.0,
+    "EXEC_005": 0.75,
+    "EXEC_006": 1.0,
+    "EXEC_007": 0.75,
+    "EXEC_008": 0.75,
+    "LANG_001": 1.0,
+    "LANG_002": 0.75,
+    "LANG_003": 1.0,
+    "LANG_004": 0.75,
+    "LANG_005": 0.75,
+    "LANG_006": 1.0,
+    "ORI_001": 0.75,
+    "ORI_002": 1.0,
+    "ORI_003": 0.75,
+    "ORI_004": 0.75,
+    "ORI_005": 1.0,
+    "FUNC_001": 1.0,
+    "FUNC_002": 1.0,
+    "FUNC_003": 1.0,
+    "FUNC_004": 1.0,
+    "FUNC_005": 1.0,
+    "FUNC_006": 1.0,
+    "FUNC_007": 1.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 1.0,
+    "SLP_002": 0.75,
+    "SLP_003": 0.75,
+    "SLP_004": 0.75,
+    "SLP_005": 0.75,
+    "SLP_006": 0.5,
+    "SLP_007": 0.0,
+    "PHY_004": 1.0,
+    "PHY_006": 1.0,
+    "NUT_001": 1.0,
+    "NUT_002": 0.6667,
+    "NUT_003": 0.6667,
+    "NUT_004": 0.6667,
+    "NUT_005": 0.6667,
+    "NUT_006": 0.6667,
+    "NUT_007": 0.6667,
+    "NUT_008": 0.6667,
+    "NUT_009": 0.6667,
+    "COG_001": 0.75,
+    "COG_002": 0.75,
+    "COG_003": 0.75,
+    "COG_004": 0.75,
+    "COG_005": 1.0,
+    "COG_006": 0.75,
+    "SOC_001": 0.75,
+    "SOC_002": 0.75,
+    "SOC_003": 0.75,
+    "SOC_004": 1.0
+   },
+   "expected": {
+    "areas": {
+     "Antecedentes y factores de riesgo": {
+      "score": 40.0,
+      "level": "Amarillo"
+     },
+     "Memoria": {
+      "score": 84.78,
+      "level": "Rojo"
+     },
+     "Atención y concentración": {
+      "score": 85.71,
+      "level": "Rojo"
+     },
+     "Funciones ejecutivas": {
+      "score": 83.82,
+      "level": "Rojo"
+     },
+     "Idioma": {
+      "score": 87.5,
+      "level": "Rojo"
+     },
+     "Orientación y habilidades visoespaciales": {
+      "score": 85.42,
+      "level": "Rojo"
+     },
+     "Actividades de la vida diaria": {
+      "score": 76.0,
+      "level": "Rojo"
+     },
+     "Sueño": {
+      "score": 54.17,
+      "level": "Naranja"
+     },
+     "Actividad física": {
+      "score": 100.0,
+      "level": "Rojo"
+     },
+     "Nutrición y salud metabólica": {
+      "score": 70.37,
+      "level": "Rojo"
+     },
+     "Socialización y estimulación cognitiva": {
+      "score": 80.36,
+      "level": "Rojo"
+     }
+    },
+    "overall": 77.36,
+    "level": "Rojo",
+    "alerts": [
+     "Repite la misma pregunta siempre",
+     "La familia nota cambios",
+     "Errores con el dinero",
+     "Se desorienta en lugares conocidos",
+     "Necesita ayuda con los medicamentos",
+     "Dificultades nuevas en el último año",
+     "Los cambios empeoraron rápido"
+    ],
+    "recommendation": "Valoración médica prioritaria, en días; acompañamiento familiar y revisar seguridad en casa."
+   }
+  },
+  {
+   "id": "perfil_06",
+   "name": "Una sola área en rojo",
+   "description": "Mujer de 60 años. Muchos olvidos, pero todo lo demás está bien.",
+   "incomplete": false,
+   "answers_risk_0_to_1": {
+    "HIS_001": 0.0,
+    "GEN_001": 0.0,
+    "SUB_001": 0.0,
+    "SUB_002": 0.0,
+    "SUB_003": 0.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.75,
+    "MEM_002": 1.0,
+    "MEM_003": 0.75,
+    "MEM_004": 0.75,
+    "MEM_005": 0.75,
+    "MEM_006": 0.75,
+    "MEM_007": 1.0,
+    "MEM_008": 0.75,
+    "MEM_009": 0.75,
+    "MEM_010": 0.75,
+    "MEM_011": 0.75,
+    "ATT_001": 0.25,
+    "ATT_002": 0.0,
+    "ATT_003": 0.25,
+    "ATT_004": 0.0,
+    "ATT_005": 0.0,
+    "ATT_006": 0.25,
+    "ATT_007": 0.0,
+    "EXEC_001": 0.25,
+    "EXEC_002": 0.0,
+    "EXEC_003": 0.0,
+    "EXEC_004": 0.25,
+    "EXEC_005": 0.0,
+    "EXEC_006": 0.25,
+    "EXEC_007": 0.0,
+    "EXEC_008": 0.0,
+    "LANG_001": 0.25,
+    "LANG_002": 0.0,
+    "LANG_003": 0.25,
+    "LANG_004": 0.0,
+    "LANG_005": 0.0,
+    "LANG_006": 0.25,
+    "ORI_001": 0.0,
+    "ORI_002": 0.25,
+    "ORI_003": 0.0,
+    "ORI_004": 0.0,
+    "ORI_005": 0.25,
+    "FUNC_001": 0.0,
+    "FUNC_002": 0.0,
+    "FUNC_003": 0.0,
+    "FUNC_004": 0.0,
+    "FUNC_005": 0.0,
+    "FUNC_006": 0.0,
+    "FUNC_007": 0.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 0.0,
+    "SLP_002": 0.25,
+    "SLP_003": 0.25,
+    "SLP_004": 0.25,
+    "SLP_005": 0.25,
+    "SLP_006": 0.0,
+    "SLP_007": 0.0,
+    "PHY_004": 0.0,
+    "PHY_006": 0.0,
+    "NUT_001": 0.0,
+    "NUT_002": 0.0,
+    "NUT_003": 0.0,
+    "NUT_004": 0.0,
+    "NUT_005": 0.0,
+    "NUT_006": 0.0,
+    "NUT_007": 0.3333,
+    "NUT_008": 0.3333,
+    "NUT_009": 0.3333,
+    "COG_001": 0.25,
+    "COG_002": 0.25,
+    "COG_003": 0.25,
+    "COG_004": 0.0,
+    "COG_005": 0.25,
+    "COG_006": 0.25,
+    "SOC_001": 0.25,
+    "SOC_002": 0.25,
+    "SOC_003": 0.0,
+    "SOC_004": 0.0
+   },
+   "expected": {
+    "areas": {
+     "Antecedentes y factores de riesgo": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Memoria": {
+      "score": 79.35,
+      "level": "Rojo"
+     },
+     "Atención y concentración": {
+      "score": 10.71,
+      "level": "Verde"
+     },
+     "Funciones ejecutivas": {
+      "score": 8.82,
+      "level": "Verde"
+     },
+     "Idioma": {
+      "score": 12.5,
+      "level": "Verde"
+     },
+     "Orientación y habilidades visoespaciales": {
+      "score": 10.42,
+      "level": "Verde"
+     },
+     "Actividades de la vida diaria": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Sueño": {
+      "score": 16.67,
+      "level": "Verde"
+     },
+     "Actividad física": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Nutrición y salud metabólica": {
+      "score": 11.11,
+      "level": "Verde"
+     },
+     "Socialización y estimulación cognitiva": {
+      "score": 16.07,
+      "level": "Verde"
+     }
+    },
+    "overall": 19.24,
+    "level": "Naranja",
+    "alerts": [
+     "La familia nota cambios"
+    ],
+    "recommendation": "Valoración de memoria aunque el promedio sea bajo."
+   }
+  },
+  {
+   "id": "perfil_07",
+   "name": "Todo en amarillo",
+   "description": "Hombre de 55 años. Molestias leves en todas las áreas, ninguna marcada.",
+   "incomplete": false,
+   "answers_risk_0_to_1": {
+    "HIS_001": 0.0,
+    "GEN_001": 0.0,
+    "SUB_001": 0.0,
+    "SUB_002": 0.0,
+    "SUB_003": 0.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.25,
+    "MEM_002": 0.5,
+    "MEM_003": 0.25,
+    "MEM_004": 0.5,
+    "MEM_005": 0.25,
+    "MEM_006": 0.25,
+    "MEM_007": 0.5,
+    "MEM_008": 0.25,
+    "MEM_009": 0.5,
+    "MEM_010": 0.25,
+    "MEM_011": 0.25,
+    "ATT_001": 0.5,
+    "ATT_002": 0.25,
+    "ATT_003": 0.5,
+    "ATT_004": 0.25,
+    "ATT_005": 0.25,
+    "ATT_006": 0.5,
+    "ATT_007": 0.25,
+    "EXEC_001": 0.5,
+    "EXEC_002": 0.25,
+    "EXEC_003": 0.25,
+    "EXEC_004": 0.5,
+    "EXEC_005": 0.25,
+    "EXEC_006": 0.5,
+    "EXEC_007": 0.25,
+    "EXEC_008": 0.25,
+    "LANG_001": 0.5,
+    "LANG_002": 0.25,
+    "LANG_003": 0.5,
+    "LANG_004": 0.25,
+    "LANG_005": 0.25,
+    "LANG_006": 0.5,
+    "ORI_001": 0.25,
+    "ORI_002": 0.5,
+    "ORI_003": 0.25,
+    "ORI_004": 0.25,
+    "ORI_005": 0.5,
+    "FUNC_001": 0.0,
+    "FUNC_002": 0.0,
+    "FUNC_003": 0.0,
+    "FUNC_004": 0.0,
+    "FUNC_005": 0.0,
+    "FUNC_006": 0.0,
+    "FUNC_007": 0.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 0.0,
+    "SLP_002": 0.5,
+    "SLP_003": 0.5,
+    "SLP_004": 0.5,
+    "SLP_005": 0.5,
+    "SLP_006": 0.25,
+    "SLP_007": 0.0,
+    "PHY_004": 1.0,
+    "PHY_006": 0.0,
+    "NUT_001": 0.3333,
+    "NUT_002": 0.0,
+    "NUT_003": 0.3333,
+    "NUT_004": 0.3333,
+    "NUT_005": 0.0,
+    "NUT_006": 0.3333,
+    "NUT_007": 0.6667,
+    "NUT_008": 0.3333,
+    "NUT_009": 0.3333,
+    "COG_001": 0.25,
+    "COG_002": 0.5,
+    "COG_003": 0.5,
+    "COG_004": 0.25,
+    "COG_005": 0.5,
+    "COG_006": 0.25,
+    "SOC_001": 0.5,
+    "SOC_002": 0.5,
+    "SOC_003": 0.25,
+    "SOC_004": 0.0
+   },
+   "expected": {
+    "areas": {
+     "Antecedentes y factores de riesgo": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Memoria": {
+      "score": 34.78,
+      "level": "Amarillo"
+     },
+     "Atención y concentración": {
+      "score": 35.71,
+      "level": "Amarillo"
+     },
+     "Funciones ejecutivas": {
+      "score": 33.82,
+      "level": "Amarillo"
+     },
+     "Idioma": {
+      "score": 37.5,
+      "level": "Amarillo"
+     },
+     "Orientación y habilidades visoespaciales": {
+      "score": 35.42,
+      "level": "Amarillo"
+     },
+     "Actividades de la vida diaria": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Sueño": {
+      "score": 35.42,
+      "level": "Amarillo"
+     },
+     "Actividad física": {
+      "score": 50.0,
+      "level": "Amarillo"
+     },
+     "Nutrición y salud metabólica": {
+      "score": 29.63,
+      "level": "Verde"
+     },
+     "Socialización y estimulación cognitiva": {
+      "score": 33.93,
+      "level": "Amarillo"
+     }
+    },
+    "overall": 27.08,
+    "level": "Amarillo",
+    "alerts": [],
+    "recommendation": "Ajustar hábitos y repetir en 6 meses."
+   }
+  },
+  {
+   "id": "perfil_08",
+   "name": "Puntaje bajo con alerta",
+   "description": "Mujer de 68 años casi sin quejas, pero cuenta que los cambios empeoraron rápido.",
+   "incomplete": false,
+   "answers_risk_0_to_1": {
+    "HIS_001": 0.0,
+    "GEN_001": 0.0,
+    "SUB_001": 0.0,
+    "SUB_002": 0.0,
+    "SUB_003": 0.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.25,
+    "MEM_002": 0.25,
+    "MEM_003": 0.0,
+    "MEM_004": 0.25,
+    "MEM_005": 0.0,
+    "MEM_006": 0.25,
+    "MEM_007": 0.25,
+    "MEM_008": 0.0,
+    "MEM_009": 0.25,
+    "MEM_010": 0.0,
+    "MEM_011": 0.25,
+    "ATT_001": 0.25,
+    "ATT_002": 0.0,
+    "ATT_003": 0.25,
+    "ATT_004": 0.0,
+    "ATT_005": 0.25,
+    "ATT_006": 0.25,
+    "ATT_007": 0.0,
+    "EXEC_001": 0.25,
+    "EXEC_002": 0.0,
+    "EXEC_003": 0.25,
+    "EXEC_004": 0.25,
+    "EXEC_005": 0.0,
+    "EXEC_006": 0.25,
+    "EXEC_007": 0.0,
+    "EXEC_008": 0.25,
+    "LANG_001": 0.25,
+    "LANG_002": 0.0,
+    "LANG_003": 0.25,
+    "LANG_004": 0.0,
+    "LANG_005": 0.25,
+    "LANG_006": 0.25,
+    "ORI_001": 0.0,
+    "ORI_002": 0.25,
+    "ORI_003": 0.0,
+    "ORI_004": 0.25,
+    "ORI_005": 0.25,
+    "FUNC_001": 0.0,
+    "FUNC_002": 0.0,
+    "FUNC_003": 0.0,
+    "FUNC_004": 0.0,
+    "FUNC_005": 0.0,
+    "FUNC_006": 0.0,
+    "FUNC_007": 0.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 0.0,
+    "SLP_002": 0.25,
+    "SLP_003": 0.25,
+    "SLP_004": 0.25,
+    "SLP_005": 0.25,
+    "SLP_006": 0.25,
+    "SLP_007": 0.0,
+    "PHY_004": 0.0,
+    "PHY_006": 0.0,
+    "NUT_001": 0.0,
+    "NUT_002": 0.0,
+    "NUT_003": 0.0,
+    "NUT_004": 0.0,
+    "NUT_005": 0.0,
+    "NUT_006": 0.3333,
+    "NUT_007": 0.3333,
+    "NUT_008": 0.3333,
+    "NUT_009": 0.3333,
+    "COG_001": 0.25,
+    "COG_002": 0.25,
+    "COG_003": 0.25,
+    "COG_004": 0.0,
+    "COG_005": 0.25,
+    "COG_006": 0.25,
+    "SOC_001": 0.25,
+    "SOC_002": 0.25,
+    "SOC_003": 0.0,
+    "SOC_004": 0.0
+   },
+   "expected": {
+    "areas": {
+     "Antecedentes y factores de riesgo": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Memoria": {
+      "score": 17.39,
+      "level": "Verde"
+     },
+     "Atención y concentración": {
+      "score": 14.29,
+      "level": "Verde"
+     },
+     "Funciones ejecutivas": {
+      "score": 16.18,
+      "level": "Verde"
+     },
+     "Idioma": {
+      "score": 16.67,
+      "level": "Verde"
+     },
+     "Orientación y habilidades visoespaciales": {
+      "score": 14.58,
+      "level": "Verde"
+     },
+     "Actividades de la vida diaria": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Sueño": {
+      "score": 18.75,
+      "level": "Verde"
+     },
+     "Actividad física": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Nutrición y salud metabólica": {
+      "score": 14.81,
+      "level": "Verde"
+     },
+     "Socialización y estimulación cognitiva": {
+      "score": 16.07,
+      "level": "Verde"
+     }
+    },
+    "overall": 12.06,
+    "level": "Naranja",
+    "alerts": [
+     "Los cambios empeoraron rápido"
+    ],
+    "recommendation": "Valoración médica pronta para aclarar el cambio rápido."
+   }
+  },
+  {
+   "id": "perfil_09",
+   "name": "Estilo de vida sin olvidos",
+   "description": "Hombre de 45 años, sedentario y con mala alimentación. No reporta olvidos.",
+   "incomplete": false,
+   "answers_risk_0_to_1": {
+    "HIS_001": 0.0,
+    "GEN_001": 0.0,
+    "SUB_001": 1.0,
+    "SUB_002": 0.0,
+    "SUB_003": 1.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.0,
+    "MEM_002": 0.25,
+    "MEM_003": 0.0,
+    "MEM_004": 0.0,
+    "MEM_005": 0.0,
+    "MEM_006": 0.0,
+    "MEM_007": 0.25,
+    "MEM_008": 0.0,
+    "MEM_009": 0.0,
+    "MEM_010": 0.0,
+    "MEM_011": 0.0,
+    "ATT_001": 0.25,
+    "ATT_002": 0.0,
+    "ATT_003": 0.0,
+    "ATT_004": 0.0,
+    "ATT_005": 0.0,
+    "ATT_006": 0.25,
+    "ATT_007": 0.0,
+    "EXEC_001": 0.0,
+    "EXEC_002": 0.0,
+    "EXEC_003": 0.0,
+    "EXEC_004": 0.25,
+    "EXEC_005": 0.0,
+    "EXEC_006": 0.0,
+    "EXEC_007": 0.0,
+    "EXEC_008": 0.0,
+    "LANG_001": 0.25,
+    "LANG_002": 0.0,
+    "LANG_003": 0.0,
+    "LANG_004": 0.0,
+    "LANG_005": 0.0,
+    "LANG_006": 0.25,
+    "ORI_001": 0.0,
+    "ORI_002": 0.0,
+    "ORI_003": 0.0,
+    "ORI_004": 0.0,
+    "ORI_005": 0.25,
+    "FUNC_001": 0.0,
+    "FUNC_002": 0.0,
+    "FUNC_003": 0.0,
+    "FUNC_004": 0.0,
+    "FUNC_005": 0.0,
+    "FUNC_006": 0.0,
+    "FUNC_007": 0.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 0.0,
+    "SLP_002": 0.25,
+    "SLP_003": 0.5,
+    "SLP_004": 0.25,
+    "SLP_005": 0.25,
+    "SLP_006": 0.25,
+    "SLP_007": 0.0,
+    "PHY_004": 1.0,
+    "PHY_006": 1.0,
+    "NUT_001": 1.0,
+    "NUT_002": 0.6667,
+    "NUT_003": 0.6667,
+    "NUT_004": 0.6667,
+    "NUT_005": 0.6667,
+    "NUT_006": 1.0,
+    "NUT_007": 1.0,
+    "NUT_008": 1.0,
+    "NUT_009": 1.0,
+    "COG_001": 0.75,
+    "COG_002": 0.75,
+    "COG_003": 0.75,
+    "COG_004": 0.75,
+    "COG_005": 1.0,
+    "COG_006": 0.75,
+    "SOC_001": 0.75,
+    "SOC_002": 0.75,
+    "SOC_003": 0.75,
+    "SOC_004": 0.0
+   },
+   "expected": {
+    "areas": {
+     "Antecedentes y factores de riesgo": {
+      "score": 30.0,
+      "level": "Verde"
+     },
+     "Memoria": {
+      "score": 4.35,
+      "level": "Verde"
+     },
+     "Atención y concentración": {
+      "score": 7.14,
+      "level": "Verde"
+     },
+     "Funciones ejecutivas": {
+      "score": 2.94,
+      "level": "Verde"
+     },
+     "Idioma": {
+      "score": 8.33,
+      "level": "Verde"
+     },
+     "Orientación y habilidades visoespaciales": {
+      "score": 4.17,
+      "level": "Verde"
+     },
+     "Actividades de la vida diaria": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Sueño": {
+      "score": 22.92,
+      "level": "Verde"
+     },
+     "Actividad física": {
+      "score": 100.0,
+      "level": "Rojo"
+     },
+     "Nutrición y salud metabólica": {
+      "score": 85.19,
+      "level": "Rojo"
+     },
+     "Socialización y estimulación cognitiva": {
+      "score": 66.07,
+      "level": "Naranja"
+     }
+    },
+    "overall": 20.18,
+    "level": "Verde",
+    "alerts": [],
+    "recommendation": "Plan de actividad física y alimentación; dejar de fumar."
+   },
+   "discrepancy": {
+    "computed_level": "Amarillo",
+    "note": "El global es 20,18 y el corte verde es 20: la hoja espera Verde. Lo decide psicología."
+   }
+  },
+  {
+   "id": "perfil_10",
+   "name": "Joven con quejas y mal sueño",
+   "description": "Persona de 34 años con muchos olvidos, mucho trabajo y casi no duerme.",
+   "incomplete": false,
+   "answers_risk_0_to_1": {
+    "HIS_001": 0.0,
+    "GEN_001": 0.0,
+    "SUB_001": 0.0,
+    "SUB_002": 0.0,
+    "SUB_003": 0.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.5,
+    "MEM_002": 0.75,
+    "MEM_003": 0.5,
+    "MEM_004": 0.5,
+    "MEM_005": 0.5,
+    "MEM_006": 0.5,
+    "MEM_007": 0.75,
+    "MEM_008": 0.5,
+    "MEM_009": 0.5,
+    "MEM_010": 0.5,
+    "MEM_011": 0.5,
+    "ATT_001": 0.75,
+    "ATT_002": 0.5,
+    "ATT_003": 0.5,
+    "ATT_004": 0.5,
+    "ATT_005": 0.5,
+    "ATT_006": 0.75,
+    "ATT_007": 0.5,
+    "EXEC_001": 0.5,
+    "EXEC_002": 0.5,
+    "EXEC_003": 0.5,
+    "EXEC_004": 0.75,
+    "EXEC_005": 0.5,
+    "EXEC_006": 0.5,
+    "EXEC_007": 0.5,
+    "EXEC_008": 0.5,
+    "LANG_001": 0.75,
+    "LANG_002": 0.5,
+    "LANG_003": 0.5,
+    "LANG_004": 0.5,
+    "LANG_005": 0.5,
+    "LANG_006": 0.75,
+    "ORI_001": 0.5,
+    "ORI_002": 0.5,
+    "ORI_003": 0.5,
+    "ORI_004": 0.5,
+    "ORI_005": 0.75,
+    "FUNC_001": 0.0,
+    "FUNC_002": 0.0,
+    "FUNC_003": 0.0,
+    "FUNC_004": 0.0,
+    "FUNC_005": 0.0,
+    "FUNC_006": 0.0,
+    "FUNC_007": 0.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 0.0,
+    "SLP_002": 0.75,
+    "SLP_003": 1.0,
+    "SLP_004": 1.0,
+    "SLP_005": 1.0,
+    "SLP_006": 0.75,
+    "SLP_007": 0.0,
+    "PHY_004": 1.0,
+    "PHY_006": 0.0,
+    "NUT_001": 0.3333,
+    "NUT_002": 0.3333,
+    "NUT_003": 0.3333,
+    "NUT_004": 0.3333,
+    "NUT_005": 0.0,
+    "NUT_006": 0.6667,
+    "NUT_007": 0.6667,
+    "NUT_008": 0.6667,
+    "NUT_009": 0.6667,
+    "COG_001": 0.5,
+    "COG_002": 0.5,
+    "COG_003": 0.5,
+    "COG_004": 0.25,
+    "COG_005": 0.5,
+    "COG_006": 0.5,
+    "SOC_001": 0.5,
+    "SOC_002": 0.5,
+    "SOC_003": 0.25,
+    "SOC_004": 0.0
+   },
+   "expected": {
+    "areas": {
+     "Antecedentes y factores de riesgo": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Memoria": {
+      "score": 54.35,
+      "level": "Naranja"
+     },
+     "Atención y concentración": {
+      "score": 57.14,
+      "level": "Naranja"
+     },
+     "Funciones ejecutivas": {
+      "score": 52.94,
+      "level": "Naranja"
+     },
+     "Idioma": {
+      "score": 58.33,
+      "level": "Naranja"
+     },
+     "Orientación y habilidades visoespaciales": {
+      "score": 54.17,
+      "level": "Naranja"
+     },
+     "Actividades de la vida diaria": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Sueño": {
+      "score": 68.75,
+      "level": "Naranja"
+     },
+     "Actividad física": {
+      "score": 50.0,
+      "level": "Amarillo"
+     },
+     "Nutrición y salud metabólica": {
+      "score": 44.44,
+      "level": "Amarillo"
+     },
+     "Socialización y estimulación cognitiva": {
+      "score": 37.5,
+      "level": "Amarillo"
+     }
+    },
+    "overall": 41.12,
+    "level": "Naranja",
+    "alerts": [],
+    "recommendation": "Tratar primero el sueño y el estrés; repetir en 3 meses."
+   }
+  },
+  {
+   "id": "perfil_11",
+   "name": "Responde un familiar",
+   "description": "Hombre de 74 años. Su hija responde y reporta olvidos y preguntas repetidas.",
+   "incomplete": false,
+   "answers_risk_0_to_1": {
+    "HIS_001": 0.0,
+    "GEN_001": 1.0,
+    "SUB_001": 0.0,
+    "SUB_002": 0.0,
+    "SUB_003": 0.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.75,
+    "MEM_002": 0.75,
+    "MEM_003": 0.5,
+    "MEM_004": 0.75,
+    "MEM_005": 0.75,
+    "MEM_006": 0.75,
+    "MEM_007": 0.75,
+    "MEM_008": 0.5,
+    "MEM_009": 0.75,
+    "MEM_010": 0.75,
+    "MEM_011": 0.75,
+    "ATT_001": 0.75,
+    "ATT_002": 0.5,
+    "ATT_003": 0.75,
+    "ATT_004": 0.75,
+    "ATT_005": 0.75,
+    "ATT_006": 0.75,
+    "ATT_007": 0.5,
+    "EXEC_001": 0.75,
+    "EXEC_002": 0.75,
+    "EXEC_003": 0.75,
+    "EXEC_004": 0.75,
+    "EXEC_005": 0.5,
+    "EXEC_006": 0.75,
+    "EXEC_007": 0.75,
+    "EXEC_008": 0.75,
+    "LANG_001": 0.75,
+    "LANG_002": 0.5,
+    "LANG_003": 0.75,
+    "LANG_004": 0.75,
+    "LANG_005": 0.75,
+    "LANG_006": 0.75,
+    "ORI_001": 0.5,
+    "ORI_002": 0.75,
+    "ORI_003": 0.75,
+    "ORI_004": 0.75,
+    "ORI_005": 0.75,
+    "FUNC_001": 1.0,
+    "FUNC_002": 0.0,
+    "FUNC_003": 0.0,
+    "FUNC_004": 0.0,
+    "FUNC_005": 0.0,
+    "FUNC_006": 0.0,
+    "FUNC_007": 0.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 0.0,
+    "SLP_002": 0.5,
+    "SLP_003": 0.5,
+    "SLP_004": 0.5,
+    "SLP_005": 0.5,
+    "SLP_006": 0.25,
+    "SLP_007": 0.0,
+    "PHY_004": 1.0,
+    "PHY_006": 0.0,
+    "NUT_001": 0.6667,
+    "NUT_002": 0.3333,
+    "NUT_003": 0.3333,
+    "NUT_004": 0.3333,
+    "NUT_005": 0.3333,
+    "NUT_006": 0.3333,
+    "NUT_007": 0.6667,
+    "NUT_008": 0.3333,
+    "NUT_009": 0.6667,
+    "COG_001": 0.5,
+    "COG_002": 0.5,
+    "COG_003": 0.5,
+    "COG_004": 0.5,
+    "COG_005": 0.75,
+    "COG_006": 0.5,
+    "SOC_001": 0.5,
+    "SOC_002": 0.5,
+    "SOC_003": 0.5,
+    "SOC_004": 0.0
+   },
+   "expected": {
+    "areas": {
+     "Antecedentes y factores de riesgo": {
+      "score": 20.0,
+      "level": "Verde"
+     },
+     "Memoria": {
+      "score": 71.74,
+      "level": "Rojo"
+     },
+     "Atención y concentración": {
+      "score": 67.86,
+      "level": "Rojo"
+     },
+     "Funciones ejecutivas": {
+      "score": 72.06,
+      "level": "Rojo"
+     },
+     "Idioma": {
+      "score": 70.83,
+      "level": "Rojo"
+     },
+     "Orientación y habilidades visoespaciales": {
+      "score": 70.83,
+      "level": "Rojo"
+     },
+     "Actividades de la vida diaria": {
+      "score": 12.0,
+      "level": "Amarillo"
+     },
+     "Sueño": {
+      "score": 35.42,
+      "level": "Amarillo"
+     },
+     "Actividad física": {
+      "score": 50.0,
+      "level": "Amarillo"
+     },
+     "Nutrición y salud metabólica": {
+      "score": 44.44,
+      "level": "Amarillo"
+     },
+     "Socialización y estimulación cognitiva": {
+      "score": 44.64,
+      "level": "Amarillo"
+     }
+    },
+    "overall": 50.49,
+    "level": "Naranja",
+    "alerts": [
+     "La familia nota cambios",
+     "Errores con el dinero",
+     "Se desorienta en lugares conocidos",
+     "Necesita ayuda con los medicamentos"
+    ],
+    "recommendation": "Valoración neuropsicológica con acompañante."
+   }
+  },
+  {
+   "id": "perfil_12",
+   "name": "Preguntas sin contestar",
+   "description": "Mujer de 66 años que abandona el test: responde cerca del 60 %.",
+   "incomplete": true,
+   "answers_risk_0_to_1": {
+    "HIS_001": 0.0,
+    "GEN_001": 0.0,
+    "SUB_001": 0.0,
+    "SUB_002": 0.0,
+    "SUB_003": 0.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.5,
+    "MEM_002": 0.5,
+    "MEM_003": 0.25,
+    "MEM_004": 0.5,
+    "MEM_005": 0.25,
+    "MEM_006": 0.5,
+    "MEM_007": 0.5,
+    "MEM_008": 0.25,
+    "MEM_009": 0.5,
+    "MEM_010": 0.25,
+    "MEM_011": 0.5,
+    "ATT_001": 0.5,
+    "ATT_002": 0.25,
+    "ATT_003": 0.5,
+    "ATT_004": 0.25,
+    "ATT_005": 0.5,
+    "ATT_006": 0.5,
+    "ATT_007": 0.25,
+    "EXEC_001": 0.5,
+    "EXEC_002": 0.25,
+    "EXEC_003": 0.5,
+    "EXEC_004": 0.5,
+    "EXEC_005": 0.25,
+    "EXEC_006": 0.5,
+    "EXEC_007": 0.25,
+    "EXEC_008": 0.5,
+    "LANG_001": 0.5,
+    "LANG_002": 0.25,
+    "LANG_003": 0.5,
+    "LANG_004": 0.25,
+    "LANG_005": 0.5,
+    "LANG_006": 0.5,
+    "ORI_001": 0.25,
+    "ORI_002": 0.5,
+    "ORI_003": 0.25,
+    "ORI_004": 0.5,
+    "ORI_005": 0.5,
+    "FUNC_001": 0.0,
+    "FUNC_002": 0.0,
+    "FUNC_003": 0.0,
+    "FUNC_004": 0.0,
+    "FUNC_005": 0.0,
+    "FUNC_006": 0.0,
+    "FUNC_007": 0.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 0.0,
+    "SLP_002": 0.5,
+    "SLP_003": 0.5,
+    "SLP_004": 0.5,
+    "SLP_005": 0.5,
+    "SLP_006": 0.25,
+    "SLP_007": 0.0,
+    "PHY_004": 1.0,
+    "PHY_006": 0.0,
+    "NUT_001": 0.3333,
+    "NUT_002": 0.3333,
+    "NUT_003": 0.3333,
+    "NUT_004": 0.3333,
+    "NUT_005": 0.0,
+    "NUT_006": 0.3333,
+    "NUT_007": 0.6667,
+    "NUT_008": 0.3333,
+    "NUT_009": 0.6667,
+    "COG_001": 0.5,
+    "COG_002": 0.5,
+    "COG_003": 0.5,
+    "COG_004": 0.25,
+    "COG_005": 0.5,
+    "COG_006": 0.5,
+    "SOC_001": 0.5,
+    "SOC_002": 0.5,
+    "SOC_003": 0.25,
+    "SOC_004": 0.0
+   },
+   "expected": {
+    "areas": null,
+    "overall": null,
+    "level": "Sin resultado general (menos del 80 %)",
+    "alerts": [],
+    "recommendation": "Invitar a terminar el test; no dar resultado general."
+   }
+  },
+  {
+   "id": "perfil_13",
+   "name": "Mayor, activo y sano",
+   "description": "Hombre de 82 años activo, sociable, independiente y con pocos olvidos.",
+   "incomplete": false,
+   "answers_risk_0_to_1": {
+    "HIS_001": 0.0,
+    "GEN_001": 0.0,
+    "SUB_001": 0.0,
+    "SUB_002": 0.0,
+    "SUB_003": 0.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.25,
+    "MEM_002": 0.25,
+    "MEM_003": 0.0,
+    "MEM_004": 0.25,
+    "MEM_005": 0.25,
+    "MEM_006": 0.25,
+    "MEM_007": 0.25,
+    "MEM_008": 0.0,
+    "MEM_009": 0.25,
+    "MEM_010": 0.25,
+    "MEM_011": 0.25,
+    "ATT_001": 0.25,
+    "ATT_002": 0.0,
+    "ATT_003": 0.25,
+    "ATT_004": 0.25,
+    "ATT_005": 0.25,
+    "ATT_006": 0.25,
+    "ATT_007": 0.0,
+    "EXEC_001": 0.25,
+    "EXEC_002": 0.25,
+    "EXEC_003": 0.25,
+    "EXEC_004": 0.25,
+    "EXEC_005": 0.0,
+    "EXEC_006": 0.25,
+    "EXEC_007": 0.25,
+    "EXEC_008": 0.25,
+    "LANG_001": 0.25,
+    "LANG_002": 0.0,
+    "LANG_003": 0.25,
+    "LANG_004": 0.25,
+    "LANG_005": 0.25,
+    "LANG_006": 0.25,
+    "ORI_001": 0.0,
+    "ORI_002": 0.25,
+    "ORI_003": 0.25,
+    "ORI_004": 0.25,
+    "ORI_005": 0.25,
+    "FUNC_001": 0.0,
+    "FUNC_002": 0.0,
+    "FUNC_003": 0.0,
+    "FUNC_004": 0.0,
+    "FUNC_005": 0.0,
+    "FUNC_006": 0.0,
+    "FUNC_007": 0.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 0.0,
+    "SLP_002": 0.25,
+    "SLP_003": 0.5,
+    "SLP_004": 0.25,
+    "SLP_005": 0.25,
+    "SLP_006": 0.25,
+    "SLP_007": 0.0,
+    "PHY_004": 0.0,
+    "PHY_006": 0.0,
+    "NUT_001": 0.0,
+    "NUT_002": 0.0,
+    "NUT_003": 0.0,
+    "NUT_004": 0.0,
+    "NUT_005": 0.0,
+    "NUT_006": 0.0,
+    "NUT_007": 0.3333,
+    "NUT_008": 0.3333,
+    "NUT_009": 0.3333,
+    "COG_001": 0.0,
+    "COG_002": 0.25,
+    "COG_003": 0.25,
+    "COG_004": 0.0,
+    "COG_005": 0.25,
+    "COG_006": 0.0,
+    "SOC_001": 0.25,
+    "SOC_002": 0.25,
+    "SOC_003": 0.0,
+    "SOC_004": 0.0
+   },
+   "expected": {
+    "areas": {
+     "Antecedentes y factores de riesgo": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Memoria": {
+      "score": 21.74,
+      "level": "Verde"
+     },
+     "Atención y concentración": {
+      "score": 17.86,
+      "level": "Verde"
+     },
+     "Funciones ejecutivas": {
+      "score": 22.06,
+      "level": "Verde"
+     },
+     "Idioma": {
+      "score": 20.83,
+      "level": "Verde"
+     },
+     "Orientación y habilidades visoespaciales": {
+      "score": 20.83,
+      "level": "Verde"
+     },
+     "Actividades de la vida diaria": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Sueño": {
+      "score": 22.92,
+      "level": "Verde"
+     },
+     "Actividad física": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Nutrición y salud metabólica": {
+      "score": 11.11,
+      "level": "Verde"
+     },
+     "Socialización y estimulación cognitiva": {
+      "score": 12.5,
+      "level": "Verde"
+     }
+    },
+    "overall": 14.31,
+    "level": "Verde",
+    "alerts": [],
+    "recommendation": "Mantener hábitos y repetir en 12 meses."
+   }
+  },
+  {
+   "id": "perfil_14",
+   "name": "Pérdida de autonomía sin olvidos",
+   "description": "Mujer de 79 años que empezó a necesitar ayuda, con pocos olvidos.",
+   "incomplete": false,
+   "answers_risk_0_to_1": {
+    "HIS_001": 0.0,
+    "GEN_001": 0.0,
+    "SUB_001": 0.0,
+    "SUB_002": 0.0,
+    "SUB_003": 0.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.25,
+    "MEM_002": 0.25,
+    "MEM_003": 0.0,
+    "MEM_004": 0.25,
+    "MEM_005": 0.0,
+    "MEM_006": 0.25,
+    "MEM_007": 0.25,
+    "MEM_008": 0.0,
+    "MEM_009": 0.25,
+    "MEM_010": 0.0,
+    "MEM_011": 0.25,
+    "ATT_001": 0.25,
+    "ATT_002": 0.0,
+    "ATT_003": 0.25,
+    "ATT_004": 0.0,
+    "ATT_005": 0.25,
+    "ATT_006": 0.25,
+    "ATT_007": 0.0,
+    "EXEC_001": 0.25,
+    "EXEC_002": 0.0,
+    "EXEC_003": 0.25,
+    "EXEC_004": 0.25,
+    "EXEC_005": 0.0,
+    "EXEC_006": 0.25,
+    "EXEC_007": 0.0,
+    "EXEC_008": 0.25,
+    "LANG_001": 0.25,
+    "LANG_002": 0.0,
+    "LANG_003": 0.25,
+    "LANG_004": 0.0,
+    "LANG_005": 0.25,
+    "LANG_006": 0.25,
+    "ORI_001": 0.0,
+    "ORI_002": 0.25,
+    "ORI_003": 0.0,
+    "ORI_004": 0.25,
+    "ORI_005": 0.25,
+    "FUNC_001": 1.0,
+    "FUNC_002": 1.0,
+    "FUNC_003": 1.0,
+    "FUNC_004": 1.0,
+    "FUNC_005": 0.0,
+    "FUNC_006": 0.0,
+    "FUNC_007": 0.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 1.0,
+    "SLP_002": 0.5,
+    "SLP_003": 0.5,
+    "SLP_004": 0.5,
+    "SLP_005": 0.5,
+    "SLP_006": 0.25,
+    "SLP_007": 0.0,
+    "PHY_004": 1.0,
+    "PHY_006": 1.0,
+    "NUT_001": 0.6667,
+    "NUT_002": 0.3333,
+    "NUT_003": 0.6667,
+    "NUT_004": 0.3333,
+    "NUT_005": 0.3333,
+    "NUT_006": 0.3333,
+    "NUT_007": 0.6667,
+    "NUT_008": 0.3333,
+    "NUT_009": 0.6667,
+    "COG_001": 0.5,
+    "COG_002": 0.75,
+    "COG_003": 0.5,
+    "COG_004": 0.5,
+    "COG_005": 0.75,
+    "COG_006": 0.5,
+    "SOC_001": 0.75,
+    "SOC_002": 0.5,
+    "SOC_003": 0.5,
+    "SOC_004": 0.0
+   },
+   "expected": {
+    "areas": {
+     "Antecedentes y factores de riesgo": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Memoria": {
+      "score": 17.39,
+      "level": "Verde"
+     },
+     "Atención y concentración": {
+      "score": 14.29,
+      "level": "Verde"
+     },
+     "Funciones ejecutivas": {
+      "score": 16.18,
+      "level": "Verde"
+     },
+     "Idioma": {
+      "score": 16.67,
+      "level": "Verde"
+     },
+     "Orientación y habilidades visoespaciales": {
+      "score": 14.58,
+      "level": "Verde"
+     },
+     "Actividades de la vida diaria": {
+      "score": 52.0,
+      "level": "Rojo"
+     },
+     "Sueño": {
+      "score": 35.42,
+      "level": "Amarillo"
+     },
+     "Actividad física": {
+      "score": 100.0,
+      "level": "Rojo"
+     },
+     "Nutrición y salud metabólica": {
+      "score": 48.15,
+      "level": "Amarillo"
+     },
+     "Socialización y estimulación cognitiva": {
+      "score": 50.0,
+      "level": "Amarillo"
+     }
+    },
+    "overall": 29.66,
+    "level": "Naranja",
+    "alerts": [
+     "Necesita ayuda con los medicamentos",
+     "Dificultades nuevas en el último año"
+    ],
+    "recommendation": "Valoración médica: descartar causas físicas, de visión o de ánimo."
+   }
+  },
+  {
+   "id": "perfil_15",
+   "name": "Antecedentes sin síntomas",
+   "description": "Persona de 50 años con familiar con Alzheimer, sin quejas y con buenos hábitos.",
+   "incomplete": false,
+   "answers_risk_0_to_1": {
+    "HIS_001": 0.0,
+    "GEN_001": 1.0,
+    "SUB_001": 0.0,
+    "SUB_002": 0.0,
+    "SUB_003": 0.0,
+    "SUB_005": 0.0,
+    "MEM_001": 0.0,
+    "MEM_002": 0.25,
+    "MEM_003": 0.0,
+    "MEM_004": 0.25,
+    "MEM_005": 0.0,
+    "MEM_006": 0.0,
+    "MEM_007": 0.25,
+    "MEM_008": 0.0,
+    "MEM_009": 0.25,
+    "MEM_010": 0.0,
+    "MEM_011": 0.0,
+    "ATT_001": 0.25,
+    "ATT_002": 0.0,
+    "ATT_003": 0.25,
+    "ATT_004": 0.0,
+    "ATT_005": 0.0,
+    "ATT_006": 0.25,
+    "ATT_007": 0.0,
+    "EXEC_001": 0.25,
+    "EXEC_002": 0.0,
+    "EXEC_003": 0.0,
+    "EXEC_004": 0.25,
+    "EXEC_005": 0.0,
+    "EXEC_006": 0.25,
+    "EXEC_007": 0.0,
+    "EXEC_008": 0.0,
+    "LANG_001": 0.25,
+    "LANG_002": 0.0,
+    "LANG_003": 0.25,
+    "LANG_004": 0.0,
+    "LANG_005": 0.0,
+    "LANG_006": 0.25,
+    "ORI_001": 0.0,
+    "ORI_002": 0.25,
+    "ORI_003": 0.0,
+    "ORI_004": 0.0,
+    "ORI_005": 0.25,
+    "FUNC_001": 0.0,
+    "FUNC_002": 0.0,
+    "FUNC_003": 0.0,
+    "FUNC_004": 0.0,
+    "FUNC_005": 0.0,
+    "FUNC_006": 0.0,
+    "FUNC_007": 0.0,
+    "FUNC_008": 0.0,
+    "FUNC_009": 0.0,
+    "FUNC_010": 0.0,
+    "FUNC_011": 0.0,
+    "SLP_002": 0.25,
+    "SLP_003": 0.25,
+    "SLP_004": 0.25,
+    "SLP_005": 0.25,
+    "SLP_006": 0.0,
+    "SLP_007": 0.0,
+    "PHY_004": 0.0,
+    "PHY_006": 0.0,
+    "NUT_001": 0.0,
+    "NUT_002": 0.0,
+    "NUT_003": 0.0,
+    "NUT_004": 0.0,
+    "NUT_005": 0.0,
+    "NUT_006": 0.0,
+    "NUT_007": 0.3333,
+    "NUT_008": 0.3333,
+    "NUT_009": 0.3333,
+    "COG_001": 0.0,
+    "COG_002": 0.25,
+    "COG_003": 0.25,
+    "COG_004": 0.0,
+    "COG_005": 0.25,
+    "COG_006": 0.0,
+    "SOC_001": 0.25,
+    "SOC_002": 0.25,
+    "SOC_003": 0.0,
+    "SOC_004": 0.0
+   },
+   "expected": {
+    "areas": {
+     "Antecedentes y factores de riesgo": {
+      "score": 20.0,
+      "level": "Verde"
+     },
+     "Memoria": {
+      "score": 9.78,
+      "level": "Verde"
+     },
+     "Atención y concentración": {
+      "score": 10.71,
+      "level": "Verde"
+     },
+     "Funciones ejecutivas": {
+      "score": 8.82,
+      "level": "Verde"
+     },
+     "Idioma": {
+      "score": 12.5,
+      "level": "Verde"
+     },
+     "Orientación y habilidades visoespaciales": {
+      "score": 10.42,
+      "level": "Verde"
+     },
+     "Actividades de la vida diaria": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Sueño": {
+      "score": 16.67,
+      "level": "Verde"
+     },
+     "Actividad física": {
+      "score": 0.0,
+      "level": "Verde"
+     },
+     "Nutrición y salud metabólica": {
+      "score": 11.11,
+      "level": "Verde"
+     },
+     "Socialización y estimulación cognitiva": {
+      "score": 12.5,
+      "level": "Verde"
+     }
+    },
+    "overall": 9.7,
+    "level": "Verde",
+    "alerts": [],
+    "recommendation": "Información preventiva y seguimiento anual."
+   }
+  }
+ ],
+ "areas": [
+  {
+   "code": "ANT",
+   "name": "Antecedentes y factores de riesgo",
+   "prefixes": [
+    "HIS",
+    "GEN",
+    "MED",
+    "SUB"
+   ],
+   "subindex": "brain_health"
+  },
+  {
+   "code": "MEM",
+   "name": "Memoria",
+   "prefixes": [
+    "MEM"
+   ],
+   "subindex": "cognitive"
+  },
+  {
+   "code": "ATT",
+   "name": "Atención y concentración",
+   "prefixes": [
+    "ATT"
+   ],
+   "subindex": "cognitive"
+  },
+  {
+   "code": "EXEC",
+   "name": "Funciones ejecutivas",
+   "prefixes": [
+    "EXEC"
+   ],
+   "subindex": "cognitive"
+  },
+  {
+   "code": "LANG",
+   "name": "Idioma",
+   "prefixes": [
+    "LANG"
+   ],
+   "subindex": "cognitive"
+  },
+  {
+   "code": "ORI",
+   "name": "Orientación y habilidades visoespaciales",
+   "prefixes": [
+    "ORI"
+   ],
+   "subindex": "cognitive"
+  },
+  {
+   "code": "FUNC",
+   "name": "Actividades de la vida diaria",
+   "prefixes": [
+    "FUNC"
+   ],
+   "subindex": "functional"
+  },
+  {
+   "code": "SLP",
+   "name": "Sueño",
+   "prefixes": [
+    "SLP"
+   ],
+   "subindex": "brain_health"
+  },
+  {
+   "code": "PHY",
+   "name": "Actividad física",
+   "prefixes": [
+    "PHY"
+   ],
+   "subindex": "brain_health"
+  },
+  {
+   "code": "NUT",
+   "name": "Nutrición y salud metabólica",
+   "prefixes": [
+    "NUT"
+   ],
+   "subindex": "brain_health"
+  },
+  {
+   "code": "SOCCOG",
+   "name": "Socialización y estimulación cognitiva",
+   "prefixes": [
+    "COG",
+    "SOC"
+   ],
+   "subindex": "brain_health"
+  }
+ ],
+ "overall_threshold": "Puntuación de salud cerebral (global)",
+ "answer_values": {
+  "HIS_001": {
+   "any_selected_except": "ninguna"
+  },
+  "GEN_001": {
+   "yes": 1,
+   "no": 0,
+   "unknown": 0
+  },
+  "SOC_001": {
+   "a_diario": 0,
+   "varias_veces_por_semana": 0.25,
+   "una_vez_por_semana": 0.5,
+   "algunas_veces_al_mes": 0.75,
+   "casi_nunca": 1
+  }
+ },
+ "alert_messages": {
+  "DAT_014": "Los cambios empeoraron rápido",
+  "HIS_001": "Antecedente de accidente cerebrovascular",
+  "MEM_009": "Repite la misma pregunta siempre",
+  "MEM_010": "La familia nota cambios",
+  "EXEC_008": "Errores con el dinero",
+  "ORI_002": "Se desorienta en lugares conocidos",
+  "ORI_003": "Se desorienta en lugares conocidos",
+  "FUNC_001": "Necesita ayuda con los medicamentos",
+  "FUNC_011": "Dificultades nuevas en el último año",
+  "SLP_007": "Deja de respirar al dormir"
+ }
+}
