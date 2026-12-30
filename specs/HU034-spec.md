@@ -2,7 +2,7 @@
 
 > **Prioridad:** P0 · **Sprint:** 2 · **Épica 9 — Puesta en marcha del Test 1**  
 > **Dependencias:** [HU007](HU007-spec.md), [HU030](HU030-spec.md), [HU032](HU032-spec.md), [HU033](HU033-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Implementada
 
 ## 1. Historia
 
@@ -28,7 +28,7 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 
 ## 4. Diseño técnico
 
-**Datos.** Sin cambios.
+**Datos.** Sin cambios: publica `publish_test` (HU007), que ya archiva la versión anterior y deja la fila en `audit_log`.
 
 **Lógica.**
 
@@ -36,13 +36,19 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 // shared/utils/publish.ts
 export function validateTest1(tree: TestTree): { errors: PublishError[], warnings: PublishWarning[] }
 export function groupErrors(errors: PublishError[]): Record<string, PublishError[]>
+export function publishReport(tree: TestTree): { errors: PublishError[], warnings: PublishWarning[] }
 ```
 
-**API.** Reutiliza `POST /api/admin/tests/:id/publish`.
+- `validateTest1` = errores de estructura del Test 1 (`missing_section`, `unexpected_section`, `duplicate_code`) + `validateForPublish` (HU007: tipos, opciones, condiciones a códigos existentes → `unknown_question`, pistas aprobadas y completas) + ítems en borrador.
+- Un ítem está en borrador si su sección o la pregunta tienen `is_draft_content` (el importador marca las preguntas del Módulo 9; la sección queda `false` en la BD). Cada sección con ítems en borrador da una advertencia `draft_content` con su número; un ítem en borrador con `weight` es el error `draft_weighted` (CA-04: sin peso en el índice).
+- `publishReport` aplica `validateTest1` cuando el código es `TEST_1`; a otros tests, `validateForPublish` y las advertencias de borrador.
+- `groupErrors` agrupa por `sectionCode` en el orden de aparición; los errores de todo el test van bajo `''`.
 
-**Interfaz.** Panel de errores y advertencias en la página del test.
+**API.** Reutiliza `POST /api/admin/tests/:id/publish`: usa `publishReport`; con errores responde 422 `{ errors, warnings }` y no publica; sin errores publica y devuelve `warnings`. Las preguntas del API admin incluyen `is_draft_content`.
 
-**i18n.** `tests.publish.*`
+**Interfaz.** En la página del test: `PublishErrors.vue` (HU007) muestra los grupos de `groupErrors` por módulo y pregunta; `PublishWarnings.vue` muestra al superusuario, mientras el test es borrador, las secciones con ítems en borrador. `useTestLifecycle` aplica en pantalla las mismas reglas que el servidor.
+
+**i18n.** `tests.publish.*`: `errors.missing_section`, `errors.unexpected_section`, `errors.duplicate_code`, `errors.draft_weighted`, `warningsTitle`, `warningsHelp`, `warnings.draft_content` (plural).
 
 ## 5. Pruebas unitarias
 

@@ -73,4 +73,16 @@ describe('QuestionList', () => {
     expect(wrapper.find('[data-test="move-up"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="question"]').attributes('draggable')).toBe('false')
   })
+
+  it('HU032 a condition over several questions names all of them', async () => {
+    const anyOf = question('q4', 'FUNC_011', 4, {
+      depends_on: { questionCode: 'FUNC_001', questionCodes: ['FUNC_001', 'FUNC_002', 'FUNC_003'], op: 'any_eq', value: 'needs_help' },
+    })
+    const wrapper = await mount({ questions: [anyOf] })
+
+    const text = wrapper.find('[data-test="condition"]').text()
+    expect(text).toContain('FUNC_001, FUNC_002, FUNC_003')
+    expect(text).toContain('needs_help')
+    expect(text).not.toMatch(/tests\.questions\.[a-z]/)
+  })
 })

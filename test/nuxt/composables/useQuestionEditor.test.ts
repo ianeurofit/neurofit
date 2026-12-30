@@ -197,3 +197,56 @@ describe('useQuestionEditor · HU006 actions', () => {
     expect(editor.preview.value.map(question => question.code)).toEqual(['MEM_001', 'MEM_002', 'MEM_003'])
   })
 })
+
+describe('useQuestionEditor · hints (HU033)', () => {
+  let hintCalls: Array<Record<string, unknown>> = []
+  let reject = false
+
+  beforeEach(() => {
+    clearNuxtData()
+    hintCalls = []
+    reject = false
+    list = [stored('q1', 'DAT_009', 1, { type: 'true_false', conversational_hint: { es: 'a' }, hint_status: 'draft' })]
+    registerEndpoint(base, { method: 'GET', handler: () => list })
+    registerEndpoint('/api/admin/questions/q1/hint', {
+      method: 'PATCH',
+      handler: async (event) => {
+        const body = await readBody(event)
+        hintCalls.push(body)
+        if (reject) {
+          throw createError({ statusCode: 422, data: { errors: [{ field: 'conversationalHint.en', code: 'missing_locale' }] } })
+        }
+        return stored('q1', 'DAT_009', 1, { type: 'true_false', conversational_hint: body.conversationalHint, hint_status: body.status })
+      },
+    })
+  })
+
+  it('HU033 CA-04 approveHint sends the hint of the form and marks the question approved', async () => {
+    const editor = useQuestionEditor(TEST_ID)
+    await editor.refresh()
+    editor.startEdit(editor.preview.value[0]!)
+    Object.assign(editor.draft.hint, { es: 'Averigua si vive solo.', en: 'Find out if they live alone.' })
+
+    const result = await editor.approveHint()
+
+    expect(result.ok).toBe(true)
+    expect(hintCalls[0]).toEqual({
+      conversationalHint: { es: 'Averigua si vive solo.', en: 'Find out if they live alone.' },
+      status: 'approved',
+    })
+    expect(editor.preview.value[0]!.hint_status).toBe('approved')
+    expect(editor.editing.value?.hint_status).toBe('approved')
+  })
+
+  it('HU033 a rejected approval returns the errors and changes nothing', async () => {
+    reject = true
+    const editor = useQuestionEditor(TEST_ID)
+    await editor.refresh()
+    editor.startEdit(editor.preview.value[0]!)
+
+    const result = await editor.approveHint()
+
+    expect(result).toEqual({ ok: false, errors: [{ field: 'conversationalHint.en', code: 'missing_locale' }] })
+    expect(editor.preview.value[0]!.hint_status).toBe('draft')
+  })
+})

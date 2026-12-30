@@ -43,4 +43,22 @@ describe('validateForPublish', () => {
 
     expect(validateForPublish(test)).toEqual([])
   })
+
+  it('T-HU033-05 a question whose hint is still a draft is hint_not_approved', () => {
+    const test = tree()
+    test.sections[0]!.questions[0] = { ...test.sections[0]!.questions[0]!, hint_status: 'draft' }
+
+    expect(validateForPublish(test)).toEqual([
+      { sectionCode: 'MEM', questionCode: 'SMOKE', field: 'conversationalHint', code: 'hint_not_approved' },
+    ])
+  })
+
+  it('HU033 an approved hint that is incomplete is still reported (validateHint)', () => {
+    const test = tree()
+    test.sections[0]!.questions[0] = { ...test.sections[0]!.questions[0]!, conversational_hint: { es: 'Averigua.' } }
+
+    expect(validateForPublish(test)).toEqual([
+      { sectionCode: 'MEM', questionCode: 'SMOKE', field: 'conversationalHint.en', code: 'missing_locale' },
+    ])
+  })
 })

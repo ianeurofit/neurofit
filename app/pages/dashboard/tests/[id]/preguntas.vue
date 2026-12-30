@@ -14,7 +14,8 @@ const testId = String(route.params.id)
 const { test, sections, pending: testPending, hasError: testError, editable, refresh: refreshTest } = useTestSections(testId)
 const {
   preview, pending: questionsPending, hasError: questionsError, refresh: refreshQuestions,
-  draft, editing, general, saving, startNew, startEdit, save, conditionTargets, duplicate, toggleActive, move,
+  draft, editing, general, saving, approving, startNew, startEdit, save, conditionTargets, duplicate, toggleActive, move,
+  approveHint, errorMessage,
 } = useQuestionEditor(testId)
 
 const pending = computed(() => testPending.value || questionsPending.value)
@@ -56,6 +57,13 @@ async function onMove(sectionId: string, from: number, to: number) {
   if (!result.ok) notifyFailure(result.general === 'unknown' ? 'invalid_order' : result.general)
 }
 
+// HU032: try the conditions without saving anything.
+const simulatorOpen = ref(false)
+
+function openSimulator() {
+  simulatorOpen.value = true
+}
+
 // Form slideover
 const formOpen = ref(false)
 const form = useTemplateRef<{ setErrors: (errors: Array<{ field: string, code: string }>) => void }>('form')
@@ -72,6 +80,26 @@ function openEdit(question: QuestionDetail) {
 
 function closeForm() {
   formOpen.value = false
+}
+
+/** HU033 CA-04: approves the hint of the question being edited. */
+async function onApproveHint() {
+  const result = await approveHint()
+
+  if (result.ok) {
+    toast.add({ title: t('tests.hints.approved'), color: 'success', icon: 'i-lucide-badge-check' })
+    return
+  }
+  if (result.errors.length) {
+    toast.add({
+      title: t('tests.hints.issuesTitle'),
+      description: result.errors.map(error => errorMessage(error)).join(' · '),
+      color: 'error',
+      icon: 'i-lucide-circle-alert',
+    })
+    return
+  }
+  notifyFailure(result.general ?? 'unknown')
 }
 
 async function onSubmit() {
@@ -166,13 +194,23 @@ async function onSubmit() {
       v-else
       class="space-y-6"
     >
-      <div>
-        <h3 class="text-lg font-bold">
-          {{ t('tests.questions.preview') }}
-        </h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-300">
-          {{ t('tests.questions.previewHelp') }}
-        </p>
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="text-lg font-bold">
+            {{ t('tests.questions.preview') }}
+          </h3>
+          <p class="text-sm text-neutral-600 dark:text-neutral-300">
+            {{ t('tests.questions.previewHelp') }}
+          </p>
+        </div>
+        <UButton
+          data-test="simulator-open"
+          color="neutral"
+          variant="outline"
+          icon="i-lucide-split"
+          :label="t('tests.questions.simulator.open')"
+          @click="openSimulator"
+        />
       </div>
 
       <section
@@ -223,6 +261,20 @@ async function onSubmit() {
     </div>
 
     <USlideover
+      v-model:open="simulatorOpen"
+      :title="t('tests.questions.simulator.title')"
+      :description="t('tests.questions.simulator.help')"
+      :ui="{ content: 'w-full sm:max-w-xl' }"
+    >
+      <template #body>
+        <AdminTestsConditionSimulator
+          :sections="sections"
+          :questions="preview"
+        />
+      </template>
+    </USlideover>
+
+    <USlideover
       v-model:open="formOpen"
       :title="editing ? t('tests.questions.form.editTitle') : t('tests.questions.form.addTitle')"
       :ui="{ content: 'w-full sm:max-w-2xl' }"
@@ -235,7 +287,10 @@ async function onSubmit() {
           :questions="conditionTargets"
           :loading="saving"
           :general="general"
+          :hint-status="editing?.hint_status ?? null"
+          :approving="approving"
           @submit="onSubmit"
+          @approve-hint="onApproveHint"
           @cancel="closeForm"
         />
       </template>

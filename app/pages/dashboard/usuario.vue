@@ -56,16 +56,8 @@ const dimensions = [
       <p class="mt-2 max-w-2xl text-sm text-neutral-300">
         {{ t('dashboard.user.intro') }}
       </p>
-      <UButton
-        :label="t('dashboard.user.startEvaluation')"
-        color="primary"
-        class="mt-6 rounded-full"
-        icon="i-lucide-play"
-        disabled
-      />
-      <p class="mt-2 text-xs text-neutral-400">
-        {{ t('dashboard.user.comingSoon') }}
-      </p>
+      <!-- HU011: start or resume the assessment (the consent first, HU002). -->
+      <AssessmentStartAssessment />
     </section>
 
     <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -77,6 +69,9 @@ const dimensions = [
         :icon="d.icon"
       />
     </section>
+
+    <!-- HU002: the consent in force and the versions accepted. -->
+    <AssessmentConsentPanel />
 
     <section class="rounded-2xl border border-neutral-200 bg-white p-6 dark:border-white/10 dark:bg-ink-900">
       <h3 class="font-bold">

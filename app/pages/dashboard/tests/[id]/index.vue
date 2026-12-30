@@ -18,7 +18,7 @@ const {
 
 // HU007: publish, new version and archive.
 const lifecycle = useTestLifecycle(testId)
-const { groups: publishGroups, busy: lifecycleBusy, canPublish, canCreateVersion, canArchive } = lifecycle
+const { groups: publishGroups, warnings: publishWarnings, busy: lifecycleBusy, canPublish, canCreateVersion, canArchive } = lifecycle
 const showPublishErrors = ref(false)
 const publishOpen = ref(false)
 const archiveOpen = ref(false)
@@ -256,6 +256,11 @@ async function onConfirmDelete() {
     <AdminTestsPublishErrors
       v-if="showPublishErrors && publishGroups.length"
       :groups="publishGroups"
+    />
+
+    <AdminTestsPublishWarnings
+      v-if="publishWarnings.length"
+      :warnings="publishWarnings"
     />
 
     <UAlert

@@ -11,7 +11,7 @@ export type DbClient = Awaited<ReturnType<typeof serverSupabaseClient<Database>>
 export const SECTION_COLUMNS = 'id, test_id, code, title, domain, position'
 
 export const QUESTION_COLUMNS = 'id, test_id, section_id, code, doc_ref, prompt, type, config, required, allows_decline, '
-  + 'position, variable, direction, weight, source, conversational_hint, clinical_note, depends_on, active, '
+  + 'position, variable, direction, weight, source, conversational_hint, hint_status, clinical_note, depends_on, active, is_draft_content, '
   + 'options:question_options(value, label, score, position, is_exclusive)'
 
 /** Reads and validates a uuid route parameter, or answers 404. */

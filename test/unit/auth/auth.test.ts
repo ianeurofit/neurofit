@@ -25,6 +25,12 @@ describe('resolveHomeRoute', () => {
 })
 
 describe('canAccessArea', () => {
+  it('HU011 the patient answers an assessment; the evaluator too (HU012); a superuser does not', () => {
+    expect(canAccessArea('dashboard-evaluacion-id', 'user')).toBe(true)
+    expect(canAccessArea('dashboard-evaluacion-id___en', 'evaluator')).toBe(true)
+    expect(canAccessArea('dashboard-evaluacion-id', 'superuser')).toBe(false)
+  })
+
   it('T-HU001-02 only the superuser can open the test management area', () => {
     expect(canAccessArea('dashboard-tests', 'superuser')).toBe(true)
     expect(canAccessArea('dashboard-tests', 'evaluator')).toBe(false)

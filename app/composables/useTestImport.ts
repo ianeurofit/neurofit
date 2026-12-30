@@ -17,7 +17,7 @@ interface ServerError {
 }
 
 /** Codes of the file format; the rest come from the question validation (HU005). */
-const IMPORT_CODES = new Set(['no_modules', 'unsupported_type', 'invalid_code', 'duplicate_code', 'missing_prompt', 'unknown_scale', 'empty_options'])
+const IMPORT_CODES = new Set(['no_modules', 'unsupported_type', 'invalid_code', 'duplicate_code', 'missing_prompt', 'unknown_scale', 'empty_options', 'invalid_condition'])
 
 /** HU008: choose a file → preview (dry run) → confirm. Nothing is written until confirming. */
 export function useTestImport(testId: string) {

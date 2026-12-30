@@ -1,5 +1,6 @@
 import type { QuestionDetail, TestDetail } from '#shared/types/assessment'
-import type { PublishError } from '#shared/utils/publish'
+import { groupErrors, publishReport } from '#shared/utils/publish'
+import type { PublishError, PublishWarning } from '#shared/utils/publish'
 
 export type LifecycleGeneralError = 'not_draft' | 'not_published' | 'draft_exists' | 'already_archived' | 'forbidden' | 'unknown'
 
@@ -11,7 +12,9 @@ interface ServerError {
 }
 
 /** Codes that belong to publishing itself; the rest come from questions and conditions. */
-const PUBLISH_CODES = new Set(['no_sections', 'empty_section', 'inactive_dependency'])
+const PUBLISH_CODES = new Set(['no_sections', 'empty_section', 'inactive_dependency', 'hint_not_approved',
+  // HU034: the Test 1.
+  'missing_section', 'unexpected_section', 'duplicate_code', 'draft_weighted'])
 
 /** Publish, new version and archive of one test (HU007), with the errors grouped by section. */
 export function useTestLifecycle(testId: string) {
@@ -33,15 +36,23 @@ export function useTestLifecycle(testId: string) {
     await Promise.all([detail.refresh(), questions.refresh()])
   }
 
-  /** RF-01: the same checks the server runs, on what the screen already has. */
-  const localErrors = computed<PublishError[]>(() => {
-    if (!test.value) return []
-    return validateForPublish(assembleTestTree({
+  /** RF-01: the same checks the server runs (HU034: with those of the Test 1), on what the screen already has. */
+  const report = computed(() => {
+    if (!test.value) return { errors: [], warnings: [] }
+    return publishReport(assembleTestTree({
       test: { ...test.value, parent_test_id: null },
       sections: test.value.sections.map(section => ({ ...section, is_draft_content: false })),
-      questions: (questions.data.value ?? []).map(question => ({ ...question, alert_rule: null, is_draft_content: false })),
+      questions: (questions.data.value ?? []).map(question => ({ ...question, alert_rule: null, is_draft_content: question.is_draft_content ?? false })),
     }))
   })
+  const localErrors = computed<PublishError[]>(() => report.value.errors)
+
+  /** HU034 RF-04: draft items, shown to the superuser while the test is a draft. */
+  const warnings = computed(() => (status.value === 'draft' ? report.value.warnings : []).map((warning: PublishWarning) => ({
+    ...warning,
+    title: sectionTitle(warning.sectionCode),
+    message: t(`tests.publish.warnings.${warning.code}`, { count: warning.count }, warning.count),
+  })))
 
   const errors = computed(() => serverErrors.value ?? localErrors.value)
 
@@ -54,26 +65,20 @@ export function useTestLifecycle(testId: string) {
     const key = PUBLISH_CODES.has(error.code)
       ? `tests.publish.errors.${error.code}`
       : questionErrorKey(error.field ?? '', error.code)
-    return t(key, { code: error.questionCode ?? '', ...questionErrorParams(error.code) })
+    return t(key, { code: error.questionCode ?? '', section: error.sectionCode ?? '', ...questionErrorParams(error.code) })
   }
 
-  /** The errors in section order; errors of the whole test (no section) come first. */
-  const groups = computed(() => {
-    const order = new Map((test.value?.sections ?? []).map(section => [section.code, section]))
-    const result: Array<{ sectionCode: string | null, title: string | null, errors: Array<PublishError & { message: string }> }> = []
+  function sectionTitle(code: string | null) {
+    const section = code ? test.value?.sections.find(item => item.code === code) : undefined
+    return section ? localizedText(section.title, $i18n.locale.value as 'es' | 'en') : null
+  }
 
-    for (const error of errors.value) {
-      const code = error.sectionCode ?? null
-      let group = result.find(item => item.sectionCode === code)
-      if (!group) {
-        const section = code ? order.get(code) : undefined
-        group = { sectionCode: code, title: section ? localizedText(section.title, $i18n.locale.value as 'es' | 'en') : null, errors: [] }
-        result.push(group)
-      }
-      group.errors.push({ ...error, message: message(error) })
-    }
-    return result
-  })
+  /** HU034 RF-02: the errors by module (groupErrors), in the order they appear, each with its message. */
+  const groups = computed(() => Object.entries(groupErrors(errors.value)).map(([code, items]) => ({
+    sectionCode: code || null,
+    title: sectionTitle(code || null),
+    errors: items.map(error => ({ ...error, message: message(error) })),
+  })))
 
   function failure(error: unknown): LifecycleResult {
     const { statusCode, data } = error as ServerError
@@ -121,5 +126,5 @@ export function useTestLifecycle(testId: string) {
     return result.ok ? { ok: true } : result
   }
 
-  return { test, pending, busy, errors, groups, canPublish, canCreateVersion, canArchive, refresh, publish, newVersion, archive }
+  return { test, pending, busy, errors, groups, warnings, canPublish, canCreateVersion, canArchive, refresh, publish, newVersion, archive }
 }

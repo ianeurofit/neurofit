@@ -1,10 +1,12 @@
-import type { QuestionDirection, QuestionOption, QuestionType, Scale } from '../types/assessment'
+import type { Condition, QuestionDirection, QuestionOption, QuestionType, Scale } from '../types/assessment'
+import { conditionErrors } from './conditions'
+import type { ConditionTarget } from './conditions'
 import { CHOICE_TYPES, MIN_CHOICE_OPTIONS, QUESTION_CODE_PATTERN, defaultConfig, validateQuestionInput } from './questions'
 import { applyScale } from './scales'
 
 // HU008: imports the sections, questions and options of a Markdown file with the format of
 // docs/test-1.md — "## Módulo n · Título (`CÓDIGO`)" headings followed by a table with the
-// columns ID, Ref, Pregunta, Tipo and, optionally, Opciones and Dirección.
+// columns ID, Ref, Pregunta, Tipo and, optionally, Opciones, Dirección and Condición (HU032).
 
 export const IMPORT_MAX_BYTES = 1_000_000
 
@@ -43,6 +45,15 @@ export interface ImportQuestion {
   required: boolean
   direction: QuestionDirection
   isDraftContent: boolean
+  /** HU030 CA-05: the file never sets a weight; it stays null, pending clinical validation. */
+  weight: null
+  /**
+   * HU032: the condition of the Condición column, null when its cell is empty. Undefined when
+   * the table has no such column: the file then leaves the stored condition alone.
+   */
+  dependsOn?: Condition | null
+  /** HU032: the cell of the Condición column could not be read. */
+  conditionError?: 'invalid_condition'
 }
 
 export interface ImportSection {
@@ -57,7 +68,7 @@ export interface ImportSection {
 export interface TestImport { sections: ImportSection[] }
 
 export type ImportErrorCode = 'no_modules' | 'unsupported_type' | 'invalid_code' | 'duplicate_code'
-  | 'missing_prompt' | 'unknown_scale' | 'empty_options' | string
+  | 'missing_prompt' | 'unknown_scale' | 'empty_options' | 'invalid_condition' | string
 
 export interface ImportError {
   line: number
@@ -68,6 +79,9 @@ export interface ImportError {
 }
 
 export interface ParsedImport { test: TestImport, errors: ImportError[] }
+
+/** A row before its condition is resolved against the rest of the file. */
+type ParsedRow = ImportQuestion & { conditionText?: string }
 
 export interface ParseOptions {
   /** The scale catalogue (HU031); scale tokens copy their options from it. */
@@ -136,7 +150,7 @@ const DIRECTIONS: Record<string, QuestionDirection> = {
   neutral: 'neutral',
 }
 
-interface Columns { id: number, ref: number, prompt: number, type: number, options: number, direction: number }
+interface Columns { id: number, ref: number, prompt: number, type: number, options: number, direction: number, condition: number }
 
 function columnsOf(header: string[]): Columns | null {
   const names = header.map(name => clean(name).toLowerCase())
@@ -148,12 +162,13 @@ function columnsOf(header: string[]): Columns | null {
 
   const options = find(name => name.startsWith('opciones'))
   const direction = find(name => name.startsWith('dirección') || name.startsWith('direccion'))
-  const prompt = names.findIndex((_, index) => ![id, ref, type, options, direction].includes(index))
+  const condition = find(name => name.startsWith('condición') || name.startsWith('condicion'))
+  const prompt = names.findIndex((_, index) => ![id, ref, type, options, direction, condition].includes(index))
 
-  return { id, ref, prompt, type, options, direction }
+  return { id, ref, prompt, type, options, direction, condition }
 }
 
-function parseRow(row: string[], columns: Columns, line: number, scales: Scale[], isDraftContent: boolean): ImportQuestion {
+function parseRow(row: string[], columns: Columns, line: number, scales: Scale[], isDraftContent: boolean): ParsedRow {
   const rawType = row[columns.type] ?? ''
   const rawPrompt = row[columns.prompt] ?? ''
   const rawOptions = columns.options === -1 ? '' : row[columns.options] ?? ''
@@ -207,6 +222,8 @@ function parseRow(row: string[], columns: Columns, line: number, scales: Scale[]
     required: !optional,
     direction,
     isDraftContent,
+    weight: null,
+    ...(columns.condition === -1 ? {} : { dependsOn: null, conditionText: (row[columns.condition] ?? '').trim() }),
   }
 }
 
@@ -256,7 +273,66 @@ export function parseTestMarkdown(md: string, options: ParseOptions = {}): Parse
     current.questions.push(parseRow(row, columns, line, scales, current.isDraftContent))
   })
 
+  resolveConditions(sections)
   return { test: { sections }, errors: sections.length ? [] : [{ line: 1, code: 'no_modules' }] }
+}
+
+// --- HU032: conditions -----------------------------------------------------------------------
+
+/** "CODE = label", "CODE ≠ label" or "alguna de A_001–A_010 = label". */
+const CONDITION_CELL = /^(alguna\s+de\s+)?(.+?)\s*(=|≠|!=)\s*(.+)$/i
+
+/** `FUNC_001–FUNC_010` → FUNC_001 … FUNC_010; a list separated by commas or "y" also works. */
+function conditionCodes(text: string): string[] | null {
+  const range = text.match(/^([A-Z0-9]+_)(\d+)\s*[–-]\s*(?:\1)?(\d+)$/)
+  if (range) {
+    const [, prefix, from, to] = range
+    const width = from!.length
+    const codes: string[] = []
+    for (let number = Number(from); number <= Number(to); number++) codes.push(`${prefix}${String(number).padStart(width, '0')}`)
+    return codes.length ? codes : null
+  }
+  const codes = text.split(/\s*(?:,|\by\b)\s*/).map(code => code.trim()).filter(Boolean)
+  return codes.every(code => QUESTION_CODE_PATTERN.test(code)) ? codes : null
+}
+
+/** The answer value a label of the document stands for, or the label itself when none matches. */
+function conditionValue(label: string, target: ImportQuestion | undefined): unknown {
+  if (!target) return label
+  if (target.type === 'true_false') {
+    const yesNo: Record<string, boolean> = { sí: true, si: true, no: false }
+    return yesNo[label.toLowerCase()] ?? label
+  }
+  const option = target.options.find(item => clean(item.label.es).toLowerCase() === label.toLowerCase() || item.value === slugify(label))
+  return option?.value ?? label
+}
+
+/** RF-01: turns each Condición cell into a `Condition`, now that every question is known. */
+function resolveConditions(sections: ImportSection[]) {
+  const questions = sections.flatMap(section => section.questions) as ParsedRow[]
+  const byCode = new Map(questions.map(question => [question.code, question]))
+
+  for (const question of questions) {
+    const text = question.conditionText === undefined ? undefined : clean(question.conditionText)
+    delete question.conditionText
+    if (!text) continue
+
+    const match = text.match(CONDITION_CELL)
+    const codes = match && conditionCodes(match[2]!.trim())
+    if (!match || !codes) {
+      question.conditionError = 'invalid_condition'
+      continue
+    }
+
+    const [, anyOf, , operator, label] = match
+    const target = byCode.get(codes[0]!)
+    const value = conditionValue(label!.trim(), target)
+    const several = Boolean(anyOf) || codes.length > 1
+
+    if (operator !== '=') question.dependsOn = { questionCode: codes[0]!, op: 'neq', value }
+    else if (several) question.dependsOn = { questionCode: codes[0]!, questionCodes: codes, op: 'any_eq', value }
+    else question.dependsOn = { questionCode: codes[0]!, op: target?.type === 'multiple_choice' ? 'any_eq' : 'eq', value }
+  }
 }
 
 // --- Preview --------------------------------------------------------------------------------
@@ -269,7 +345,7 @@ export interface ImportPreview {
 }
 
 /** The problems of one row: the first problem of the file format, or the HU005 validation. */
-function rowErrors(question: ImportQuestion, seen: Set<string>): ImportError[] {
+function rowErrors(question: ImportQuestion, seen: Set<string>, targets: ConditionTarget[]): ImportError[] {
   const at = (code: ImportErrorCode, field?: string): ImportError =>
     ({ line: question.line, questionCode: question.code, code, ...(field ? { field } : {}) })
 
@@ -280,7 +356,7 @@ function rowErrors(question: ImportQuestion, seen: Set<string>): ImportError[] {
   if (question.scaleMissing) return [at('unknown_scale')]
   if (CHOICE_TYPES.includes(question.type) && question.options.length < MIN_CHOICE_OPTIONS) return [at('empty_options')]
 
-  return validateQuestionInput({
+  const found: Array<{ field: string, code: string }> = validateQuestionInput({
     code: question.code,
     prompt: { es: question.prompt },
     type: question.type,
@@ -288,7 +364,13 @@ function rowErrors(question: ImportQuestion, seen: Set<string>): ImportError[] {
     config: question.config,
     options: question.options,
     direction: question.direction,
-  }).errors.map(error => at(error.code, error.field))
+  }).errors
+
+  // HU032: the condition points to questions of the same file and fits their answers.
+  if (question.conditionError) found.push({ field: 'dependsOn', code: question.conditionError })
+  else found.push(...conditionErrors(question.code, question.dependsOn ?? null, targets))
+
+  return found.map(error => at(error.code, error.field))
 }
 
 /** RF-02: counts by section and by type, and every error with its line. */
@@ -296,10 +378,13 @@ export function previewImport(parsed: ParsedImport): ImportPreview {
   const errors = [...parsed.errors]
   const byType: Partial<Record<QuestionType, number>> = {}
   const seen = new Set<string>()
+  const targets: ConditionTarget[] = parsed.test.sections.flatMap(section => section.questions)
+    .filter(question => question.type)
+    .map(question => ({ code: question.code, type: question.type!, config: question.config, options: question.options, dependsOn: question.dependsOn ?? null }))
 
   for (const section of parsed.test.sections) {
     for (const question of section.questions) {
-      errors.push(...rowErrors(question, seen))
+      errors.push(...rowErrors(question, seen, targets))
       seen.add(question.code)
       if (question.type) byType[question.type] = (byType[question.type] ?? 0) + 1
     }
@@ -329,6 +414,8 @@ export interface ExistingQuestion {
   required: boolean
   direction: QuestionDirection
   isDraftContent: boolean
+  /** HU032: compared only when the file defines conditions. */
+  dependsOn?: Condition | null
 }
 
 export function toExistingQuestion(row: Omit<ExistingQuestion, 'type'> & { type: QuestionType | null }): ExistingQuestion {
@@ -345,6 +432,7 @@ export function toExistingQuestion(row: Omit<ExistingQuestion, 'type'> & { type:
     required: row.required,
     direction: row.direction,
     isDraftContent: row.isDraftContent,
+    dependsOn: row.dependsOn ?? null,
   }
 }
 
@@ -363,9 +451,20 @@ function stable(value: unknown): string {
   return JSON.stringify(value ?? null)
 }
 
-/** Only what the file defines is compared; translations added later in the app are kept. */
-function comparable(question: Omit<ExistingQuestion, 'id' | 'position'>) {
+/** A condition in a form that does not depend on key order or on absent keys. */
+function conditionKey(condition: Condition | null | undefined) {
+  return condition
+    ? { questionCode: condition.questionCode, op: condition.op, value: condition.value ?? null, questionCodes: condition.questionCodes ?? null }
+    : null
+}
+
+/**
+ * Only what the file defines is compared; translations added later in the app are kept. The
+ * condition counts only when the file has a Condición column (`withCondition`).
+ */
+function comparable(question: Omit<ExistingQuestion, 'id' | 'position'>, withCondition: boolean) {
   return stable({
+    ...(withCondition ? { dependsOn: conditionKey(question.dependsOn) } : {}),
     sectionCode: question.sectionCode,
     docRef: question.docRef,
     prompt: question.prompt,
@@ -400,7 +499,8 @@ export function planUpsert(existing: ExistingQuestion[], existingSections: Array
       const stored = byCode.get(question.code)
 
       if (!stored) plan.questions.create.push(planned)
-      else if (comparable({ ...planned, type: planned.type as QuestionType }) !== comparable(stored)) {
+      else if (comparable({ ...planned, type: planned.type as QuestionType }, planned.dependsOn !== undefined)
+        !== comparable(stored, planned.dependsOn !== undefined)) {
         // Keeps the English labels written in the app for options that still exist.
         const english = new Map(stored.options.map(option => [option.value, option.label.en]))
         plan.questions.update.push({
@@ -434,6 +534,8 @@ export function toImportPayload(plan: UpsertPlan, parsed: TestImport) {
       direction: question.direction,
       is_draft_content: question.isDraftContent,
       options: question.options.map(option => ({ value: option.value, label: option.label, score: option.score, is_exclusive: option.isExclusive })),
+      // HU032: only when the file defines conditions; otherwise the stored one is kept.
+      ...(question.dependsOn === undefined ? {} : { depends_on: question.dependsOn }),
     })),
   }
 }

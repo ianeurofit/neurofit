@@ -2,7 +2,7 @@
 
 > **Prioridad:** P0 · **Sprint:** 2 · **Épica 9 — Puesta en marcha del Test 1**  
 > **Dependencias:** [HU008](HU008-spec.md), [HU031](HU031-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Implementada
 
 ## 1. Historia
 
@@ -33,12 +33,24 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 
 **Datos.** Script `scripts/seed-test-1.ts`; no crea tablas.
 
+**Datos (detalle).** No hay migración: `database.types.ts` no cambia. `pnpm seed:test-1 [ruta]` (con `tsx`) lee `NUXT_PUBLIC_SUPABASE_URL` y `NUXT_SUPABASE_SECRET_KEY` del entorno o, si faltan, de `.env`, e imprime el servidor al que escribe antes de hacerlo. Usa la clave de servicio porque corre fuera de una sesión: la RLS no aplica y la auditoría registra la carga sin actor. Escribe con `public.import_test` (HU008), en una transacción. La primera vez crea `TEST_1` v1 en `draft`; después actualiza ese borrador solo donde el archivo cambió. Si `TEST_1` existe pero ninguna versión es borrador, se detiene con `new_version_required` (hay que crear versión con HU007). Con errores en el archivo lista las filas rechazadas, no crea nada y sale con código 1.
+
+**Cambios en `docs/test-1.md`.** DAT_006 y DAT_007 reciben opciones (†) para que la carga no se rechace. Los módulos 11 (PHY) y 13 (COG/SOC/GLO) llevan una columna **Dirección** con lo que ya decían sus notas, porque el importador no lee la prosa.
+
 **Lógica.**
 
 ```ts
 // scripts/seed-test-1.ts
-export async function seedTest1(mdPath: string, client: SupabaseClient): Promise<ImportPreview>
+export async function seedTest1(mdPath: string, client: SeedClient): Promise<SeedResult>   // { ok, testId, created, preview, summary }
+export function restClient(url: string, key: string): SeedClient                            // PostgREST con fetch, sin supabase-js
+
+// shared/utils/test1.ts
+export const TEST_1_CODE = 'TEST_1'
+export const TEST_1_SECTION_CODES = { 2: 'ANT', 13: 'SOCCOG' }   // módulos con varios prefijos
+export const TEST_1_SECTIONS                                      // las 13 secciones en orden
 ```
+
+`SeedClient` es el puerto que usa `seedTest1` (`loadScales`, `findTests`, `createTest`, `loadExisting`, `importTest`), así las pruebas usan un cliente en memoria. `ImportQuestion` lleva `weight: null` explícito (CA-05). `test/fixtures/test-1.ts` analiza `docs/test-1.md` con el catálogo de escalas de `test/fixtures/scales.ts`.
 
 **API.** Ninguna (script de servidor).
 

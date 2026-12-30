@@ -1,6 +1,7 @@
 import type { QuestionDetail, QuestionType } from '#shared/types/assessment'
 import type { QuestionFieldError, QuestionFormState } from '#shared/utils/questions'
 import type { ConditionErrorCode } from '#shared/utils/conditions'
+import { normalizeHint } from '#shared/utils/hints'
 
 export type QuestionGeneralError = 'new_version_required' | 'question_not_found' | 'forbidden' | 'unknown'
 
@@ -8,6 +9,8 @@ export type QuestionGeneralError = 'new_version_required' | 'question_not_found'
 export interface QuestionError {
   field: string
   code: QuestionFieldError['code'] | ConditionErrorCode | 'question_code_taken' | 'section_not_found'
+    // HU033: problems of the conversational hint.
+    | 'missing_hint' | 'missing_locale' | 'examples_count' | 'invalid_example' | 'sensitive_required' | 'invalid_status'
 }
 
 export type QuestionActionResult = { ok: true } | { ok: false, general: QuestionGeneralError }
@@ -64,6 +67,7 @@ export function useQuestionEditor(testId: string) {
   const errors = ref<QuestionError[]>([])
   const general = ref<QuestionGeneralError | null>(null)
   const saving = ref(false)
+  const approving = ref(false)
 
   function reset(state: QuestionFormState, question: QuestionDetail | null) {
     Object.assign(draft, state)
@@ -133,6 +137,32 @@ export function useQuestionEditor(testId: string) {
     }
   }
 
+  /**
+   * HU033 CA-04: approves the hint of the question being edited, as the form has it (the text is
+   * saved with it). The server checks it is complete and answers every problem otherwise.
+   */
+  async function approveHint(): Promise<{ ok: true } | { ok: false, errors: QuestionError[], general?: QuestionGeneralError }> {
+    if (!editing.value) return { ok: false, errors: [], general: 'question_not_found' }
+
+    approving.value = true
+    try {
+      const question = await $fetch<QuestionDetail>(`/api/admin/questions/${editing.value.id}/hint`, {
+        method: 'PATCH',
+        body: { conversationalHint: normalizeHint(draft.hint), status: 'approved' },
+      })
+      upsert(question)
+      editing.value = question
+      return { ok: true }
+    }
+    catch (error) {
+      const failure = toFailure(error)
+      return failure.ok ? { ok: true } : failure
+    }
+    finally {
+      approving.value = false
+    }
+  }
+
   /** The other questions of the test, as the condition of the draft sees them. */
   const conditionTargets = computed(() => (data.value ?? [])
     .filter(question => question.id !== editing.value?.id)
@@ -199,8 +229,8 @@ export function useQuestionEditor(testId: string) {
 
   return {
     questions: data, preview, pending, hasError, refresh,
-    draft, editing, errors, general, saving, formErrors,
+    draft, editing, errors, general, saving, approving, formErrors,
     startNew, startEdit, setType, save, errorMessage, validateForm, conditionTargets,
-    duplicate, toggleActive, move,
+    duplicate, toggleActive, move, approveHint,
   }
 }

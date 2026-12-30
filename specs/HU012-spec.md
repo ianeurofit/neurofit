@@ -2,7 +2,7 @@
 
 > **Prioridad:** P0 · **Sprint:** 2 · **Épica 3 — Respuesta mediante formularios**  
 > **Dependencias:** [HU011](HU011-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Implementada
 
 ## 1. Historia
 
@@ -42,7 +42,9 @@ export function canAccessAssessment(user: { id: string, role: UserRole }, a: { p
 export function answerSourceFor(role: UserRole, mode: AssessmentMode): AnswerSource
 ```
 
-**API.** `PUT /api/assessments/:id/sections/:sectionId/note`
+**API.** `PUT /api/assessments/:id/sections/:sectionId/note` (body `{ note }`; vacía la borra; 403 `patient_not_assigned`, 404 `assessment_not_found` / `section_not_found`, 422 `note_invalid` / `note_too_long`) y `GET /api/assessments/:id/notes` (solo evaluador, sus propias notas, para retomar). `GET /api/assessments/:id` responde 403 `patient_not_assigned` a un evaluador no asignado y cada respuesta lleva su `source`; el `PUT` de respuestas devuelve también `source`.
+
+**Implementación.** Migración `20261124140000_create_section_notes.sql` (una nota por evaluación, sección y evaluador, máx. 2000 caracteres, sección del test de la evaluación, auditada; RLS: lee y escribe el evaluador asignado, lee el superusuario, el paciente nada). La lógica de la nota en `server/utils/sectionNotes.ts`. El formulario de HU011 se extrajo a `components/assessment/AssessmentForm.vue`, que usan las dos páginas; con `patientId` muestra el aviso del evaluador, la insignia de fuente y un hueco por sección para `SectionNote.vue` (`useSectionNotes`). El botón «Evaluar» de `/dashboard/pacientes` (`StartForPatient.vue`) inicia o retoma el Test 1 del paciente.
 
 **Interfaz.** `pages/dashboard/pacientes/[patientId]/evaluacion/[id].vue`; insignia de fuente en `QuestionField`.
 

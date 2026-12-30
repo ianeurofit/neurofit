@@ -55,4 +55,19 @@ describe('validateCondition', () => {
     expect(conditionErrors('FREQ', { questionCode: 'SMOKE', op: 'eq', value: true }, chained))
       .toEqual([{ field: 'dependsOn.questionCode', code: 'cycle' }])
   })
+
+  it('HU032 any_eq over several questions: every code exists and the value fits each one', () => {
+    const many = [
+      ...questions,
+      { code: 'TEL', type: 'single_choice' as const, config: {}, options: [option('independent'), option('needs_help')], dependsOn: null },
+      { code: 'BUS', type: 'single_choice' as const, config: {}, options: [option('independent'), option('needs_help')], dependsOn: null },
+    ]
+    expect(validateCondition({ questionCode: 'TEL', questionCodes: ['TEL', 'BUS'], op: 'any_eq', value: 'needs_help' }, many)).toEqual({ ok: true })
+    expect(validateCondition({ questionCode: 'TEL', questionCodes: ['TEL', 'GHOST'], op: 'any_eq', value: 'needs_help' }, many))
+      .toEqual({ ok: false, code: 'unknown_question' })
+    expect(validateCondition({ questionCode: 'TEL', questionCodes: ['TEL', 'FREQ'], op: 'any_eq', value: 'needs_help' }, many))
+      .toEqual({ ok: false, code: 'invalid_value' })
+    expect(validateCondition({ questionCode: 'TEL', questionCodes: ['TEL', 'BUS'], op: 'eq', value: 'needs_help' }, many))
+      .toEqual({ ok: false, code: 'invalid_operator' })
+  })
 })

@@ -92,4 +92,15 @@ describe('dashboard/tests/[id]/preguntas', () => {
     await vi.waitFor(() => expect(wrapper.findAll('[data-test="question-section"]')[0]!.findAll('[data-test="question"]')).toHaveLength(2))
     expect(wrapper.findAll('[data-test="question-section"]')[0]!.text()).toContain('MEM_001_COPY')
   })
+
+  it('HU032 "Try the conditions" opens the simulator with the saved questions, also on a published test', async () => {
+    detail = { ...detail, status: 'published' }
+    const wrapper = await mountSuspended(TestQuestionsPage)
+    await vi.waitFor(() => expect(wrapper.find('[data-test="simulator-open"]').exists()).toBe(true))
+
+    await wrapper.find('[data-test="simulator-open"]').trigger('click')
+
+    await vi.waitFor(() => expect(document.body.querySelector('[data-test="sim-question"][data-code="MEM_001"]')).not.toBeNull())
+    expect(document.body.querySelector('[data-test="sim-count"]')!.textContent).toContain('1')
+  })
 })

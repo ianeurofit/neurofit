@@ -265,190 +265,190 @@ Etapas del plan original: Fase 1b + Fase 2.
 
 ### Bloqueos externos del Sprint 2 (no son tareas de código)
 
-- [ ] Pistas conversacionales del Test 1 redactadas y aprobadas por psicología — *Bloquea HU033 y HU034*
+- [X] Pistas conversacionales del Test 1 redactadas y aprobadas por psicología — *Bloquea HU033 y HU034*
 - [ ] Equipo clínico empieza a definir los resultados esperados por perfil y los umbrales iniciales del semáforo — *Bloquea HU038, HU020 y HU022 (Sprint 3)*
 
 ### HU030 · Cargar el Test 1 con sus 13 módulos y 124 preguntas · P0
 
 Spec: [HU030-spec.md](HU030-spec.md) · Requiere: HU008, HU031 · Lógica en: `scripts/seed-test-1.ts`
 
-- [ ] **TK-HU030-01** · Migración: Script `scripts/seed-test-1.ts`; no crea tablas. Regenerar `database.types.ts`
-- [ ] **TK-HU030-02** · Escribir la prueba unit en `test/unit/test1/test1Structure.test.ts` y la lógica mínima hasta verde: secciones de `docs/test-1.md` → DAT, ANT, MEM, ATT, EXEC, LANG, ORI, FUNC, EMO, SLP, PHY, NUT, SOCCOG en orden; conteo por sección → 14, 11, 11, 7, 8, 6, 5, 13, 9, 7, 6, 16, 11 (124) · Tests: T-HU030-01…02
-- [ ] **TK-HU030-03** · Escribir la prueba unit en `test/unit/test1/test1Structure.test.ts` y la lógica mínima hasta verde: `doc_ref` presentes → P1–P80 sin huecos; opciones de MEM_001 y FUNC_001 → F5 con 0–4; IND con 0–1 · Tests: T-HU030-03…04
-- [ ] **TK-HU030-04** · Escribir la prueba unit en `test/unit/test1/test1Structure.test.ts` y la lógica mínima hasta verde: preguntas EMO → todas `isDraftContent` · Tests: T-HU030-05
-- [ ] **TK-HU030-05** · Escribir la prueba unit en `test/unit/importer/planUpsert.test.ts` y la lógica mínima hasta verde: ejecutar el plan dos veces sobre Test 1 → la segunda vez todo "sin cambios" · Tests: T-HU030-06
-- [ ] **TK-HU030-06** · Escribir la prueba unit en `test/unit/test1/test1Structure.test.ts` y la lógica mínima hasta verde: pesos → todos null · Tests: T-HU030-07
-- [ ] **TK-HU030-07** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU030-01…07
+- [x] **TK-HU030-01** · Migración: Script `scripts/seed-test-1.ts`; no crea tablas. Regenerar `database.types.ts`
+- [x] **TK-HU030-02** · Escribir la prueba unit en `test/unit/test1/test1Structure.test.ts` y la lógica mínima hasta verde: secciones de `docs/test-1.md` → DAT, ANT, MEM, ATT, EXEC, LANG, ORI, FUNC, EMO, SLP, PHY, NUT, SOCCOG en orden; conteo por sección → 14, 11, 11, 7, 8, 6, 5, 13, 9, 7, 6, 16, 11 (124) · Tests: T-HU030-01…02
+- [x] **TK-HU030-03** · Escribir la prueba unit en `test/unit/test1/test1Structure.test.ts` y la lógica mínima hasta verde: `doc_ref` presentes → P1–P80 sin huecos; opciones de MEM_001 y FUNC_001 → F5 con 0–4; IND con 0–1 · Tests: T-HU030-03…04
+- [x] **TK-HU030-04** · Escribir la prueba unit en `test/unit/test1/test1Structure.test.ts` y la lógica mínima hasta verde: preguntas EMO → todas `isDraftContent` · Tests: T-HU030-05
+- [x] **TK-HU030-05** · Escribir la prueba unit en `test/unit/importer/planUpsert.test.ts` y la lógica mínima hasta verde: ejecutar el plan dos veces sobre Test 1 → la segunda vez todo "sin cambios" · Tests: T-HU030-06
+- [x] **TK-HU030-06** · Escribir la prueba unit en `test/unit/test1/test1Structure.test.ts` y la lógica mínima hasta verde: pesos → todos null · Tests: T-HU030-07
+- [x] **TK-HU030-07** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU030-01…07
 
 ### HU032 · Lógica condicional y exclusión del Test 1 · P0
 
 Spec: [HU032-spec.md](HU032-spec.md) · Requiere: HU006, HU030 · Lógica en: `shared/utils/conditions.ts`
 
-- [ ] **TK-HU032-01** · Migración: `depends_on` del Test 1 cargado por HU030. Regenerar `database.types.ts`
-- [ ] **TK-HU032-02** · Escribir la prueba unit en `test/unit/conditions/test1Conditions.test.ts` y la lógica mínima hasta verde: `DAT_009` = false / true → `DAT_010` visible / oculta; `DAT_013` = 'no_changes' → `DAT_014` oculta · Tests: T-HU032-01…02
-- [ ] **TK-HU032-03** · Escribir la prueba unit en `test/unit/conditions/test1Conditions.test.ts` y la lógica mínima hasta verde: `GEN_001` = yes / no → `GEN_002`, `GEN_003` visibles / ocultas; `MED_001`, `SUB_001`, `SUB_003` → `MED_002`, `SUB_002`, `SUB_004` según `docs/test-1.md` · Tests: T-HU032-03…04
-- [ ] **TK-HU032-04** · Escribir la prueba unit en `test/unit/conditions/test1Conditions.test.ts` y la lógica mínima hasta verde: FUNC_004 = needs_help, FUNC_011 = false → `FUNC_011` y `FUNC_013` visibles, `FUNC_012` oculta · Tests: T-HU032-05
-- [ ] **TK-HU032-05** · Escribir la prueba unit en `test/unit/progress/canFinish.test.ts` y la lógica mínima hasta verde: Test 1 con `DAT_009` = true y `DAT_010` sin responder → `ok: true` si lo demás está resuelto · Tests: T-HU032-06
-- [ ] **TK-HU032-06** · Escribir la prueba unit en `test/unit/conditions/reconcileHidden.test.ts` y la lógica mínima hasta verde: `GEN_001` cambia a no con `GEN_002` respondida → ['GEN_002'] (solo las ya respondidas) · Tests: T-HU032-07
-- [ ] **TK-HU032-07** · Escribir la prueba unit en `test/unit/answers/applyExclusive.test.ts` y la lógica mínima hasta verde: HIS_001: marcar 'none' con dos afecciones → ['none'] · Tests: T-HU032-08
-- [ ] **TK-HU032-08** · Interfaz: Las preguntas aparecen u ocultan con `@formkit/auto-animate`
-- [ ] **TK-HU032-09** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU032-10** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU032-01…08
+- [x] **TK-HU032-01** · Migración: `depends_on` del Test 1 cargado por HU030. Regenerar `database.types.ts`
+- [x] **TK-HU032-02** · Escribir la prueba unit en `test/unit/conditions/test1Conditions.test.ts` y la lógica mínima hasta verde: `DAT_009` = false / true → `DAT_010` visible / oculta; `DAT_013` = 'no_changes' → `DAT_014` oculta · Tests: T-HU032-01…02
+- [x] **TK-HU032-03** · Escribir la prueba unit en `test/unit/conditions/test1Conditions.test.ts` y la lógica mínima hasta verde: `GEN_001` = yes / no → `GEN_002`, `GEN_003` visibles / ocultas; `MED_001`, `SUB_001`, `SUB_003` → `MED_002`, `SUB_002`, `SUB_004` según `docs/test-1.md` · Tests: T-HU032-03…04
+- [x] **TK-HU032-04** · Escribir la prueba unit en `test/unit/conditions/test1Conditions.test.ts` y la lógica mínima hasta verde: FUNC_004 = needs_help, FUNC_011 = false → `FUNC_011` y `FUNC_013` visibles, `FUNC_012` oculta · Tests: T-HU032-05
+- [x] **TK-HU032-05** · Escribir la prueba unit en `test/unit/progress/canFinish.test.ts` y la lógica mínima hasta verde: Test 1 con `DAT_009` = true y `DAT_010` sin responder → `ok: true` si lo demás está resuelto · Tests: T-HU032-06
+- [x] **TK-HU032-06** · Escribir la prueba unit en `test/unit/conditions/reconcileHidden.test.ts` y la lógica mínima hasta verde: `GEN_001` cambia a no con `GEN_002` respondida → ['GEN_002'] (solo las ya respondidas) · Tests: T-HU032-07
+- [x] **TK-HU032-07** · Escribir la prueba unit en `test/unit/answers/applyExclusive.test.ts` y la lógica mínima hasta verde: HIS_001: marcar 'none' con dos afecciones → ['none'] · Tests: T-HU032-08
+- [x] **TK-HU032-08** · Interfaz: Las preguntas aparecen u ocultan con `@formkit/auto-animate`
+- [x] **TK-HU032-09** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
+- [x] **TK-HU032-10** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU032-01…08
 
 ### HU033 · Pistas conversacionales para todas las preguntas · P0
 
 Spec: [HU033-spec.md](HU033-spec.md) · Requiere: HU030 · Lógica en: `shared/utils/hints.ts`
 
-- [ ] **TK-HU033-01** · Migración: `questions.hint_status`; pistas del Test 1 en `docs/test-1-hints.md` (lo redacta psicología) cargadas por el mismo importador. Regenerar `database.types.ts`
-- [ ] **TK-HU033-02** · Escribir la prueba unit en `test/unit/hints/validateHint.test.ts` y la lógica mínima hasta verde: pista sin `en` → `missing_locale`; pregunta F5 con 1 ejemplo en `es` → `examples_count` · Tests: T-HU033-01…02
-- [ ] **TK-HU033-03** · Escribir la prueba unit en `test/unit/hints/isSensitive.test.ts` y la lógica mínima hasta verde: 'SUB_003', 'EMO_001', 'DAT_011', 'MEM_001' → true, true, true, false · Tests: T-HU033-03
-- [ ] **TK-HU033-04** · Escribir la prueba unit en `test/unit/llm/prompt.test.ts` y la lógica mínima hasta verde: pendiente sensible → el prompt incluye la instrucción de tacto · Tests: T-HU033-04
-- [ ] **TK-HU033-05** · Escribir la prueba unit en `test/unit/publish/validateForPublish.test.ts` y la lógica mínima hasta verde: pregunta con `hint_status: draft` → error `hint_not_approved` · Tests: T-HU033-05
-- [ ] **TK-HU033-06** · Endpoint `PATCH /api/admin/questions/:id/hint`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU033-07** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `tests.hints.*`
-- [ ] **TK-HU033-08** · Interfaz `QuestionForm.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU033-09** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU033-10** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU033-01…05
+- [x] **TK-HU033-01** · Migración: `questions.hint_status`; pistas del Test 1 en `docs/test-1-hints.md` (lo redacta psicología) cargadas por el mismo importador. Regenerar `database.types.ts`
+- [x] **TK-HU033-02** · Escribir la prueba unit en `test/unit/hints/validateHint.test.ts` y la lógica mínima hasta verde: pista sin `en` → `missing_locale`; pregunta F5 con 1 ejemplo en `es` → `examples_count` · Tests: T-HU033-01…02
+- [x] **TK-HU033-03** · Escribir la prueba unit en `test/unit/hints/isSensitive.test.ts` y la lógica mínima hasta verde: 'SUB_003', 'EMO_001', 'DAT_011', 'MEM_001' → true, true, true, false · Tests: T-HU033-03
+- [x] **TK-HU033-04** · Escribir la prueba unit en `test/unit/llm/prompt.test.ts` y la lógica mínima hasta verde: pendiente sensible → el prompt incluye la instrucción de tacto · Tests: T-HU033-04
+- [x] **TK-HU033-05** · Escribir la prueba unit en `test/unit/publish/validateForPublish.test.ts` y la lógica mínima hasta verde: pregunta con `hint_status: draft` → error `hint_not_approved` · Tests: T-HU033-05
+- [x] **TK-HU033-06** · Endpoint `PATCH /api/admin/questions/:id/hint`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU033-07** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `tests.hints.*`
+- [x] **TK-HU033-08** · Interfaz `QuestionForm.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU033-09** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(confirmada por el usuario el 2026-11-23)*
+- [x] **TK-HU033-10** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU033-01…05
 
 ### HU036 · Alertas iniciales del Test 1 · P0
 
 Spec: [HU036-spec.md](HU036-spec.md) · Requiere: HU030 · Lógica en: `shared/utils/alerts.ts`
 
-- [ ] **TK-HU036-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/alert_rules.test.sql`: reglas sembradas → RAPID_DECLINE y NEW_FUNCTIONAL_LOSS activas · Tests: T-HU036-05
-- [ ] **TK-HU036-02** · Migración: `<ts>_create_alert_rules.sql`: enum `alert_level`, tabla `alert_rules` y seed de las dos reglas. Regenerar `database.types.ts`
-- [ ] **TK-HU036-03** · Escribir la prueba unit en `test/unit/alerts/evaluateAlerts.test.ts` y la lógica mínima hasta verde: `DAT_014` = 'worse_fast' y = 'worse_slow' → alerta `orange`; ninguna; FUNC_011 = true con 1 y con 2 actividades `needs_help` → ninguna; `orange` · Tests: T-HU036-01…02
-- [ ] **TK-HU036-04** · Escribir la prueba unit en `test/unit/alerts/maxLevel.test.ts` y la lógica mínima hasta verde: alertas `yellow` y `orange` → `orange` · Tests: T-HU036-03
-- [ ] **TK-HU036-05** · Escribir la prueba unit en `test/unit/repo/noHardcodedThresholds.test.ts` y la lógica mínima hasta verde: buscar los códigos de regla en `shared/` y `server/` → ninguna coincidencia fuera de pruebas · Tests: T-HU036-04
-- [ ] **TK-HU036-06** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `alert_rules.message`, `es`, `en`
-- [ ] **TK-HU036-07** · Interfaz `FindingsList.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU036-08** · Interfaz `pages/dashboard/evaluador.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU036-09** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU036-10** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU036-01…05
+- [x] **TK-HU036-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/alert_rules.test.sql`: reglas sembradas → RAPID_DECLINE y NEW_FUNCTIONAL_LOSS activas · Tests: T-HU036-05
+- [x] **TK-HU036-02** · Migración: `<ts>_create_alert_rules.sql`: enum `alert_level`, tabla `alert_rules` y seed de las dos reglas. Regenerar `database.types.ts`
+- [x] **TK-HU036-03** · Escribir la prueba unit en `test/unit/alerts/evaluateAlerts.test.ts` y la lógica mínima hasta verde: `DAT_014` = 'han_empeorado_rapidamente' y = 'han_empeorado_lentamente' → alerta `orange`; ninguna; FUNC_011 = true con 1 y con 2 actividades `needs_help` → ninguna; `orange` · Tests: T-HU036-01…02
+- [x] **TK-HU036-04** · Escribir la prueba unit en `test/unit/alerts/maxLevel.test.ts` y la lógica mínima hasta verde: alertas `yellow` y `orange` → `orange` · Tests: T-HU036-03
+- [x] **TK-HU036-05** · Escribir la prueba unit en `test/unit/repo/noHardcodedThresholds.test.ts` y la lógica mínima hasta verde: buscar los códigos de regla en `shared/` y `server/` → ninguna coincidencia fuera de pruebas · Tests: T-HU036-04
+- [x] **TK-HU036-06** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `alert_rules.message`, `es`, `en`
+- [x] **TK-HU036-07** · Interfaz `FindingsList.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU036-08** · Interfaz `pages/dashboard/evaluador.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU036-09** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(confirmada por el usuario el 2026-11-23)*
+- [x] **TK-HU036-10** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU036-01…05
 
 ### HU034 · Verificación de integridad y publicación del Test 1 · P0
 
 Spec: [HU034-spec.md](HU034-spec.md) · Requiere: HU007, HU030, HU032, HU033 · Lógica en: `shared/utils/publish.ts`
 
-- [ ] **TK-HU034-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/publish_test.test.sql`: publicar TEST_1 v1 → estado `published` y fila en `audit_log` · Tests: T-HU034-05
-- [ ] **TK-HU034-02** · Escribir la prueba unit en `test/unit/publish/validateTest1.test.ts` y la lógica mínima hasta verde: fixture del Test 1 con pistas aprobadas → sin errores y con advertencia de EMO; sin la sección NUT → error `missing_section` NUT · Tests: T-HU034-01…02
-- [ ] **TK-HU034-03** · Escribir la prueba unit en `test/unit/publish/validateTest1.test.ts` y la lógica mínima hasta verde: condición a `XXX_999` → error `unknown_question` · Tests: T-HU034-03
-- [ ] **TK-HU034-04** · Escribir la prueba unit en `test/unit/publish/groupErrors.test.ts` y la lógica mínima hasta verde: 3 errores en 2 secciones → 2 grupos · Tests: T-HU034-04
-- [ ] **TK-HU034-05** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `tests.publish.*`
-- [ ] **TK-HU034-06** · Interfaz: Panel de errores y advertencias en la página del test
-- [ ] **TK-HU034-07** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU034-08** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU034-01…05
+- [x] **TK-HU034-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/publish_test.test.sql`: publicar TEST_1 v1 → estado `published` y fila en `audit_log` · Tests: T-HU034-05
+- [x] **TK-HU034-02** · Escribir la prueba unit en `test/unit/publish/validateTest1.test.ts` y la lógica mínima hasta verde: fixture del Test 1 con pistas aprobadas → sin errores y con advertencia de EMO; sin la sección NUT → error `missing_section` NUT · Tests: T-HU034-01…02
+- [x] **TK-HU034-03** · Escribir la prueba unit en `test/unit/publish/validateTest1.test.ts` y la lógica mínima hasta verde: condición a `XXX_999` → error `unknown_question` · Tests: T-HU034-03
+- [x] **TK-HU034-04** · Escribir la prueba unit en `test/unit/publish/groupErrors.test.ts` y la lógica mínima hasta verde: 3 errores en 2 secciones → 2 grupos · Tests: T-HU034-04
+- [x] **TK-HU034-05** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `tests.publish.*`
+- [x] **TK-HU034-06** · Interfaz: Panel de errores y advertencias en la página del test
+- [x] **TK-HU034-07** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(confirmada por el usuario el 2026-11-23)*
+- [x] **TK-HU034-08** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU034-01…05
 
 ### Bloque previo · Migraciones compartidas de consentimiento y evaluaciones
 
 *Antes de HU002: `assessments.consent_id` referencia a `consents`; las necesitan HU002, HU011, HU012, HU013 y HU014.*
 
-- [ ] **TK-S2-01** · Migración `consent_versions` y `consents` con RLS del paciente (sus pruebas pgTAP se escriben en HU002)
-- [ ] **TK-S2-02** · Migración de enums `assessment_status` y `assessment_mode` y de la tabla `assessments` (con `consent_id`)
-- [ ] **TK-S2-03** · Función `private.can_access_assessment` y políticas RLS de `assessments` (paciente dueño, evaluador asignado, `superuser`); sus pruebas pgTAP se escriben en HU012
+- [x] **TK-S2-01** · Migración `consent_versions` y `consents` con RLS del paciente (sus pruebas pgTAP se escriben en HU002) *(hecha: `20261124100000_create_consents.sql`)*
+- [x] **TK-S2-02** · Migración de enums `assessment_status` y `assessment_mode` y de la tabla `assessments` (con `consent_id`) *(hecha: `20261124110000_create_assessments.sql`; `is_baseline` llega con HU026)*
+- [x] **TK-S2-03** · Función `private.can_access_assessment` y políticas RLS de `assessments` (paciente dueño, evaluador asignado, `superuser`); sus pruebas pgTAP se escriben en HU012 *(hecha en `20261124110000_create_assessments.sql`)*
 
 ### HU002 · Consentimiento informado antes de evaluar · P0
 
 Spec: [HU002-spec.md](HU002-spec.md) · Requiere: HU001 · Lógica en: `shared/utils/consent.ts`, `shared/utils/i18n.ts`, `app/composables/useConsent.ts`
 
-- [ ] **TK-HU002-01** · Escribir (la migración compartida ya existe; si fallan, corregirla) las pruebas pgTAP de `supabase/tests/consents.test.sql`: paciente A consulta consentimientos → solo ve los suyos · Tests: T-HU002-08
+- [x] **TK-HU002-01** · Escribir (la migración compartida ya existe; si fallan, corregirla) las pruebas pgTAP de `supabase/tests/consents.test.sql`: paciente A consulta consentimientos → solo ve los suyos · Tests: T-HU002-08
 - Migración compartida: ya cubierta en el bloque previo del sprint (ver `TK-S2-01` a `TK-S2-03`)
-- [ ] **TK-HU002-02** · Escribir la prueba unit en `test/unit/consent/consent.test.ts` y la lógica mínima hasta verde: hasValidConsent sin consentimientos → false; hasValidConsent con versión anterior y con versión vigente → false, true · Tests: T-HU002-01…02
-- [ ] **TK-HU002-03** · Escribir la prueba unit en `test/unit/assessment/startAssessment.test.ts` y la lógica mínima hasta verde: crear evaluación sin consentimiento vigente → error `consent_required` · Tests: T-HU002-03
-- [ ] **TK-HU002-04** · Escribir la prueba Nuxt en `test/nuxt/composables/useConsent.test.ts` y la lógica mínima hasta verde: accept(assessmentId) → llama `POST /api/consents` con la versión vigente y el id · Tests: T-HU002-04
-- [ ] **TK-HU002-05** · Escribir la prueba Nuxt en `test/nuxt/composables/useConsent.test.ts` y la lógica mínima hasta verde: reject() → no llama a `$fetch` y navega al panel · Tests: T-HU002-05
-- [ ] **TK-HU002-06** · Escribir la prueba unit en `test/unit/i18n/localize.test.ts` y la lógica mínima hasta verde: localize({ es: 'Hola' }, 'en') → 'Hola' (respaldo) · Tests: T-HU002-06
-- [ ] **TK-HU002-07** · Escribir la prueba unit en `test/unit/consent/consent.test.ts` y la lógica mínima hasta verde: validateConsentBody sin la sección `noDiagnosis` → `ok: false` · Tests: T-HU002-07
-- [ ] **TK-HU002-08** · Endpoint `GET /api/consents/current`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU002-09** · Endpoint `POST /api/consents`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU002-04, T-HU002-08
-- [ ] **TK-HU002-10** · Endpoint `GET /api/consents/me`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU002-08
-- [ ] **TK-HU002-11** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `consent.*`
-- [ ] **TK-HU002-12** · Interfaz `components/assessment/ConsentGate.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU002-13** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU002-14** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU002-01…08
+- [x] **TK-HU002-02** · Escribir la prueba unit en `test/unit/consent/consent.test.ts` y la lógica mínima hasta verde: hasValidConsent sin consentimientos → false; hasValidConsent con versión anterior y con versión vigente → false, true · Tests: T-HU002-01…02
+- [x] **TK-HU002-03** · Escribir la prueba unit en `test/unit/assessment/startAssessment.test.ts` y la lógica mínima hasta verde: crear evaluación sin consentimiento vigente → error `consent_required` · Tests: T-HU002-03
+- [x] **TK-HU002-04** · Escribir la prueba Nuxt en `test/nuxt/composables/useConsent.test.ts` y la lógica mínima hasta verde: accept(assessmentId) → llama `POST /api/consents` con la versión vigente y el id · Tests: T-HU002-04
+- [x] **TK-HU002-05** · Escribir la prueba Nuxt en `test/nuxt/composables/useConsent.test.ts` y la lógica mínima hasta verde: reject() → no llama a `$fetch` y navega al panel · Tests: T-HU002-05
+- [x] **TK-HU002-06** · Escribir la prueba unit en `test/unit/i18n/localize.test.ts` y la lógica mínima hasta verde: localize({ es: 'Hola' }, 'en') → 'Hola' (respaldo) · Tests: T-HU002-06
+- [x] **TK-HU002-07** · Escribir la prueba unit en `test/unit/consent/consent.test.ts` y la lógica mínima hasta verde: validateConsentBody sin la sección `noDiagnosis` → `ok: false` · Tests: T-HU002-07
+- [x] **TK-HU002-08** · Endpoint `GET /api/consents/current`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU002-09** · Endpoint `POST /api/consents`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU002-04, T-HU002-08
+- [x] **TK-HU002-10** · Endpoint `GET /api/consents/me`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU002-08
+- [x] **TK-HU002-11** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `consent.*`
+- [x] **TK-HU002-12** · Interfaz `components/assessment/ConsentGate.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU002-13** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(confirmada por el usuario el 2026-11-23)*
+- [x] **TK-HU002-14** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU002-01…08
 
 ### HU014 · Almacenamiento seguro de respuestas · P0
 
 Spec: [HU014-spec.md](HU014-spec.md) · Requiere: HU001 · Lógica en: `shared/utils/score.ts`, `server/utils/answers.ts`
 
-- [ ] **TK-HU014-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/answers.test.sql`: paciente A lee y escribe respuestas de B → 0 filas y error · Tests: T-HU014-05
-- [ ] **TK-HU014-02** · Escribir en rojo las pruebas pgTAP de `supabase/tests/questions_public.test.sql`: `user` selecciona `weight` en `questions_public` → columna inexistente · Tests: T-HU014-06
-- [ ] **TK-HU014-03** · Migración: `<ts>_create_answers.sql`: enums `answer_source`, `answer_state`; tablas `answers` y `answer_history` (trigger `before update`); RLS por `private.can_access_assessment`. Regenerar `database.types.ts`
-- [ ] **TK-HU014-04** · Escribir la prueba unit en `test/unit/answers/buildAnswerRow.test.ts` y la lógica mínima hasta verde: respuesta de conversación con confianza → fila con `source`, `confidence`, `evidence` y `score` · Tests: T-HU014-01
-- [ ] **TK-HU014-05** · Escribir la prueba unit en `test/unit/score/computeScore.test.ts` y la lógica mínima hasta verde: single F5 "A menudo", multiple con 2 opciones, numeric 7, open_text → 3, suma, 7, null; respuesta `declined` → null · Tests: T-HU014-02…03
-- [ ] **TK-HU014-06** · Escribir la prueba unit en `test/unit/repo/migrationsOnly.test.ts` y la lógica mínima hasta verde: buscar `create table` fuera de `supabase/migrations` → ninguna coincidencia · Tests: T-HU014-04
-- [ ] **TK-HU014-07** · Escribir la prueba unit en `test/unit/repo/serviceRoleBoundary.test.ts` y la lógica mínima hasta verde: buscar `serverSupabaseServiceRole` en `app/` → ninguna coincidencia · Tests: T-HU014-07
-- [ ] **TK-HU014-08** · Escribir la prueba unit en `test/unit/privacy/anonymize.test.ts` y la lógica mínima hasta verde: anonymizeAnswers(filas) → `evidence` y textos en null · Tests: T-HU014-08
-- [ ] **TK-HU014-09** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU014-01…08
+- [x] **TK-HU014-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/answers.test.sql`: paciente A lee y escribe respuestas de B → 0 filas y error · Tests: T-HU014-05
+- [x] **TK-HU014-02** · Escribir en rojo las pruebas pgTAP de `supabase/tests/questions_public.test.sql`: `user` selecciona `weight` en `questions_public` → columna inexistente · Tests: T-HU014-06
+- [x] **TK-HU014-03** · Migración: `<ts>_create_answers.sql`: enums `answer_source`, `answer_state`; tablas `answers` y `answer_history` (trigger `before update`); RLS por `private.can_access_assessment`. Regenerar `database.types.ts`
+- [x] **TK-HU014-04** · Escribir la prueba unit en `test/unit/answers/buildAnswerRow.test.ts` y la lógica mínima hasta verde: respuesta de conversación con confianza → fila con `source`, `confidence`, `evidence` y `score` · Tests: T-HU014-01
+- [x] **TK-HU014-05** · Escribir la prueba unit en `test/unit/score/computeScore.test.ts` y la lógica mínima hasta verde: single F5 "A menudo", multiple con 2 opciones, numeric 7, open_text → 3, suma, 7, null; respuesta `declined` → null · Tests: T-HU014-02…03
+- [x] **TK-HU014-06** · Escribir la prueba unit en `test/unit/repo/migrationsOnly.test.ts` y la lógica mínima hasta verde: buscar `create table` fuera de `supabase/migrations` → ninguna coincidencia · Tests: T-HU014-04
+- [x] **TK-HU014-07** · Escribir la prueba unit en `test/unit/repo/serviceRoleBoundary.test.ts` y la lógica mínima hasta verde: buscar `serverSupabaseServiceRole` en `app/` → ninguna coincidencia · Tests: T-HU014-07
+- [x] **TK-HU014-08** · Escribir la prueba unit en `test/unit/privacy/anonymize.test.ts` y la lógica mínima hasta verde: anonymizeAnswers(filas) → `evidence` y textos en null · Tests: T-HU014-08
+- [x] **TK-HU014-09** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU014-01…08
 
 ### HU013 · Validación y consistencia de respuestas · P0
 
 Spec: [HU013-spec.md](HU013-spec.md) · Requiere: HU005 · Lógica en: `shared/utils/validateAnswer.ts`, `server/utils/answers.ts`
 
-- [ ] **TK-HU013-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/answers.test.sql`: insertar dos respuestas a la misma pregunta → error de unicidad · Tests: T-HU013-06
-- [ ] **TK-HU013-02** · Migración: Restricción única `answers (assessment_id, question_id)`. Regenerar `database.types.ts`
-- [ ] **TK-HU013-03** · Escribir la prueba unit en `test/unit/answers/validateAnswer.test.ts` y la lógica mínima hasta verde: numeric_scale 1–10 con 0, 1, 10, 11 → error, ok, ok, error; single_choice con valor inexistente y con ['a','b'] → `unknown_option`, `wrong_type` · Tests: T-HU013-01…02
-- [ ] **TK-HU013-04** · Escribir la prueba unit en `test/unit/answers/validateAnswer.test.ts` y la lógica mínima hasta verde: multiple_choice ['none','hta'] con 'none' exclusivo → `exclusive_conflict` · Tests: T-HU013-03
-- [ ] **TK-HU013-05** · Escribir la prueba unit en `test/unit/answers/applyExclusive.test.ts` y la lógica mínima hasta verde: seleccionar 'none' con ['hta','dm'] marcadas → ['none'] · Tests: T-HU013-04
-- [ ] **TK-HU013-06** · Escribir la prueba unit en `test/unit/answers/validateAnswer.test.ts` y la lógica mínima hasta verde: open_text '  hola  ', texto de 1001 caracteres y '' obligatorio → 'hola', `too_long`, `required` · Tests: T-HU013-05
-- [ ] **TK-HU013-07** · Escribir la prueba unit en `test/unit/answers/saveAnswerHandler.test.ts` y la lógica mínima hasta verde: valor fuera de rango enviado a la API → 422 `out_of_range` · Tests: T-HU013-07
-- [ ] **TK-HU013-08** · Escribir la prueba unit en `test/unit/answers/assertWritable.test.ts` y la lógica mínima hasta verde: evaluación completada y pregunta de otra versión → `assessment_closed`, `question_not_in_version` · Tests: T-HU013-08
-- [ ] **TK-HU013-09** · Endpoint `PUT /api/assessments/:id/answers/:questionCode`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU013-07
-- [ ] **TK-HU013-10** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `errors.answer.*`
-- [ ] **TK-HU013-11** · Interfaz: Mensajes de error bajo cada control con `errors.answer.<code>`
-- [ ] **TK-HU013-12** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU013-13** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU013-01…08
+- [x] **TK-HU013-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/answers.test.sql`: insertar dos respuestas a la misma pregunta → error de unicidad · Tests: T-HU013-06
+- [x] **TK-HU013-02** · Migración: Restricción única `answers (assessment_id, question_id)`. Regenerar `database.types.ts` *(ya creada en HU014: `answers_assessment_question_key`; sin migración nueva)*
+- [x] **TK-HU013-03** · Escribir la prueba unit en `test/unit/answers/validateAnswer.test.ts` y la lógica mínima hasta verde: numeric_scale 1–10 con 0, 1, 10, 11 → error, ok, ok, error; single_choice con valor inexistente y con ['a','b'] → `unknown_option`, `wrong_type` · Tests: T-HU013-01…02
+- [x] **TK-HU013-04** · Escribir la prueba unit en `test/unit/answers/validateAnswer.test.ts` y la lógica mínima hasta verde: multiple_choice ['none','hta'] con 'none' exclusivo → `exclusive_conflict` · Tests: T-HU013-03
+- [x] **TK-HU013-05** · Escribir la prueba unit en `test/unit/answers/applyExclusive.test.ts` y la lógica mínima hasta verde: seleccionar 'none' con ['hta','dm'] marcadas → ['none'] · Tests: T-HU013-04
+- [x] **TK-HU013-06** · Escribir la prueba unit en `test/unit/answers/validateAnswer.test.ts` y la lógica mínima hasta verde: open_text '  hola  ', texto de 1001 caracteres y '' obligatorio → 'hola', `too_long`, `required` · Tests: T-HU013-05
+- [x] **TK-HU013-07** · Escribir la prueba unit en `test/unit/answers/saveAnswerHandler.test.ts` y la lógica mínima hasta verde: valor fuera de rango enviado a la API → 422 `out_of_range` · Tests: T-HU013-07
+- [x] **TK-HU013-08** · Escribir la prueba unit en `test/unit/answers/assertWritable.test.ts` y la lógica mínima hasta verde: evaluación completada y pregunta de otra versión → `assessment_closed`, `question_not_in_version` · Tests: T-HU013-08
+- [x] **TK-HU013-09** · Endpoint `PUT /api/assessments/:id/answers/:questionCode`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU013-07
+- [x] **TK-HU013-10** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `errors.answer.*`
+- [x] **TK-HU013-11** · Interfaz: Mensajes de error bajo cada control con `errors.answer.<code>`
+- [x] **TK-HU013-12** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(confirmada por el usuario el 2026-11-23)*
+- [x] **TK-HU013-13** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU013-01…08
 
 ### HU011 · Paciente completa el test en un formulario amigable · P0
 
 Spec: [HU011-spec.md](HU011-spec.md) · Requiere: HU002, HU007, HU013, HU014 · Lógica en: `shared/utils/progress.ts`, `app/composables/useAssessment.ts`
 
 - Migración compartida: ya cubierta en el bloque previo del sprint (ver `TK-S2-01` a `TK-S2-03`)
-- [ ] **TK-HU011-01** · Escribir la prueba unit en `test/unit/progress/sectionProgress.test.ts` y la lógica mínima hasta verde: sección 3 de 13 → `{ current: 3, total: 13, percent: 23 }` · Tests: T-HU011-01
-- [ ] **TK-HU011-02** · Escribir la prueba Nuxt en `test/nuxt/components/QuestionField.test.ts` y la lógica mínima hasta verde: montar cada tipo → renderiza el control esperado · Tests: T-HU011-02
-- [ ] **TK-HU011-03** · Escribir la prueba Nuxt en `test/nuxt/composables/useAssessment.test.ts` y la lógica mínima hasta verde: dos cambios en menos de 400 ms → una sola llamada a `saveAnswer` y estado `saved` · Tests: T-HU011-03
-- [ ] **TK-HU011-04** · Escribir la prueba unit en `test/unit/progress/firstPending.test.ts` y la lógica mínima hasta verde: obligatorias 1 y 3 respondidas, 2 pendiente → código de la 2 · Tests: T-HU011-04
-- [ ] **TK-HU011-05** · Escribir la prueba Nuxt en `test/nuxt/composables/useAssessment.test.ts` y la lógica mínima hasta verde: goTo(1) con estado `in_progress` y con `completed` → navega; no navega · Tests: T-HU011-05
-- [ ] **TK-HU011-06** · Escribir la prueba unit en `test/unit/progress/canFinish.test.ts` y la lógica mínima hasta verde: una obligatoria pendiente → `ok: false` con su código; obligatoria con `declined` → `ok: true` · Tests: T-HU011-06…07
-- [ ] **TK-HU011-07** · Escribir la prueba unit en `test/unit/assessment/completeAssessment.test.ts` y la lógica mínima hasta verde: completar con todo resuelto → `status: completed`, `completed_at` definido; guardar respuesta en evaluación `completed` → `assessment_closed` · Tests: T-HU011-08…09
-- [ ] **TK-HU011-08** · Endpoint `POST /api/assessments`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU011-08…09
-- [ ] **TK-HU011-09** · Endpoint `GET /api/assessments/:id`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU011-08…09
-- [ ] **TK-HU011-10** · Endpoint `PUT /api/assessments/:id/answers/:questionCode`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU011-08…09
-- [ ] **TK-HU011-11** · Endpoint `POST /api/assessments/:id/complete`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU011-08…09
-- [ ] **TK-HU011-12** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `assessment.form.*`
-- [ ] **TK-HU011-13** · Interfaz `pages/dashboard/evaluacion/[id].vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU011-14** · Interfaz `components/assessment/SectionStep.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU011-15** · Interfaz `components/assessment/QuestionField.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n · Tests: T-HU011-02
-- [ ] **TK-HU011-16** · Interfaz `components/assessment/ProgressBar.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU011-17** · Interfaz `components/assessment/FinishScreen.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU011-18** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU011-19** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU011-01…09
+- [x] **TK-HU011-01** · Escribir la prueba unit en `test/unit/progress/sectionProgress.test.ts` y la lógica mínima hasta verde: sección 3 de 13 → `{ current: 3, total: 13, percent: 23 }` · Tests: T-HU011-01
+- [x] **TK-HU011-02** · Escribir la prueba Nuxt en `test/nuxt/components/QuestionField.test.ts` y la lógica mínima hasta verde: montar cada tipo → renderiza el control esperado · Tests: T-HU011-02
+- [x] **TK-HU011-03** · Escribir la prueba Nuxt en `test/nuxt/composables/useAssessment.test.ts` y la lógica mínima hasta verde: dos cambios en menos de 400 ms → una sola llamada a `saveAnswer` y estado `saved` · Tests: T-HU011-03
+- [x] **TK-HU011-04** · Escribir la prueba unit en `test/unit/progress/firstPending.test.ts` y la lógica mínima hasta verde: obligatorias 1 y 3 respondidas, 2 pendiente → código de la 2 · Tests: T-HU011-04
+- [x] **TK-HU011-05** · Escribir la prueba Nuxt en `test/nuxt/composables/useAssessment.test.ts` y la lógica mínima hasta verde: goTo(1) con estado `in_progress` y con `completed` → navega; no navega · Tests: T-HU011-05
+- [x] **TK-HU011-06** · Escribir la prueba unit en `test/unit/progress/canFinish.test.ts` y la lógica mínima hasta verde: una obligatoria pendiente → `ok: false` con su código; obligatoria con `declined` → `ok: true` · Tests: T-HU011-06…07
+- [x] **TK-HU011-07** · Escribir la prueba unit en `test/unit/assessment/completeAssessment.test.ts` y la lógica mínima hasta verde: completar con todo resuelto → `status: completed`, `completed_at` definido; guardar respuesta en evaluación `completed` → `assessment_closed` · Tests: T-HU011-08…09
+- [x] **TK-HU011-08** · Endpoint `POST /api/assessments`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU011-08…09
+- [x] **TK-HU011-09** · Endpoint `GET /api/assessments/:id`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU011-08…09
+- [x] **TK-HU011-10** · Endpoint `PUT /api/assessments/:id/answers/:questionCode`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU011-08…09 *(creado en HU013)*
+- [x] **TK-HU011-11** · Endpoint `POST /api/assessments/:id/complete`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec · Tests: T-HU011-08…09
+- [x] **TK-HU011-12** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `assessment.form.*`
+- [x] **TK-HU011-13** · Interfaz `pages/dashboard/evaluacion/[id].vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU011-14** · Interfaz `components/assessment/SectionStep.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU011-15** · Interfaz `components/assessment/QuestionField.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n · Tests: T-HU011-02
+- [x] **TK-HU011-16** · Interfaz `components/assessment/ProgressBar.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU011-17** · Interfaz `components/assessment/FinishScreen.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU011-18** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(confirmada por el usuario el 2026-11-23)*
+- [x] **TK-HU011-19** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU011-01…09
 
 ### HU012 · Evaluador completa el test en nombre del paciente · P0
 
 Spec: [HU012-spec.md](HU012-spec.md) · Requiere: HU011 · Lógica en: `shared/utils/access.ts`
 
-- [ ] **TK-HU012-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/assessments.test.sql`: evaluador no asignado lee `answers` → 0 filas · Tests: T-HU012-03
-- [ ] **TK-HU012-02** · Escribir en rojo las pruebas pgTAP de `supabase/tests/answers.test.sql`: actualizar una respuesta existente → la versión previa aparece en `answer_history` · Tests: T-HU012-05
-- [ ] **TK-HU012-03** · Escribir en rojo las pruebas pgTAP de `supabase/tests/section_notes.test.sql`: `user` consulta `section_notes` → 0 filas · Tests: T-HU012-06
-- [ ] **TK-HU012-04** · Migración: `<ts>_create_section_notes.sql`: tabla `section_notes` con RLS (solo evaluador asignado y `superuser`). Regenerar `database.types.ts`
-- [ ] **TK-HU012-05** · Escribir la prueba Nuxt en `test/nuxt/pages/evaluatorAssessment.test.ts` y la lógica mínima hasta verde: montar la página del evaluador → usa `SectionStep` y `QuestionField` · Tests: T-HU012-01
-- [ ] **TK-HU012-06** · Escribir la prueba unit en `test/unit/access/canAccessAssessment.test.ts` y la lógica mínima hasta verde: evaluador con y sin asignación → true, false · Tests: T-HU012-02
-- [ ] **TK-HU012-07** · Escribir la prueba unit en `test/unit/access/answerSource.test.ts` y la lógica mínima hasta verde: answerSourceFor('evaluator','form') → 'evaluator' · Tests: T-HU012-04
-- [ ] **TK-HU012-08** · Escribir la prueba unit en `test/unit/progress/firstPending.test.ts` y la lógica mínima hasta verde: retomar con respuestas mixtas de paciente y evaluador → primera pendiente correcta · Tests: T-HU012-07
-- [ ] **TK-HU012-09** · Endpoint `PUT /api/assessments/:id/sections/:sectionId/note`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU012-10** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `assessment.evaluator.*`
-- [ ] **TK-HU012-11** · Interfaz `pages/dashboard/pacientes/[patientId]/evaluacion/[id].vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU012-12** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU012-13** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU012-01…07
+- [x] **TK-HU012-01** · Escribir en rojo las pruebas pgTAP de `supabase/tests/assessments.test.sql`: evaluador no asignado lee `answers` → 0 filas · Tests: T-HU012-03 *(en verde desde el inicio: la RLS de `answers` ya venía de HU014)*
+- [x] **TK-HU012-02** · Escribir en rojo las pruebas pgTAP de `supabase/tests/answers.test.sql`: actualizar una respuesta existente → la versión previa aparece en `answer_history` · Tests: T-HU012-05 *(en verde desde el inicio: el historial ya venía de HU014)*
+- [x] **TK-HU012-03** · Escribir en rojo las pruebas pgTAP de `supabase/tests/section_notes.test.sql`: `user` consulta `section_notes` → 0 filas · Tests: T-HU012-06
+- [x] **TK-HU012-04** · Migración: `<ts>_create_section_notes.sql`: tabla `section_notes` con RLS (solo evaluador asignado y `superuser`). Regenerar `database.types.ts`
+- [x] **TK-HU012-05** · Escribir la prueba Nuxt en `test/nuxt/pages/evaluatorAssessment.test.ts` y la lógica mínima hasta verde: montar la página del evaluador → usa `SectionStep` y `QuestionField` · Tests: T-HU012-01
+- [x] **TK-HU012-06** · Escribir la prueba unit en `test/unit/access/canAccessAssessment.test.ts` y la lógica mínima hasta verde: evaluador con y sin asignación → true, false · Tests: T-HU012-02
+- [x] **TK-HU012-07** · Escribir la prueba unit en `test/unit/access/answerSource.test.ts` y la lógica mínima hasta verde: answerSourceFor('evaluator','form') → 'evaluator' · Tests: T-HU012-04
+- [x] **TK-HU012-08** · Escribir la prueba unit en `test/unit/progress/firstPending.test.ts` y la lógica mínima hasta verde: retomar con respuestas mixtas de paciente y evaluador → primera pendiente correcta · Tests: T-HU012-07
+- [x] **TK-HU012-09** · Endpoint `PUT /api/assessments/:id/sections/:sectionId/note`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU012-10** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `assessment.evaluator.*`
+- [x] **TK-HU012-11** · Interfaz `pages/dashboard/pacientes/[patientId]/evaluacion/[id].vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU012-12** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(confirmada por el usuario el 2026-11-23)*
+- [x] **TK-HU012-13** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU012-01…07
 
 ### Verificación de salida del Sprint 2
 
 Se marca cuando todas las tareas anteriores del sprint están hechas y los siguientes puntos se comprueban a mano:
 
-- [ ] **TK-S2-X1** · `TEST_1` está publicado con 13 secciones y 124 preguntas y sus condiciones funcionan
-- [ ] **TK-S2-X2** · Un paciente con consentimiento completa el Test 1 por formulario
-- [ ] **TK-S2-X3** · Un paciente no puede leer datos de otro (pgTAP en verde)
-- [ ] **TK-S2-X4** · `pnpm test`, `pnpm lint`, `pnpm typecheck` y `supabase test db` pasan; el sprint anterior sigue en verde
+- [x] **TK-S2-X1** · `TEST_1` está publicado con 13 secciones y 124 preguntas y sus condiciones funcionan *(2026-11-23: psicología aprobó `docs/test-1-hints.md`; TEST_1 v1 publicado en local con 13 secciones, 124 preguntas, 10 condiciones y 124 pistas aprobadas (aviso: EMO, 9 ítems en borrador); un paciente lo completó por la API con todas las condiciones)*
+- [x] **TK-S2-X2** · Un paciente con consentimiento completa el Test 1 por formulario *(comprobado el 2026-11-23 por la API local con una copia publicada idéntica del Test 1: 124 respuestas, condiciones, pendientes, `not_applicable` y cierre)*
+- [x] **TK-S2-X3** · Un paciente no puede leer datos de otro (pgTAP en verde) *(T-HU002-08, T-HU014-05, `consents_assessments`, `assessments`, `section_notes`: 17 archivos, 241 tests)*
+- [x] **TK-S2-X4** · `pnpm test`, `pnpm lint`, `pnpm typecheck` y `supabase test db` pasan; el sprint anterior sigue en verde *(2026-11-23: 114 archivos, 583 tests; lint y typecheck sin errores; pgTAP 241)*
 
 ---
 
@@ -462,7 +462,7 @@ Etapas del plan original: Fase 3 + Fase 4.
 - [ ] Resultados esperados por perfil y umbrales iniciales del semáforo definidos por el equipo clínico — *Bloquea HU038, HU020 y HU022*
 - [ ] Proveedor y modelo de LLM y región de procesamiento decididos (D-6) — *Bloquea HU015 a HU019 y HU037*
 - [ ] Lista oficial de líneas de ayuda por país — *Bloquea HU019*
-- [ ] Texto legal del consentimiento revisado por asesor legal — *Bloquea producción, no desarrollo*
+- [x] Texto legal del consentimiento revisado por asesor legal — *Bloquea producción, no desarrollo* *(2026-11-23: el texto actual de la v1.0.0 fue aceptado; publicado en producción)*
 
 ### HU038 · Datos de ejemplo para pruebas y demostración · P1
 

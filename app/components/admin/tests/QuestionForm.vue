@@ -8,7 +8,7 @@ import NumericFreeConfig from './config/NumericFree.vue'
 import OpenTextConfig from './config/OpenText.vue'
 import type { QuestionFormState } from '#shared/utils/questions'
 import type { ConditionTarget } from '#shared/utils/conditions'
-import type { ConditionOperator, QuestionType, SectionSummary } from '#shared/types/assessment'
+import type { ConditionOperator, HintStatus, QuestionType, SectionSummary } from '#shared/types/assessment'
 
 // HU005: one question of a test. Code, prompt, type and "required" are mandatory; the rest is
 // optional. Each type has its own configuration subform (config/*.vue).
@@ -21,11 +21,14 @@ const props = withDefaults(defineProps<{
   loading?: boolean
   /** A general error of the server (e.g. `new_version_required`), already a code. */
   general?: string | null
-}>(), { questions: () => [], loading: false, general: null })
+  /** HU033: review state of the hint; null while the question is not saved. */
+  hintStatus?: HintStatus | null
+  approving?: boolean
+}>(), { questions: () => [], loading: false, general: null, hintStatus: null, approving: false })
 
 const state = defineModel<QuestionFormState>('state', { required: true })
 
-const emit = defineEmits<{ submit: [state: QuestionFormState], cancel: [] }>()
+const emit = defineEmits<{ submit: [state: QuestionFormState], cancel: [], approveHint: [] }>()
 
 const { t, locale } = useI18n()
 
@@ -55,6 +58,10 @@ const exclusive = computed({
     state.value.config = { ...state.value.config, exclusiveValues: values }
   },
 })
+
+function onApproveHint() {
+  emit('approveHint')
+}
 
 function changeType(type: QuestionType) {
   changeQuestionType(state.value, type)
@@ -448,33 +455,19 @@ defineExpose({ setErrors, changeType, setConditionQuestion })
                 class="w-full"
               />
             </UFormField>
-            <UFormField
-              name="hintEs"
-              :label="t('tests.questions.form.hintEs')"
-              :help="t('tests.questions.form.hintHelp')"
-            >
-              <UTextarea
-                v-model="state.hintEs"
-                name="hintEs"
-                :rows="2"
-                autoresize
-                class="w-full"
-              />
-            </UFormField>
-            <UFormField
-              name="hintEn"
-              :label="t('tests.questions.form.hintEn')"
-            >
-              <UTextarea
-                v-model="state.hintEn"
-                name="hintEn"
-                :rows="2"
-                autoresize
-                class="w-full"
-              />
-            </UFormField>
           </div>
         </details>
+
+        <AdminTestsHintEditor
+          v-model:hint="state.hint"
+          :code="state.code"
+          :type="state.type"
+          :options="state.options"
+          :status="hintStatus"
+          :can-approve="hintStatus !== null"
+          :approving="approving"
+          @approve="onApproveHint"
+        />
 
         <template #actions>
           <UButton

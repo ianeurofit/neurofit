@@ -507,7 +507,8 @@
       "tests": "Assessment management",
       "testsNew": "New test",
       "testDetail": "Test structure",
-      "testQuestions": "Test questions"
+      "testQuestions": "Test questions",
+      "evaluation": "Your assessment"
     },
     "user": {
       "comingSoon": "Available very soon.",
@@ -665,6 +666,30 @@
       "invalid_value": "The value is not a possible answer to that question",
       "self_reference": "A question cannot depend on itself",
       "cycle": "This condition creates a cycle: the questions would depend on each other"
+    },
+    "hint": {
+      "missing_hint": "The conversational hint is missing",
+      "missing_locale": "The hint text is missing in this language",
+      "examples_count": "2 to 3 examples are needed in this language",
+      "invalid_example": "Each example must have one of the question's options as its value",
+      "sensitive_required": "This topic is sensitive: mark it as such",
+      "invalid_status": "Invalid hint status"
+    },
+    "answer": {
+      "required": "This question is required.",
+      "out_of_range": "Enter a number between {min} and {max}.",
+      "out_of_range_min": "Enter a number equal to or greater than {min}.",
+      "out_of_range_max": "Enter a number equal to or less than {max}.",
+      "unknown_option": "Choose one of the options in the list.",
+      "exclusive_conflict": "“{option}” cannot be selected together with other options.",
+      "too_long": "{max} characters at most.",
+      "wrong_type": "The value is not in the expected format.",
+      "decline_not_allowed": "This question does not allow “I'd rather not answer”.",
+      "assessment_closed": "The assessment is finished: its answers can no longer change.",
+      "question_not_in_version": "The question is not part of the version of the test of this assessment.",
+      "assessment_not_found": "We couldn't find the assessment.",
+      "forbidden": "You cannot answer in this assessment.",
+      "unknown": "We couldn't save the answer. Please try again."
     }
   },
   "evaluation": {
@@ -1397,9 +1422,6 @@
         "weightHelp": "A number of 0 or more. Empty if it does not weigh.",
         "source": "Source",
         "sourceHelp": "Instrument or reference the question comes from.",
-        "hintEs": "Conversational hint (Spanish)",
-        "hintEn": "Conversational hint (English)",
-        "hintHelp": "How the AI may ask it in a conversation.",
         "optional": "Optional",
         "save": "Save question",
         "cancel": "Cancel",
@@ -1466,7 +1488,21 @@
           "neq": "is not",
           "in": "is one of",
           "any_eq": "includes"
-        }
+        },
+        "summaryAny": "Shown if any of {codes} {op} {value}"
+      },
+      "simulator": {
+        "open": "Try the conditions",
+        "title": "Try the conditions",
+        "help": "Answer as a person would and see which questions appear or hide. Nothing is saved.",
+        "count": "{visible} of {total} questions visible",
+        "reset": "Clear answers",
+        "number": "Answer to {code}",
+        "freeText": "Free answer: it does not change which questions are shown.",
+        "empty": "No visible question in this section.",
+        "none": "There are no active questions to show.",
+        "text": "Text answer to {code}",
+        "chars": "{count}/{max} characters"
       }
     },
     "publish": {
@@ -1504,7 +1540,17 @@
         "draft_exists": "This test already has a draft version. Finish or archive it before creating another one.",
         "already_archived": "The test is already archived",
         "forbidden": "You do not have permission to change this test",
-        "unknown": "The action could not be completed. Please try again."
+        "unknown": "The action could not be completed. Please try again.",
+        "hint_not_approved": "The conversational hint of {code} is not approved",
+        "missing_section": "Module {section} is missing",
+        "unexpected_section": "Module {section} is not part of the Test 1",
+        "duplicate_code": "Code {code} is used more than once",
+        "draft_weighted": "Question {code} is a draft and cannot carry weight in the index"
+      },
+      "warningsTitle": "It will be published with warnings",
+      "warningsHelp": "They do not block publishing. Draft items are shown to patients but do not count in the index until they are validated.",
+      "warnings": {
+        "draft_content": "No draft questions | 1 draft question: no weight in the index | {count} draft questions: no weight in the index"
       }
     },
     "import": {
@@ -1549,12 +1595,201 @@
         "not_markdown": "Choose a .md file",
         "new_version_required": "You can only import into a draft test",
         "forbidden": "You do not have permission to import into this test",
-        "unknown": "The import failed. Please try again."
+        "unknown": "The import failed. Please try again.",
+        "invalid_condition": "The condition cannot be read. Use \"CODE = value\", \"CODE ≠ value\" or \"alguna de A_001–A_010 = value\""
       }
+    },
+    "hints": {
+      "title": "Conversational hint",
+      "help": "How the assistant brings up this question in the conversation. Psychology reviews and approves it before publishing.",
+      "locales": {
+        "es": "Spanish",
+        "en": "English"
+      },
+      "text": "Hint",
+      "textHelp": "What it wants to find out and how to bring it up naturally, in 1 to 3 sentences.",
+      "examples": "Example phrases",
+      "examplesHelp": "Phrases a person might say and the answer value they stand for.",
+      "examplesRequired": "Scale question: add 2 to 3 examples in each language.",
+      "exampleText": "Phrase",
+      "exampleValue": "Value",
+      "addExample": "Add example",
+      "removeExample": "Remove example",
+      "sensitive": "Sensitive topic",
+      "sensitiveHelp": "The assistant raises it gently and reminds the person they do not have to answer.",
+      "sensitiveRequired": "SUB, EMO and DAT_011 questions must be marked as a sensitive topic.",
+      "status": {
+        "draft": "Hint in draft",
+        "approved": "Hint approved"
+      },
+      "issuesTitle": "Before approving",
+      "approve": "Approve hint",
+      "approveHelp": "Save the question before approving its hint.",
+      "approved": "Hint approved",
+      "editResets": "If you change an approved hint and save, it goes back to draft."
     }
   },
   "whatsapp": {
     "aria": "Contact us on WhatsApp",
     "message": "Hi, I need more information. I'm browsing the website:"
+  },
+  "alerts": {
+    "title": "Alerts",
+    "intro": "Priority signals from your patients' assessments.",
+    "loading": "Loading alerts",
+    "empty": "There are no active alerts.",
+    "emptyHint": "Alerts appear when a completed assessment meets a configured rule.",
+    "error": "We couldn't load the alerts.",
+    "retry": "Retry",
+    "patient": "Patient: {name}",
+    "assessedAt": "Assessed on {date}",
+    "levels": {
+      "green": "Green",
+      "yellow": "Yellow",
+      "orange": "Orange",
+      "red": "Red"
+    },
+    "levelLabel": "{level} level"
+  },
+  "results": {
+    "disclaimer": "This result comes from an automated measurement and is not a medical or neuropsychological diagnosis."
+  },
+  "consent": {
+    "title": "Informed consent",
+    "intro": "We need your consent before the assessment. Take your time to read it.",
+    "version": "Version {version} · published on {date}",
+    "sections": {
+      "noDiagnosis": "This is not a diagnosis",
+      "dataUse": "What data we collect and why",
+      "aiProvider": "Use of artificial intelligence",
+      "rights": "Your rights"
+    },
+    "read": "I have read the consent and accept its terms.",
+    "accept": "Accept",
+    "reject": "Decline",
+    "loading": "Loading the consent",
+    "empty": "No consent has been published yet.",
+    "emptyHint": "You will be able to start your assessment once the team publishes it.",
+    "error": "We couldn't load the consent.",
+    "retry": "Retry",
+    "close": "Close",
+    "errors": {
+      "not_current_version": "The consent changed while you were reading it. Open it again to read the version in force.",
+      "no_consent_version": "No consent has been published yet.",
+      "invalid_assessment": "The assessment given is not valid.",
+      "assessment_not_found": "We couldn't find the assessment to link the consent to.",
+      "unknown": "We couldn't save your consent. Please try again."
+    },
+    "panel": {
+      "title": "Informed consent",
+      "valid": "Accepted · version {version}",
+      "pending": "Pending",
+      "pendingHelp": "You must accept the consent in force before starting an assessment.",
+      "open": "Read and accept",
+      "history": "Accepted versions",
+      "historyEmpty": "You have not accepted any version yet.",
+      "acceptedOn": "Accepted on {date}",
+      "view": "View text",
+      "accepted": "Consent accepted"
+    }
+  },
+  "assessment": {
+    "form": {
+      "title": "Your assessment",
+      "module": "Module {current} of {total}",
+      "progressLabel": "Assessment progress",
+      "intro": "Take your time. There are no right or wrong answers: each answer is saved on its own.",
+      "loading": "Loading your assessment",
+      "error": "We couldn't load your assessment.",
+      "retry": "Retry",
+      "empty": "This assessment has no questions for you.",
+      "notFound": "We couldn't find this assessment.",
+      "back": "Back to my dashboard",
+      "optional": "Optional",
+      "yes": "Yes",
+      "no": "No",
+      "decline": "I'd rather not answer",
+      "declined": "You chose not to answer this question.",
+      "chars": "{count}/{max} characters",
+      "scaleValue": "Selected value: {value}",
+      "noValue": "Not answered",
+      "save": {
+        "idle": "Your answers are saved automatically",
+        "saving": "Saving…",
+        "saved": "Saved",
+        "error": "Could not save. Check the highlighted answer."
+      },
+      "previous": "Previous",
+      "next": "Next",
+      "finish": "Finish assessment",
+      "finishing": "Finishing…",
+      "pendingTitle": "A few questions are still missing",
+      "pendingHelp": "Answer these questions or choose “I'd rather not answer” where available. You can go straight to each one:",
+      "pendingQuestion": "Go to the question",
+      "finishError": "We couldn't finish the assessment. Please try again.",
+      "confirm": {
+        "title": "Finish the assessment?",
+        "body": "Once finished you will no longer be able to change your answers.",
+        "confirm": "Finish",
+        "cancel": "Keep reviewing"
+      },
+      "done": {
+        "title": "Thank you for completing your assessment!",
+        "body": "Your answers are saved. Your results will appear on your dashboard as soon as they are ready.",
+        "disclaimer": "This result comes from an automated measurement and is not a medical or neuropsychological diagnosis.",
+        "results": "Go to my dashboard",
+        "completedOn": "Finished on {date}"
+      },
+      "start": {
+        "title": "Initial assessment",
+        "body": "About 20 minutes. You can pause and continue whenever you like.",
+        "start": "Start assessment",
+        "starting": "Getting ready…",
+        "none": "No assessment is available yet.",
+        "errors": {
+          "consent_required": "You must accept the consent before starting.",
+          "test_unavailable": "This assessment is no longer available.",
+          "unknown": "We couldn't start the assessment. Please try again."
+        }
+      }
+    },
+    "evaluator": {
+      "title": "Patient assessment",
+      "banner": "You are recording the answers on behalf of the patient. Each answer shows who gave it; if you change one of the patient's, its previous version stays in the history.",
+      "back": "Back to my patients",
+      "source": {
+        "form": "Answered by the patient",
+        "conversation": "Answered by the patient (conversation)",
+        "evaluator": "Recorded by the evaluator"
+      },
+      "note": {
+        "title": "Clinical note for this section",
+        "private": "Not visible to the patient",
+        "help": "Optional. Only you and the superuser can see it.",
+        "placeholder": "Write what you observed during this section…",
+        "save": "Save note",
+        "saved": "Note saved",
+        "chars": "{count} of {max} characters",
+        "errors": {
+          "note_too_long": "The note is longer than {max} characters.",
+          "patient_not_assigned": "This patient is not assigned to you.",
+          "unknown": "The note could not be saved. Please try again."
+        }
+      },
+      "start": {
+        "label": "Assess",
+        "aria": "Assess {name}",
+        "errors": {
+          "consent_required": "The patient has not accepted the informed consent yet. Ask them to accept it from their dashboard.",
+          "test_unavailable": "There is no published test to assess.",
+          "patient_not_assigned": "This patient is not assigned to you.",
+          "unknown": "The assessment could not be started. Please try again."
+        }
+      },
+      "done": {
+        "title": "Assessment completed",
+        "body": "The answers are saved. The results will be available once they are processed."
+      }
+    }
   }
 }

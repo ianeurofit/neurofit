@@ -6,8 +6,8 @@ import { normalizeRoadmapItems } from '~/types/roadmap'
 const UNDEFINED_TABLE = '42P01'
 
 /** Los hitos viajan como JSON; el tipo `RoadmapItem[]` no tiene firma de índice. */
-function serializeItems(items: RoadmapNodeInput['items']): Json {
-  return items as unknown as Json
+function serializeItems(items: RoadmapNodeInput['items']): NonNullable<Json> {
+  return items as unknown as NonNullable<Json>
 }
 
 /**

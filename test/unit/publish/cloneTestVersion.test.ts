@@ -42,4 +42,14 @@ describe('cloneTestVersion', () => {
       { value: 'always', label: { es: 'Siempre' }, score: 4, is_exclusive: false },
     ])
   })
+
+  it('HU033 a new version keeps the hints and their approval, so they are not reviewed again', async () => {
+    const { toVersionPayload } = await import('../../../shared/utils/publish')
+    const payload = toVersionPayload(cloneTestVersion(tree()))
+
+    expect(payload.sections[0]!.questions[0]).toMatchObject({
+      conversational_hint: { es: 'Averigua SMOKE.', en: 'Find out SMOKE.' },
+      hint_status: 'approved',
+    })
+  })
 })
