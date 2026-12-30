@@ -9,7 +9,9 @@ const section = (id: string, code: string, position: number) =>
 const question = (id: string, sectionId: string, code: string, extra: Record<string, unknown> = {}) => ({
   id, test_id: TEST_ID, section_id: sectionId, code, prompt: { es: code }, type: 'true_false',
   config: { labels: { true: { es: 'Sí' }, false: { es: 'No' } } }, required: true, allows_decline: false, position: 1,
-  variable: null, direction: 'neutral', weight: null, source: null, conversational_hint: null, doc_ref: null,
+  variable: null, direction: 'neutral', weight: null, source: null, doc_ref: null,
+  // HU033: approved hints, so publishing only fails for what each test breaks.
+  conversational_hint: { es: `Averigua ${code}.`, en: `Find out ${code}.` }, hint_status: 'approved',
   clinical_note: null, depends_on: null, active: true, options: [], ...extra,
 })
 

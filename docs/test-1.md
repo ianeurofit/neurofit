@@ -24,40 +24,40 @@ Fuente: `EVALUACIÓN NEUROLÓGICA-NeurofitIA.md`. Este archivo es la **fuente ú
 
 ## Módulo 1 · Datos básicos y contexto (`DAT`)
 
-| ID | Ref | Pregunta | Tipo | Opciones / escala |
-|---|---|---|---|---|
-| DAT_001 | — | Edad | NUM | años |
-| DAT_002 | — | Sexo | OU | Femenino · Masculino · Otro · Prefiero no decir † |
-| DAT_003 | — | Nivel educativo | OU | Primaria · Secundaria · Técnica · Universitaria · Posgrado |
-| DAT_004 | — | Ocupación actual | OPEN | |
-| DAT_005 | — | Ocupación anterior | OPEN | |
-| DAT_006 | — | País / ciudad | OU | selección |
-| DAT_007 | — | Idioma principal | OU | selección |
-| DAT_008 | — | Dominio manual | OU | Diestro · Zurdo · Ambidiestro † |
-| DAT_009 | — | ¿Vives solo/a? | SN | |
-| DAT_010 | — | ¿Quién te acompaña? (si no vives solo/a) | OU | Familia · Pareja · Cuidador · Otro |
-| DAT_011 | — | ¿Quién está realizando la evaluación? | OU | La propia persona · Un familiar · Un cuidador |
-| DAT_012 | P1 | ¿Cuál es el motivo principal por el que quieres hacer esta evaluación? | OU | Quiero saber cómo está mi memoria · Noté cambios en mi memoria · Mi familia ha notado cambios · Tengo dificultad para concentrarme · Tengo dificultades para organizarme · Me preocupa el Alzheimer o la demencia · Tengo antecedentes familiares · Quiero conocer la salud de mi cerebro · Quiero prevenir el deterioro cognitivo · Otro |
-| DAT_013 | P2 | ¿Desde cuándo notaste estos cambios? | OU | Menos de 3 meses · 3–6 meses · 6–12 meses · 1–2 años · Más de 2 años · No he notado cambios |
-| DAT_014 | P3 | ¿Cómo han sido estos cambios? ⚑ | OU | Se han mantenido estables · Han mejorado · Han empeorado lentamente · **Han empeorado rápidamente (alerta)** · No estoy seguro/a |
+| ID | Ref | Pregunta | Tipo | Opciones / escala | Condición |
+|---|---|---|---|---|---|
+| DAT_001 | — | Edad | NUM | años | |
+| DAT_002 | — | Sexo | OU | Femenino · Masculino · Otro · Prefiero no decir † | |
+| DAT_003 | — | Nivel educativo | OU | Primaria · Secundaria · Técnica · Universitaria · Posgrado | |
+| DAT_004 | — | Ocupación actual | OPEN | | |
+| DAT_005 | — | Ocupación anterior | OPEN | | |
+| DAT_006 | — | País / ciudad | OU | Colombia · Estados Unidos · Argentina · Chile · Perú † | |
+| DAT_007 | — | Idioma principal | OU | Español · Inglés · Otro † | |
+| DAT_008 | — | Dominio manual | OU | Diestro · Zurdo · Ambidiestro † | |
+| DAT_009 | — | ¿Vives solo/a? | SN | | |
+| DAT_010 | — | ¿Quién te acompaña? (si no vives solo/a) | OU | Familia · Pareja · Cuidador · Otro | DAT_009 = No |
+| DAT_011 | — | ¿Quién está realizando la evaluación? | OU | La propia persona · Un familiar · Un cuidador | |
+| DAT_012 | P1 | ¿Cuál es el motivo principal por el que quieres hacer esta evaluación? | OU | Quiero saber cómo está mi memoria · Noté cambios en mi memoria · Mi familia ha notado cambios · Tengo dificultad para concentrarme · Tengo dificultades para organizarme · Me preocupa el Alzheimer o la demencia · Tengo antecedentes familiares · Quiero conocer la salud de mi cerebro · Quiero prevenir el deterioro cognitivo · Otro | |
+| DAT_013 | P2 | ¿Desde cuándo notaste estos cambios? | OU | Menos de 3 meses · 3–6 meses · 6–12 meses · 1–2 años · Más de 2 años · No he notado cambios | |
+| DAT_014 | P3 | ¿Cómo han sido estos cambios? ⚑ | OU | Se han mantenido estables · Han mejorado · Han empeorado lentamente · **Han empeorado rápidamente (alerta)** · No estoy seguro/a | DAT_013 ≠ No he notado cambios |
 
 Condicional: DAT_010 solo si DAT_009 = No; DAT_014 se omite si DAT_013 = "No he notado cambios".
 
 ## Módulo 2 · Antecedentes y factores de riesgo (`HIS`, `GEN`, `MED`, `SUB`)
 
-| ID | Ref | Pregunta | Tipo | Opciones / escala |
-|---|---|---|---|---|
-| HIS_001 | — | ¿Te han diagnosticado alguna de estas afecciones? | OM | Hipertensión · Diabetes · Colesterol alto · Enfermedad cardiovascular · Accidente cerebrovascular · Lesión cerebral traumática · Epilepsia · Enfermedad neurológica · Enfermedad tiroidea · Depresión · Ansiedad · Apnea del sueño ⚑ · Problemas de audición · Problemas de visión · Otro · **Ninguna** (excluyente) |
-| GEN_001 | P50 | ¿Algún familiar tuyo ha tenido Alzheimer, demencia u otra enfermedad neurodegenerativa? | SNN | Sí · No · No lo sé |
-| GEN_002 | P51 | ¿Qué parentesco tiene? ⚑ | OM | Madre · Padre · Hermano/a · Abuelo/a · Otro |
-| GEN_003 | P52 | ¿A qué edad aproximada comenzaron sus síntomas? | NUM | años |
-| MED_001 | P53 | ¿Tomas medicamentos de forma regular? | SN | |
-| MED_002 | — | ¿Cuáles? | OPEN (lista) | un medicamento por ítem; se cruza luego con base farmacológica (HU-39) |
-| SUB_001 | P75 | ¿Fumas actualmente? | SN | |
-| SUB_002 | P76 | ¿Has fumado alguna vez? | SN | |
-| SUB_003 | P77 | ¿Consumes bebidas alcohólicas? | SN | |
-| SUB_004 | P78 | ¿Con qué frecuencia? | OU | Diario · Varias veces por semana · Una vez por semana · Ocasionalmente · Casi nunca † |
-| SUB_005 | P79 | ¿Consumes actualmente alguna sustancia psicoactiva? | SN | |
+| ID | Ref | Pregunta | Tipo | Opciones / escala | Condición |
+|---|---|---|---|---|---|
+| HIS_001 | — | ¿Te han diagnosticado alguna de estas afecciones? | OM | Hipertensión · Diabetes · Colesterol alto · Enfermedad cardiovascular · Accidente cerebrovascular · Lesión cerebral traumática · Epilepsia · Enfermedad neurológica · Enfermedad tiroidea · Depresión · Ansiedad · Apnea del sueño ⚑ · Problemas de audición · Problemas de visión · Otro · **Ninguna** (excluyente) | |
+| GEN_001 | P50 | ¿Algún familiar tuyo ha tenido Alzheimer, demencia u otra enfermedad neurodegenerativa? | SNN | Sí · No · No lo sé | |
+| GEN_002 | P51 | ¿Qué parentesco tiene? ⚑ | OM | Madre · Padre · Hermano/a · Abuelo/a · Otro | GEN_001 = Sí |
+| GEN_003 | P52 | ¿A qué edad aproximada comenzaron sus síntomas? | NUM | años | GEN_001 = Sí |
+| MED_001 | P53 | ¿Tomas medicamentos de forma regular? | SN | | |
+| MED_002 | — | ¿Cuáles? | OPEN (lista) | un medicamento por ítem; se cruza luego con base farmacológica (HU-39) | MED_001 = Sí |
+| SUB_001 | P75 | ¿Fumas actualmente? | SN | | |
+| SUB_002 | P76 | ¿Has fumado alguna vez? | SN | | SUB_001 = No |
+| SUB_003 | P77 | ¿Consumes bebidas alcohólicas? | SN | | |
+| SUB_004 | P78 | ¿Con qué frecuencia? | OU | Diario · Varias veces por semana · Una vez por semana · Ocasionalmente · Casi nunca † | SUB_003 = Sí |
+| SUB_005 | P79 | ¿Consumes actualmente alguna sustancia psicoactiva? | SN | | |
 
 Condicional: GEN_002/003 si GEN_001 = Sí; MED_002 si MED_001 = Sí; SUB_002 si SUB_001 = No; SUB_004 si SUB_003 = Sí. Todas las de SUB admiten "Prefiero no responder". Dirección: GEN/HIS/SUB = riesgo.
 
@@ -75,7 +75,7 @@ Condicional: GEN_002/003 si GEN_001 = Sí; MED_002 si MED_001 = Sí; SUB_002 si 
 | MEM_008 | P11 | ¿Has empezado a usar notas o alarmas del teléfono para recordar cosas que antes recordabas sin ayuda? ⚑ | F5 |
 | MEM_009 | P12 | ¿Cuentas la misma historia o haces la misma pregunta varias veces? ⚑ | F5 |
 | MEM_010 | P13 | ¿Las personas que te rodean han notado cambios en tu memoria? ⚑ | F5 |
-| MEM_011 | P14 | En comparación con hace cinco años, ¿cómo valoras tu memoria actualmente? | OU: Mucho mejor 0 · Un poco mejor 1 · Igual 2 · Un poco peor 3 · Mucho peor 4 |
+| MEM_011 | P14 | En comparación con hace cinco años, ¿cómo valoras tu memoria actualmente? | CMP5 |
 
 MEM_011 se conserva para el seguimiento longitudinal (HU-26).
 
@@ -127,21 +127,21 @@ MEM_011 se conserva para el seguimiento longitudinal (HU-26).
 
 ## Módulo 8 · Actividades de la vida diaria (`FUNC`) — peso alto (fundamental)
 
-| ID | Ref | Actividad / pregunta | Tipo |
-|---|---|---|---|
-| FUNC_001 | P41 | Administrar tus medicamentos | IND |
-| FUNC_002 | P42 | Gestionar tu dinero | IND |
-| FUNC_003 | P42 | Pagar facturas | IND |
-| FUNC_004 | P43 | Realizar compras | IND |
-| FUNC_005 | P44 | Preparar la comida | IND |
-| FUNC_006 | P45 | Usar el teléfono | IND |
-| FUNC_007 | P46 | Organizar tus citas | IND |
-| FUNC_008 | — | Usar el transporte | IND |
-| FUNC_009 | P47 | Moverte por lugares concurridos | IND |
-| FUNC_010 | — | Realizar actividades laborales | IND |
-| FUNC_011 | P48 | ¿Alguna de estas dificultades es nueva y se ha producido durante el último año? | SN |
-| FUNC_012 | P49 | ¿Con qué actividad te gustaría recibir ayuda? | OPEN |
-| FUNC_013 | — | ¿Desde cuándo necesitas ayuda y qué actividades han cambiado? | OPEN *(opc.)* |
+| ID | Ref | Actividad / pregunta | Tipo | Condición |
+|---|---|---|---|---|
+| FUNC_001 | P41 | Administrar tus medicamentos | IND | |
+| FUNC_002 | P42 | Gestionar tu dinero | IND | |
+| FUNC_003 | P42 | Pagar facturas | IND | |
+| FUNC_004 | P43 | Realizar compras | IND | |
+| FUNC_005 | P44 | Preparar la comida | IND | |
+| FUNC_006 | P45 | Usar el teléfono | IND | |
+| FUNC_007 | P46 | Organizar tus citas | IND | |
+| FUNC_008 | — | Usar el transporte | IND | |
+| FUNC_009 | P47 | Moverte por lugares concurridos | IND | |
+| FUNC_010 | — | Realizar actividades laborales | IND | |
+| FUNC_011 | P48 | ¿Alguna de estas dificultades es nueva y se ha producido durante el último año? | SN | alguna de FUNC_001–FUNC_010 = Necesita ayuda |
+| FUNC_012 | P49 | ¿Con qué actividad te gustaría recibir ayuda? | OPEN | FUNC_011 = Sí |
+| FUNC_013 | — | ¿Desde cuándo necesitas ayuda y qué actividades han cambiado? | OPEN *(opc.)* | alguna de FUNC_001–FUNC_010 = Necesita ayuda |
 
 Condicional: FUNC_011 y FUNC_013 si alguna FUNC_001–010 = "Necesita ayuda"; FUNC_012 si FUNC_011 = Sí.
 
@@ -179,14 +179,14 @@ El algoritmo separa **cantidad** (SLP_001) de **calidad** (SLP_002–005).
 
 ## Módulo 11 · Actividad física (`PHY`)
 
-| ID | Ref | Pregunta | Tipo | Opciones |
-|---|---|---|---|---|
-| PHY_001 | P61 | ¿Cuántos días a la semana realizas actividad física? | NUM (0–7) | |
-| PHY_002 | P62 | ¿Cuánto tiempo le dedicas cada vez? | NUM (minutos) | |
-| PHY_003 | P63 | ¿Qué tipo de actividad realizas? | OM | Caminar · Correr · Bicicleta · Nadar · Entrenamiento de fuerza · Deporte · Yoga/Pilates · Otro · **Ninguna** (excluyente) |
-| PHY_004 | — | ¿Practicas entrenamiento de fuerza? | SN | |
-| PHY_005 | P64 | ¿Cuántas horas pasas sentado/a al día? | NUM (horas) | |
-| PHY_006 | — | ¿Has reducido tu actividad física últimamente? | SN | |
+| ID | Ref | Pregunta | Tipo | Opciones | Dirección |
+|---|---|---|---|---|---|
+| PHY_001 | P61 | ¿Cuántos días a la semana realizas actividad física? | NUM (0–7) | | protector |
+| PHY_002 | P62 | ¿Cuánto tiempo le dedicas cada vez? | NUM (minutos) | | protector |
+| PHY_003 | P63 | ¿Qué tipo de actividad realizas? | OM | Caminar · Correr · Bicicleta · Nadar · Entrenamiento de fuerza · Deporte · Yoga/Pilates · Otro · **Ninguna** (excluyente) | protector |
+| PHY_004 | — | ¿Practicas entrenamiento de fuerza? | SN | | protector |
+| PHY_005 | P64 | ¿Cuántas horas pasas sentado/a al día? | NUM (horas) | | riesgo |
+| PHY_006 | — | ¿Has reducido tu actividad física últimamente? | SN | | riesgo |
 
 Dirección: PHY_001–004 = protector; PHY_005–006 = riesgo.
 
@@ -219,19 +219,19 @@ Frecuencia de consumo (escala **FC** †): Nunca · 1–2 días/semana · 3–5 
 
 Dirección: protector (mayor frecuencia = mejor), salvo SOC_004 (riesgo).
 
-| ID | Ref | Pregunta | Tipo |
-|---|---|---|---|
-| COG_001 | P65 | ¿Sueles leer? | F5 |
-| COG_002 | P66 | ¿Aprendes cosas nuevas? | F5 |
-| COG_003 | P67 | ¿Realizas juegos o actividades cognitivas? | F5 |
-| COG_004 | P68 | ¿Realizas actividades artísticas? | F5 |
-| COG_005 | P69 | ¿Usas con regularidad un computador, un teléfono móvil u otra tecnología? | F5 |
-| COG_006 | P70 | ¿Participas en cursos, grupos o actividades de aprendizaje? | F5 |
-| SOC_001 | P71 | ¿Con qué frecuencia compartes con familiares o amigos? | OU: A diario · Varias veces por semana · Una vez por semana · Algunas veces al mes ⚑ · Casi nunca |
-| SOC_002 | P72 | ¿Participas en grupos o actividades comunitarias? | F5 |
-| SOC_003 | P73 | ¿Te sientes acompañado/a por otras personas? | F5 |
-| SOC_004 | P74 | ¿Has reducido tus actividades sociales durante el último año? | SN |
-| GLO_001 | P80 | ¿Qué cambio cognitivo te preocupa más últimamente? *(pregunta de cierre)* | OPEN |
+| ID | Ref | Pregunta | Tipo | Dirección |
+|---|---|---|---|---|
+| COG_001 | P65 | ¿Sueles leer? | F5 | protector |
+| COG_002 | P66 | ¿Aprendes cosas nuevas? | F5 | protector |
+| COG_003 | P67 | ¿Realizas juegos o actividades cognitivas? | F5 | protector |
+| COG_004 | P68 | ¿Realizas actividades artísticas? | F5 | protector |
+| COG_005 | P69 | ¿Usas con regularidad un computador, un teléfono móvil u otra tecnología? | F5 | protector |
+| COG_006 | P70 | ¿Participas en cursos, grupos o actividades de aprendizaje? | F5 | protector |
+| SOC_001 | P71 | ¿Con qué frecuencia compartes con familiares o amigos? | OU: A diario · Varias veces por semana · Una vez por semana · Algunas veces al mes ⚑ · Casi nunca | protector |
+| SOC_002 | P72 | ¿Participas en grupos o actividades comunitarias? | F5 | protector |
+| SOC_003 | P73 | ¿Te sientes acompañado/a por otras personas? | F5 | protector |
+| SOC_004 | P74 | ¿Has reducido tus actividades sociales durante el último año? | SN | riesgo |
+| GLO_001 | P80 | ¿Qué cambio cognitivo te preocupa más últimamente? *(pregunta de cierre)* | OPEN | neutral |
 
 GLO_001 se formula al final; es la materia prima del análisis de lenguaje natural (clasifica el ámbito potencialmente afectado, sin diagnosticar).
 

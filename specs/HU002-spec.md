@@ -2,7 +2,7 @@
 
 > **Prioridad:** P0 · **Sprint:** 2 · **Épica 1 — Acceso, roles y consentimiento**  
 > **Dependencias:** [HU001](HU001-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Implementada
 
 ## 1. Historia
 
@@ -35,23 +35,36 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 
 ## 4. Diseño técnico
 
-**Datos.** `<ts>_create_consents.sql`: `consent_versions (version pk, body jsonb, published_at)` y `consents (id, patient_id, version, accepted_at)`; RLS: el paciente lee y crea solo los suyos; `superuser` lee todo.
+**Datos.** `20261124100000_create_consents.sql` (creada en TK-S2-01): `consent_versions (version pk, body jsonb, published_at)` y `consents (id, patient_id, version, accepted_at)`; RLS: el paciente lee y crea solo los suyos; `superuser` lee todo.
+
+- Seed `20261124120000_seed_consent_v1.sql`: versión `1.0.0` con las cuatro secciones en `es`/`en` (redacción inicial; el texto legal definitivo sigue abierto, ver §6).
+- `consents` es inmutable (sin políticas de update/delete), `unique (patient_id, version)` y `accepted_at` lo fija la BD. El evaluador no lee consentimientos.
+- La versión vigente es la última con `published_at <= now()` (`currentConsentVersion`).
 
 **Lógica.**
 
 ```ts
 // shared/utils/consent.ts
 export function hasValidConsent(consents: { version: string }[], currentVersion: string): boolean
-export function validateConsentBody(body: Record<string, LocalizedText>): ValidationResult
+export function validateConsentBody(body: unknown): { ok: true } | { ok: false, errors: { section, code: 'missing_section' | 'missing_translation' }[] }
+export function currentConsentVersion(versions, now?): ConsentVersion | null
+export function consentRequestError(body, currentVersion): 'no_consent_version' | 'not_current_version' | 'invalid_assessment' | null
+// shared/utils/assessment.ts (HU007 + HU002 RF-05)
+export function startAssessment(test, input, { consents, currentVersion }): { ok: true, assessment } | { ok: false, code: 'test_unavailable' | 'consent_required' }
 // shared/utils/i18n.ts
 export function localize(text: LocalizedText, locale: Locale): string
 // app/composables/useConsent.ts
 export function useConsent(): { current, accepted, accept(assessmentId?: string), reject() }
 ```
 
-**API.** `GET /api/consents/current` · `POST /api/consents` · `GET /api/consents/me`
+**API.** Errores con `data.code`.
 
-**Interfaz.** `components/assessment/ConsentGate.vue` (modal bloqueante antes de iniciar); historial en el perfil del paciente.
+- `GET /api/consents/current` (cualquier rol): `{ version, body, published_at }`; 404 `no_consent_version`; 422 `invalid_consent_body` si el texto vigente está incompleto.
+- `POST /api/consents` (solo paciente) `{ version, assessmentId? }` → 201 `{ id, version, accepted_at }`; aceptar de nuevo devuelve la misma fila; 422 `not_current_version` / `invalid_assessment` / `no_consent_version`; 404 `assessment_not_found` si la evaluación no es suya o ya no puede cambiar.
+- `GET /api/consents/me` (solo paciente): `{ consents: [{ id, version, accepted_at, body }] }`, la más reciente primero.
+- El 409 `consent_required` de `POST /api/assessments` (RF-02) lo devuelve el endpoint de HU011 con `startAssessment`.
+
+**Interfaz.** `components/assessment/ConsentGate.vue` (modal no descartable: cargando, sin versión publicada, error con reintentar, texto por secciones, casilla «He leído…» antes de Aceptar, Rechazar); `ConsentText.vue`; `ConsentPanel.vue` en `/dashboard/usuario` con el estado, el botón para leer y aceptar, y el historial con el texto de cada versión aceptada. HU011 abrirá el `ConsentGate` al iniciar una evaluación.
 
 **i18n.** `consent.*`
 

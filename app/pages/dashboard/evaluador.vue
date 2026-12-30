@@ -30,6 +30,8 @@ const filtered = computed(() => {
     || (u.full_name ?? '').toLowerCase().includes(term))
 })
 
+const { alerts, pending: alertsPending, hasError: alertsError, refresh: refreshAlerts } = useEvaluatorAlerts()
+
 const activeCount = computed(() => (users.value ?? []).filter(u => u.is_active).length)
 
 function formatDate(value: string) {
@@ -71,6 +73,35 @@ function formatDate(value: string) {
         :value="t('roles.evaluator.label')"
         icon="i-lucide-clipboard-check"
       />
+    </section>
+
+    <section
+      aria-labelledby="evaluator-alerts-title"
+      class="rounded-2xl border border-neutral-200 bg-white dark:border-white/10 dark:bg-ink-900"
+    >
+      <div class="border-b border-neutral-200 px-4 py-4 sm:px-6 dark:border-white/10">
+        <h3
+          id="evaluator-alerts-title"
+          class="font-bold"
+        >
+          {{ t('alerts.title') }}
+          <span
+            v-if="!alertsPending && !alertsError"
+            class="ml-1 text-sm font-medium text-neutral-500"
+          >({{ alerts.length }})</span>
+        </h3>
+        <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-300">
+          {{ t('alerts.intro') }}
+        </p>
+      </div>
+      <div class="px-4 py-4 sm:px-6">
+        <ResultsFindingsList
+          :alerts="alerts"
+          :pending="alertsPending"
+          :error="alertsError"
+          @retry="refreshAlerts()"
+        />
+      </div>
     </section>
 
     <section class="rounded-2xl border border-neutral-200 bg-white dark:border-white/10 dark:bg-ink-900">

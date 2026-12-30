@@ -2,7 +2,7 @@
 
 > **Prioridad:** P0 · **Sprint:** 2 · **Épica 4 — Persistencia en Supabase**  
 > **Dependencias:** [HU001](HU001-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Implementada
 
 ## 1. Historia
 
@@ -33,7 +33,12 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 
 ## 4. Diseño técnico
 
-**Datos.** `<ts>_create_answers.sql`: enums `answer_source`, `answer_state`; tablas `answers` y `answer_history` (trigger `before update`); RLS por `private.can_access_assessment`.
+**Datos.** `20261124130000_create_answers.sql`: enums `answer_source`, `answer_state`; tablas `answers` y `answer_history` (trigger `before update`); RLS por `private.can_access_assessment`.
+
+- `answers.value` es `{ "v": … }` (specs §5) o `null`; `state = 'answered'` exige valor; `confidence` entre 0 y 1; `answered_by` por defecto `auth.uid()`; único `(assessment_id, question_id)`.
+- Trigger `private.guard_answer`: la pregunta debe ser del test de la evaluación; una respuesta no cambia de evaluación ni de pregunta; cada `update` copia la versión anterior en `answer_history`.
+- Escritura: `private.can_write_assessment` (dueño o evaluador asignado, evaluación no `completed`). `answer_history` solo se lee; la escribe el trigger.
+- Tipos: `pnpm db:types` genera `app/types/database.types.ts` con la CLI de Supabase desde la BD local (archivo excluido de ESLint por ser generado).
 
 **Lógica.**
 
@@ -42,7 +47,12 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 export function computeScore(q: Question, value: AnswerValue | null): number | null
 // server/utils/answers.ts
 export function buildAnswerRow(q: Question, value: AnswerValue | null, ctx: AnswerContext): AnswerInsert
+// shared/utils/privacy.ts (lo usa HU025)
+export function anonymizeAnswers(rows): rows  // evidence, texto libre y answered_by en null
 ```
+
+- `computeScore` da `null` también a `true_false` y a las opciones sin puntaje; una respuesta `declined` o `not_applicable` se guarda sin valor ni puntaje.
+- **Nota para HU025:** una respuesta de texto anonimizada queda sin valor; la restricción `answers_answered_has_value` exige que deje de estar `answered` (o borrarla) al aplicarla en la BD.
 
 **API.** Usada por los endpoints de HU011, HU012 y HU016.
 

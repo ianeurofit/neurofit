@@ -22,4 +22,11 @@ describe('detectCycle', () => {
     expect(detectCycle([{ code: 'A', dependsOn: on('GHOST') }])).toBeNull()
     expect(detectCycle([{ code: 'A', dependsOn: on('A') }])).toEqual(['A'])
   })
+
+  it('HU032 follows every code of a condition over several questions', () => {
+    const anyOf = (...codes: string[]) => ({ questionCode: codes[0]!, questionCodes: codes, op: 'any_eq' as const, value: 'x' })
+    expect(detectCycle([{ code: 'A', dependsOn: anyOf('B', 'C') }, { code: 'B', dependsOn: null }, { code: 'C', dependsOn: on('A') }]))
+      .toEqual(['A', 'C'])
+    expect(detectCycle([{ code: 'A', dependsOn: anyOf('B', 'C') }, { code: 'B', dependsOn: null }, { code: 'C', dependsOn: null }])).toBeNull()
+  })
 })

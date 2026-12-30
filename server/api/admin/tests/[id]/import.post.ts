@@ -42,6 +42,7 @@ export default defineEventHandler(async (event) => {
       id: question.id!, code: question.code, sectionCode: section.code, position: question.position,
       docRef: question.doc_ref, prompt: question.prompt.es, type: question.type, config: question.config,
       options: question.options, required: question.required, direction: question.direction, isDraftContent: question.is_draft_content,
+      dependsOn: question.depends_on,
     }))),
   }
 

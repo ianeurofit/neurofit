@@ -1,6 +1,8 @@
-import type { QuestionDetail, TestTree, TreeQuestion } from '../types/assessment'
-import { conditionErrors } from './conditions'
+import type { QuestionDetail, TestTree, TreeQuestion, TreeSection } from '../types/assessment'
+import { conditionErrors, conditionSources } from './conditions'
+import { validateHint } from './hints'
 import { normalizeQuestionInput, questionToBody, toConditionTarget, validateQuestionInput } from './questions'
+import { TEST_1_CODE, TEST_1_SECTIONS } from './test1'
 
 // HU007: what must hold before a test is published, and how a new version is copied.
 
@@ -13,6 +15,11 @@ export interface PublishError {
   field?: string
   code: PublishErrorCode
 }
+
+/** HU034 RF-04: what a superuser should know, but does not block publishing. */
+export interface PublishWarning { sectionCode: string, code: 'draft_content', count: number }
+
+export interface PublishReport { errors: PublishError[], warnings: PublishWarning[] }
 
 function asDetail(question: TreeQuestion): QuestionDetail {
   return { ...question, id: question.id ?? '', test_id: question.test_id ?? '', section_id: question.section_id ?? '' }
@@ -47,10 +54,16 @@ export function validateForPublish(test: TestTree): PublishError[] {
         ...conditionErrors(question.code, question.depends_on, targets),
       ]
 
-      const dependency = question.depends_on && all.find(item => item.code === question.depends_on!.questionCode)
-      if (!found.length && dependency && !dependency.active) {
+      const dependencies = question.depends_on
+        ? conditionSources(question.depends_on).map(code => all.find(item => item.code === code))
+        : []
+      if (!found.length && dependencies.some(dependency => dependency && !dependency.active)) {
         found.push({ field: 'dependsOn.questionCode', code: 'inactive_dependency' })
       }
+
+      // HU033 RF-04: the hint must be approved, and still complete.
+      if (question.hint_status !== 'approved') found.push({ field: 'conversationalHint', code: 'hint_not_approved' })
+      else found.push(...validateHint(question))
 
       errors.push(...found.map(error => ({ ...where, field: error.field, code: error.code })))
     }
@@ -116,4 +129,70 @@ export function assembleTestTree({ test, sections, questions }: TreeRows): TestT
       questions: byPosition(questions.filter(question => question.section_id === section.id)),
     })),
   }
+}
+
+// --- HU034: the Test 1 ----------------------------------------------------------------------
+
+const isDraftQuestion = (section: TreeSection, question: TreeQuestion) => section.is_draft_content || question.is_draft_content
+
+/**
+ * RF-04 / CA-04: draft items (Module 9) are published with a warning per section, and never
+ * with a weight: they must not count in the index.
+ */
+function draftContent(test: TestTree): PublishReport {
+  const errors: PublishError[] = []
+  const warnings: PublishWarning[] = []
+
+  for (const section of byPosition(test.sections)) {
+    const drafts = byPosition(section.questions).filter(question => question.active && isDraftQuestion(section, question))
+    if (!drafts.length) continue
+
+    warnings.push({ sectionCode: section.code, code: 'draft_content', count: drafts.length })
+    for (const question of drafts.filter(item => item.weight !== null)) {
+      errors.push({ sectionCode: section.code, questionCode: question.code, field: 'weight', code: 'draft_weighted' })
+    }
+  }
+  return { errors, warnings }
+}
+
+/** RF-01: the 13 sections with the expected codes, and codes used only once in the test. */
+function test1Structure(test: TestTree): PublishError[] {
+  const present = new Set(test.sections.map(section => section.code))
+  const expected = new Set<string>(TEST_1_SECTIONS)
+  const errors: PublishError[] = [
+    ...TEST_1_SECTIONS.filter(code => !present.has(code)).map(code => ({ sectionCode: code, code: 'missing_section' })),
+    ...byPosition(test.sections).filter(section => !expected.has(section.code)).map(section => ({ sectionCode: section.code, code: 'unexpected_section' })),
+  ]
+
+  const seen = new Set<string>()
+  for (const section of byPosition(test.sections)) {
+    for (const question of byPosition(section.questions)) {
+      if (seen.has(question.code)) errors.push({ sectionCode: section.code, questionCode: question.code, code: 'duplicate_code' })
+      seen.add(question.code)
+    }
+  }
+  return errors
+}
+
+/**
+ * RF-01: the checks of HU007 (types, options, conditions that point to existing codes, approved
+ * hints) plus those of the Test 1: its 13 sections and unique codes. Draft items only warn.
+ */
+export function validateTest1(test: TestTree): PublishReport {
+  const drafts = draftContent(test)
+  return { errors: [...test1Structure(test), ...validateForPublish(test), ...drafts.errors], warnings: drafts.warnings }
+}
+
+/** What the publish endpoint and the screen check: the Test 1 has its own rules (HU034). */
+export function publishReport(test: TestTree): PublishReport {
+  if (test.code === TEST_1_CODE) return validateTest1(test)
+  const drafts = draftContent(test)
+  return { errors: [...validateForPublish(test), ...drafts.errors], warnings: drafts.warnings }
+}
+
+/** RF-02: the errors by section code, in the order they appear; errors of the whole test under ''. */
+export function groupErrors(errors: PublishError[]): Record<string, PublishError[]> {
+  const groups: Record<string, PublishError[]> = {}
+  for (const error of errors) (groups[error.sectionCode ?? ''] ??= []).push(error)
+  return groups
 }

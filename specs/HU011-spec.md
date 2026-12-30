@@ -2,7 +2,7 @@
 
 > **Prioridad:** P0 · **Sprint:** 2 · **Épica 3 — Respuesta mediante formularios**  
 > **Dependencias:** [HU002](HU002-spec.md), [HU007](HU007-spec.md), [HU013](HU013-spec.md), [HU014](HU014-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Implementada
 
 ## 1. Historia
 
@@ -38,7 +38,7 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 
 ## 4. Diseño técnico
 
-**Datos.** `<ts>_create_assessments.sql`: enums `assessment_status`, `assessment_mode`; tabla `assessments` (§7.3) con RLS.
+**Datos.** `20261124110000_create_assessments.sql` (creada en TK-S2-02/03, con `private.can_access_assessment`; `is_baseline` llega con HU026): enums `assessment_status`, `assessment_mode`; tabla `assessments` (§7.3) con RLS.
 
 **Lógica.**
 
@@ -49,11 +49,27 @@ export function canFinish(q: Question[], answers: Answer[]): { ok: true } | { ok
 export function sectionProgress(sections: Section[], current: number): { current: number, total: number, percent: number }
 // app/composables/useAssessment.ts
 export function useAssessment(assessmentId: string): AssessmentEngine
+// shared/utils/assessment.ts
+export function completeAssessment(assessment, questions, answers, now?): { ok: true, update, notApplicable } | { ok: false, code, pending }
+export function toFormQuestion(row): FormQuestion   // sin score, weight, clinical_note ni pista
+export function toFormAnswer(row, codeById): Answer | null
+// server/utils/assessments.ts
+export function createAssessment(deps, { testId, userId, role, patientId? }): { id, created }
+export function loadAssessmentView({ user, admin }, id): AssessmentView | null
 ```
 
-**API.** `POST /api/assessments` · `GET /api/assessments/:id` · `PUT /api/assessments/:id/answers/:questionCode` · `POST /api/assessments/:id/complete`
+- `useAssessment`: pasos = secciones con preguntas visibles; guardado por pregunta con 400 ms de retraso (`saveStatus`: `idle` → `saving` → `saved`/`error`); valida con `validateAnswer` antes de enviar; retoma en la sección de `firstPending` (o en la última si no queda nada); `goTo`, `next`, `previous` y `jumpTo` no hacen nada si está `completed`; `finish` envía lo pendiente y lista lo que falta.
+- La evaluación se crea `in_progress` (ya tiene consentimiento) y `POST /api/assessments` devuelve la abierta si existe (CA-04).
+- El cuestionario se lee con `service_role` **después** de que RLS deje ver la evaluación: así una evaluación sigue abriéndose aunque su versión del test pase a archivada (HU007); `questions_public` solo muestra tests publicados.
 
-**Interfaz.** `pages/dashboard/evaluacion/[id].vue`, `components/assessment/{SectionStep,QuestionField,ProgressBar,FinishScreen}.vue`.
+**API.** Errores con `data.code`.
+
+- `POST /api/assessments` `{ testId, patientId? }` (paciente o evaluador): 201 `{ id, created: true }` o 200 con la abierta; 409 `consent_required`; 422 `test_unavailable` / `patient_required`; 403 `patient_not_assigned`.
+- `GET /api/assessments/:id` (dueño, evaluador asignado o superusuario): `AssessmentView` (`assessment`, `test`, `sections`, `questions`, `answers`); 404 si RLS no la deja ver.
+- `PUT /api/assessments/:id/answers/:questionCode`: de HU013.
+- `POST /api/assessments/:id/complete` (dueño o evaluador asignado): `{ id, status: 'completed', completedAt }`; 422 `pending_questions` con `pending`; 409 `assessment_closed`; marca `not_applicable` las respuestas ocultas.
+
+**Interfaz.** `pages/dashboard/evaluacion/[id].vue` (ruta para `user` y `evaluator`), `components/assessment/{SectionStep,QuestionField,ProgressBar,FinishScreen}.vue` y `StartAssessment.vue` en `/dashboard/usuario` (abre el consentimiento si falta y luego el formulario; usa `TEST_1` publicado o el primer test publicado).
 
 **i18n.** `assessment.form.*`
 

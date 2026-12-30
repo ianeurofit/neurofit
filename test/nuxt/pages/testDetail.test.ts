@@ -63,7 +63,9 @@ describe('dashboard/tests/[id] · publish (HU007)', () => {
   const question = (sectionId: string, code: string) => ({
     id: `id-${code}`, test_id: TEST_ID, section_id: sectionId, code, prompt: { es: code }, type: 'open_text', config: { maxLength: 100 },
     required: true, allows_decline: false, position: 1, variable: null, direction: 'neutral', weight: null, source: null,
-    conversational_hint: null, doc_ref: null, clinical_note: null, depends_on: null, active: true, options: [],
+    // HU033: an approved hint, so only what each test breaks blocks publishing.
+    conversational_hint: { es: `Averigua ${code}.`, en: `Find out ${code}.` }, hint_status: 'approved',
+    doc_ref: null, clinical_note: null, depends_on: null, active: true, options: [],
   })
   let published: number
 
@@ -131,5 +133,71 @@ describe('dashboard/tests/[id] · import (HU008)', () => {
     const published = await mountSuspended(TestDetailPage)
     await vi.waitFor(() => expect(published.find('[data-test="new-version"]').exists()).toBe(true))
     expect(published.find('[data-test="import-open"]').exists()).toBe(false)
+  })
+})
+
+describe('dashboard/tests/[id] · Test 1 publish checks (HU034)', () => {
+  const question = (sectionId: string, code: string, extra: Record<string, unknown> = {}) => ({
+    id: `id-${code}`, test_id: TEST_ID, section_id: sectionId, code, prompt: { es: code }, type: 'open_text', config: { maxLength: 100 },
+    required: true, allows_decline: false, position: 1, variable: null, direction: 'neutral', weight: null, source: null,
+    conversational_hint: { es: `Averigua ${code}.`, en: `Find out ${code}.` }, hint_status: 'approved',
+    doc_ref: null, clinical_note: null, depends_on: null, active: true, options: [], is_draft_content: false, ...extra,
+  })
+  const section = (id: string, code: string, position: number) => ({ id, test_id: TEST_ID, code, title: { es: code }, domain: code.toLowerCase(), position, question_count: 1 })
+  let published: number
+
+  function setup(code: string, sections: unknown[], questions: unknown[]) {
+    clearNuxtData()
+    published = 0
+    registerEndpoint(`/api/admin/tests/${TEST_ID}`, () => ({ id: TEST_ID, code, title: { es: 'Test' }, description: null, status: 'draft', version: 1, created_at: '', sections }))
+    registerEndpoint(`/api/admin/tests/${TEST_ID}/questions`, () => questions)
+    registerEndpoint(`/api/admin/tests/${TEST_ID}/publish`, { method: 'POST', handler: () => (published++, { id: TEST_ID, status: 'published', warnings: [] }) })
+  }
+
+  it('HU034 CA-02 a TEST_1 without its 13 modules lists the missing ones by module and does not publish', async () => {
+    setup('TEST_1', [section('s1', 'DAT', 1)], [question('s1', 'DAT_001', { depends_on: { questionCode: 'XXX_999', op: 'eq', value: 'x' } })])
+    const wrapper = await mountSuspended(TestDetailPage)
+    await vi.waitFor(() => expect(wrapper.find('[data-test="publish"]').exists()).toBe(true))
+
+    await wrapper.find('[data-test="publish"]').trigger('click')
+
+    await vi.waitFor(() => expect(wrapper.find('[data-test="publish-errors"]').exists()).toBe(true))
+    const panel = wrapper.find('[data-test="publish-errors"]')
+    expect(panel.text()).toContain('Falta el módulo NUT')
+    expect(panel.text()).toContain('DAT_001')
+    expect(wrapper.findAll('[data-test="publish-error-group"]').map(group => group.text().split(' ')[0])).toContain('NUT')
+    expect(panel.text()).not.toMatch(/tests\.publish\.|errors\./)
+    expect(published).toBe(0)
+  })
+
+  it('HU034 CA-04 draft items show a warning to the superuser and still let the test be published', async () => {
+    setup('T_ONE', [section('s1', 'MOD_A', 1), section('s2', 'EMO', 2)], [
+      question('s1', 'MOD_001'),
+      // EMO is a sensitive topic (HU033): its hints are marked as such.
+      question('s2', 'EMO_001', { is_draft_content: true, conversational_hint: { es: 'Averigua.', en: 'Find out.', sensitive: true } }),
+      question('s2', 'EMO_002', { is_draft_content: true, position: 2, conversational_hint: { es: 'Averigua.', en: 'Find out.', sensitive: true } }),
+    ])
+    const wrapper = await mountSuspended(TestDetailPage)
+
+    await vi.waitFor(() => expect(wrapper.find('[data-test="publish-warnings"]').exists()).toBe(true))
+    const warnings = wrapper.find('[data-test="publish-warnings"]')
+    expect(warnings.text()).toContain('EMO')
+    expect(warnings.text()).toContain('2 preguntas en borrador')
+    expect(warnings.text()).not.toMatch(/tests\.publish\./)
+
+    await wrapper.find('[data-test="publish"]').trigger('click')
+    await vi.waitFor(() => expect(document.querySelector('[data-test="confirm-publish"]')).not.toBeNull())
+    ;(document.querySelector('[data-test="confirm-publish"]') as HTMLButtonElement).click()
+    await vi.waitFor(() => expect(published).toBe(1))
+  })
+
+  it('HU034 a test without draft items shows no warning', async () => {
+    setup('T_ONE', [section('s1', 'MOD_A', 1)], [question('s1', 'MOD_001')])
+    const wrapper = await mountSuspended(TestDetailPage)
+
+    // Wait for this test's data: the page of the previous test may still be refreshing.
+    await vi.waitFor(() => expect(wrapper.findAll('[data-test="section"]').map(item => item.text()).join(' ')).not.toContain('EMO'))
+    await vi.waitFor(() => expect(wrapper.find('[data-test="publish"]').exists()).toBe(true))
+    expect(wrapper.find('[data-test="publish-warnings"]').exists()).toBe(false)
   })
 })

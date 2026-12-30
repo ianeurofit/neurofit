@@ -1,7 +1,7 @@
 -- HU007: publish, version and archive a test. Publishing v2 archives v1 in the same transaction.
 begin;
 
-select plan(17);
+select plan(22);
 
 insert into auth.users (id, email) values
   ('d0000000-0000-0000-0000-0000000000d0', 'admin@test.local'),
@@ -116,6 +116,51 @@ select set_config('request.jwt.claims', '{"sub":"a0000000-0000-0000-0000-0000000
 select throws_ok(
   $$select public.create_test_version('{"code":"EVAL_COPY","title":{"es":"Copia"},"version":2,"sections":[]}'::jsonb)$$,
   '42501', null, 'an evaluator cannot create a version'
+);
+
+-- T-HU034-05: TEST_1 v1, checked by validateTest1 on the server, is published with publish_test,
+-- recorded in audit_log and visible to evaluators and patients. A local seed of TEST_1 is set
+-- aside first (the transaction rolls it back).
+reset role;
+delete from public.tests where code = 'TEST_1';
+insert into auth.users (id, email) values ('c0000000-0000-0000-0000-00000000000c', 'patient34@test.local');
+update public.profiles set role = 'user' where id = 'c0000000-0000-0000-0000-00000000000c';
+insert into public.tests (id, code, title, created_by) values
+  ('53000000-0000-0000-0000-000000000001', 'TEST_1', '{"es":"Evaluación inicial de salud cognitiva","en":"Initial cognitive health assessment"}', 'd0000000-0000-0000-0000-0000000000d0');
+insert into public.test_sections (id, test_id, code, title, domain, position) values
+  ('54000000-0000-0000-0000-000000000001', '53000000-0000-0000-0000-000000000001', 'DAT', '{"es":"Datos"}', 'dat', 1),
+  ('54000000-0000-0000-0000-000000000009', '53000000-0000-0000-0000-000000000001', 'EMO', '{"es":"Estado emocional"}', 'emo', 9);
+insert into public.questions (test_id, section_id, code, prompt, type, config, position, is_draft_content, conversational_hint, hint_status) values
+  ('53000000-0000-0000-0000-000000000001', '54000000-0000-0000-0000-000000000001', 'DAT_009', '{"es":"¿Trabajas?"}', 'true_false', '{}', 1, false, '{"es":"a","en":"b"}', 'approved'),
+  ('53000000-0000-0000-0000-000000000001', '54000000-0000-0000-0000-000000000009', 'EMO_001', '{"es":"¿Ánimo?"}', 'true_false', '{}', 1, true, '{"es":"a","en":"b"}', 'approved');
+
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"d0000000-0000-0000-0000-0000000000d0","role":"authenticated"}', true);
+select lives_ok($$select public.publish_test('53000000-0000-0000-0000-000000000001')$$, 'a superuser publishes TEST_1 v1');
+select results_eq(
+  $$select version, status::text from public.tests where code = 'TEST_1'$$,
+  $$values (1, 'published'::text)$$,
+  'T-HU034-05 TEST_1 v1 is published'
+);
+select results_eq(
+  $$select actor_id, diff -> 'status' ->> 'old', diff -> 'status' ->> 'new' from public.audit_log
+    where entity = 'tests' and entity_id = '53000000-0000-0000-0000-000000000001' and action = 'update'$$,
+  $$values ('d0000000-0000-0000-0000-0000000000d0'::uuid, 'draft'::text, 'published'::text)$$,
+  'T-HU034-05 the publication of TEST_1 is in audit_log with its actor'
+);
+
+-- CA-03: visible for evaluators and patients, draft items included (they carry no weight).
+select set_config('request.jwt.claims', '{"sub":"a0000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
+select results_eq(
+  $$select (select count(*)::int from public.tests where code = 'TEST_1'), (select count(*)::int from public.questions_public q join public.tests t on t.id = q.test_id where t.code = 'TEST_1')$$,
+  $$values (1, 2)$$,
+  'an evaluator sees TEST_1 and its questions'
+);
+select set_config('request.jwt.claims', '{"sub":"c0000000-0000-0000-0000-00000000000c","role":"authenticated"}', true);
+select results_eq(
+  $$select (select count(*)::int from public.tests where code = 'TEST_1'), (select count(*)::int from public.questions_public q join public.tests t on t.id = q.test_id where t.code = 'TEST_1')$$,
+  $$values (1, 2)$$,
+  'a patient sees TEST_1 and its questions'
 );
 
 select * from finish();

@@ -2,7 +2,7 @@
 
 > **Prioridad:** P0 · **Sprint:** 2 · **Épica 3 — Respuesta mediante formularios**  
 > **Dependencias:** [HU005](HU005-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Implementada
 
 ## 1. Historia
 
@@ -32,7 +32,7 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 
 ## 4. Diseño técnico
 
-**Datos.** Restricción única `answers (assessment_id, question_id)`.
+**Datos.** Restricción única `answers (assessment_id, question_id)`: la creó HU014 (`answers_assessment_question_key`); el guardado es `upsert … on conflict (assessment_id, question_id)`.
 
 **Lógica.**
 
@@ -41,12 +41,18 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 export function validateAnswer(q: Question, value: unknown): ValidationResult
 export function applyExclusive(selected: string[], clicked: string, exclusive: string[]): string[]
 // server/utils/answers.ts
-export function assertWritable(a: { status: AssessmentStatus, test_version: number }, q: { test_version: number }): void
+export function assertWritable(a: { status, test_id, test_version }, q: { test_id, test_version }): void  // lanza AnswerError
+// shared/utils/validateAnswer.ts
+export function answerErrorMessage(code, question, locale): { key: 'errors.answer.<code>', params }
+// server/utils/saveAnswer.ts: la lógica del endpoint, con la lectura y escritura como dependencias
+export function saveAnswer(deps, { assessmentId, questionCode, body, userId, role })
 ```
 
-**API.** `PUT /api/assessments/:id/answers/:questionCode`
+- `validateAnswer` devuelve `{ ok: true, value }` (texto recortado, opciones sin repetir) o `{ ok: false, code }` con `required`, `out_of_range`, `unknown_option`, `exclusive_conflict`, `too_long` o `wrong_type`. Rangos por defecto: `numeric_scale` 1–10 y `agreement` 1–5 (enteros); `numeric_free` sin límites salvo `config.min`/`max`; `maxLength` 1000. Las opciones excluyentes vienen de `isExclusive` o de `config.exclusiveValues`. Vacío: `required` si la pregunta es obligatoria, `null` si no.
 
-**Interfaz.** Mensajes de error bajo cada control con `errors.answer.<code>`.
+**API.** `PUT /api/assessments/:id/answers/:questionCode`, body `{ value }` o `{ declined: true }`. Paciente dueño o evaluador asignado (401/403). Errores con `data.code`: 404 `assessment_not_found` (RLS no deja verla), 409 `assessment_closed`, 422 con el código de `validateAnswer`, `question_not_in_version` o `decline_not_allowed`, 403 `forbidden` si RLS rechaza la escritura. La pregunta se lee con `service_role` (puntajes); la respuesta se escribe con la sesión del usuario. Responde `{ questionCode, value, state, answeredAt }`, sin `score`.
+
+**Interfaz.** Mensajes de error bajo cada control con `errors.answer.<code>` (`role="alert"`, `aria-invalid` y `aria-describedby`). Hoy en los campos de número y texto del simulador de condiciones (HU032); el formulario del paciente (HU011) usará `validateAnswer` y `answerErrorMessage` igual.
 
 **i18n.** `errors.answer.*`
 

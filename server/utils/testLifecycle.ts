@@ -25,7 +25,7 @@ export async function findTest(event: H3Event, testId: string) {
 export async function loadTestTree(client: DbClient, test: Awaited<ReturnType<typeof findTest>>['test']): Promise<TestTree> {
   const [sections, questions] = await Promise.all([
     client.from('test_sections').select('id, code, title, domain, position, is_draft_content').eq('test_id', test.id),
-    client.from('questions').select(`${QUESTION_COLUMNS}, alert_rule, is_draft_content`).eq('test_id', test.id),
+    client.from('questions').select(`${QUESTION_COLUMNS}, alert_rule`).eq('test_id', test.id),
   ])
 
   if (sections.error || questions.error) throw createError({ statusCode: 500, statusMessage: 'No se pudo leer la estructura del test' })

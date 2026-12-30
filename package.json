@@ -11,7 +11,9 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "seed:test-1": "tsx scripts/seed-test-1.ts",
+    "db:types": "pnpm dlx supabase@2.120.0 gen types typescript --local --schema public > app/types/database.types.ts"
   },
   "dependencies": {
     "@nuxt/icon": "^1.10.3",
@@ -36,6 +38,7 @@
     "@vue/test-utils": "^2.5.1",
     "eslint": "^9.0.0",
     "happy-dom": "^20.14.5",
+    "tsx": "^4.23.15",
     "typescript": "^5.6.0",
     "vitest": "^5.0.3",
     "vue-tsc": "^3.3.12"

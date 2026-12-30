@@ -22,6 +22,8 @@ const AREAS: Array<{ name: string, roles: UserRole[] }> = [
   { name: 'dashboard-tests', roles: ['superuser'] },
   { name: 'dashboard-pacientes', roles: ['evaluator', 'superuser'] },
   { name: 'dashboard-auditoria', roles: ['superuser'] },
+  // HU011: answering an assessment (HU012: the evaluator on behalf of the patient).
+  { name: 'dashboard-evaluacion', roles: ['user', 'evaluator'] },
 ]
 
 /** 'dashboard-tests___en' -> 'dashboard-tests' */

@@ -48,7 +48,8 @@ function unprocessable(errors: Array<{ field: string, code: string }>): never {
 async function save(client: DbClient, testId: string, questionId: string | null, input: QuestionBody) {
   const { question, options } = toQuestionRow(input)
   const { data, error } = await client.rpc('save_question', {
-    test: testId, question_id: questionId, question: question as unknown as Json, options: options as unknown as Json,
+    // A new question goes with a null id; the generated types cannot say an argument is nullable.
+    test: testId, question_id: questionId as string, question: question as unknown as Json, options: options as unknown as Json,
   })
 
   if (error) questionDbError(error)

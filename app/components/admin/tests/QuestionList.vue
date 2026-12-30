@@ -89,6 +89,14 @@ function conditionValue(value: unknown): string {
 }
 
 function conditionText(condition: Condition) {
+  // HU032: "alguna de FUNC_001, FUNC_002 … es igual a needs_help".
+  if (condition.questionCodes?.length) {
+    return t('tests.questions.condition.summaryAny', {
+      codes: condition.questionCodes.join(', '),
+      op: t(`tests.questions.condition.ops.eq`),
+      value: conditionValue(condition.value),
+    })
+  }
   return t('tests.questions.condition.summary', {
     code: condition.questionCode,
     op: t(`tests.questions.condition.ops.${condition.op}`),

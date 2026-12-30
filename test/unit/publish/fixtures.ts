@@ -4,7 +4,9 @@ export function question(code: string, position: number, extra: Partial<TreeQues
   return {
     id: `id-${code}`, test_id: 't1', section_id: 's1', code, prompt: { es: `Texto ${code}` }, type: 'true_false',
     config: { labels: { true: { es: 'Sí' }, false: { es: 'No' } } }, required: true, allows_decline: false, position,
-    variable: null, direction: 'neutral', weight: null, source: null, conversational_hint: null, doc_ref: 'P1',
+    variable: null, direction: 'neutral', weight: null, source: null, doc_ref: 'P1',
+    // HU033: an approved hint in both languages, so publishing only fails for what each test breaks.
+    conversational_hint: { es: `Averigua ${code}.`, en: `Find out ${code}.` }, hint_status: 'approved',
     clinical_note: null, depends_on: null, active: true, options: [], alert_rule: null, is_draft_content: false, ...extra,
   }
 }

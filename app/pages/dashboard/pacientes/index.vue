@@ -6,6 +6,8 @@ const { t, locale } = useI18n()
 useSeoMeta({ title: () => t('seo.patients.title'), robots: 'noindex' })
 
 const { search, patients, filtered, pending, hasError, refresh } = useAssignedPatients()
+// HU012: only an evaluator answers on behalf of a patient.
+const { isEvaluator } = useProfile()
 
 function formatDate(value: string) {
   return new Date(value).toLocaleDateString(locale.value === 'en' ? 'en-US' : 'es-CO', {
@@ -81,7 +83,7 @@ function formatDate(value: string) {
         <li
           v-for="patient in filtered"
           :key="patient.id"
-          class="flex items-center gap-3 px-4 py-4 sm:gap-4 sm:px-6"
+          class="flex flex-wrap items-center gap-3 px-4 py-4 sm:flex-nowrap sm:gap-4 sm:px-6"
         >
           <div class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
             {{ (patient.full_name || patient.email).slice(0, 2).toUpperCase() }}
@@ -102,6 +104,11 @@ function formatDate(value: string) {
             variant="soft"
             class="shrink-0 rounded-full"
             :label="patient.is_active ? t('patients.active') : t('patients.inactive')"
+          />
+          <AssessmentStartForPatient
+            v-if="isEvaluator && patient.is_active"
+            :patient-id="patient.id"
+            :patient-name="patient.full_name || patient.email"
           />
         </li>
       </ul>

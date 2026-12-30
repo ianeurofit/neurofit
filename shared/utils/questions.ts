@@ -1,4 +1,6 @@
-import type { Condition, LocalizedText, QuestionDetail, QuestionDirection, QuestionOption, QuestionType } from '../types/assessment'
+import type { Condition, ConversationalHint, HintStatus, LocalizedText, QuestionDetail, QuestionDirection, QuestionOption, QuestionType } from '../types/assessment'
+import { hintToForm, normalizeHint } from './hints'
+import type { HintFormState } from './hints'
 
 // HU005: questions of every supported type. The configuration of each type follows
 // specs.md §5; HU031 options copied from a scale are validated with `validateOptions`.
@@ -28,7 +30,7 @@ export interface QuestionInput {
   weight?: number | null
   alertRule?: Record<string, unknown> | null
   source?: string | null
-  conversationalHint?: LocalizedText | null
+  conversationalHint?: ConversationalHint | null
   docRef?: string | null
   clinicalNote?: string | null
   dependsOn?: Condition | null
@@ -270,7 +272,7 @@ export function normalizeQuestionInput(body: unknown): QuestionInput & { section
     weight,
     alertRule: typeof raw.alertRule === 'object' && raw.alertRule !== null ? raw.alertRule as Record<string, unknown> : null,
     source: optionalText(raw.source),
-    conversationalHint: optionalLocalized(raw.conversationalHint),
+    conversationalHint: normalizeHint(raw.conversationalHint),
     docRef: optionalText(raw.docRef),
     clinicalNote: optionalText(raw.clinicalNote),
     dependsOn: normalizeCondition(raw.dependsOn),
@@ -282,9 +284,15 @@ export function normalizeQuestionInput(body: unknown): QuestionInput & { section
 export function normalizeCondition(value: unknown): Condition | null {
   if (typeof value !== 'object' || value === null) return null
   const raw = value as Record<string, unknown>
-  const questionCode = text(raw.questionCode).toUpperCase()
+  const questionCodes = Array.isArray(raw.questionCodes)
+    ? [...new Set(raw.questionCodes.map(code => text(code).toUpperCase()).filter(Boolean))]
+    : []
+  const questionCode = questionCodes[0] ?? text(raw.questionCode).toUpperCase()
   if (!questionCode) return null
-  return { questionCode, op: text(raw.op) as Condition['op'], value: raw.value ?? null }
+  const condition: Condition = { questionCode, op: text(raw.op) as Condition['op'], value: raw.value ?? null }
+  // HU032: a condition over several questions keeps its list ("alguna de …").
+  if (questionCodes.length > 1) condition.questionCodes = questionCodes
+  return condition
 }
 
 /** The arguments of `public.save_question`: the question row and its options. */
@@ -346,11 +354,14 @@ export function questionFromRow(row: Record<string, unknown> & { options?: Optio
     direction: row.direction as QuestionDirection,
     weight: row.weight === null || row.weight === undefined ? null : Number(row.weight),
     source: (row.source ?? null) as string | null,
-    conversational_hint: (row.conversational_hint ?? null) as LocalizedText | null,
+    conversational_hint: (row.conversational_hint ?? null) as ConversationalHint | null,
+    hint_status: (row.hint_status ?? 'draft') as HintStatus,
     doc_ref: (row.doc_ref ?? null) as string | null,
     clinical_note: (row.clinical_note ?? null) as string | null,
     depends_on: (row.depends_on ?? null) as Condition | null,
     active: row.active !== false,
+    // HU034: draft items (Module 9) warn before publishing.
+    ...(row.is_draft_content === undefined ? {} : { is_draft_content: row.is_draft_content === true }),
     options,
   }
 }
@@ -414,8 +425,8 @@ export interface QuestionFormState {
   direction: QuestionDirection
   weight: string | number
   source: string
-  hintEs: string
-  hintEn: string
+  /** HU033: texts es/en, examples and the sensitive mark. */
+  hint: HintFormState
   dependsOn: Condition | null
   active: boolean
 }
@@ -423,7 +434,7 @@ export interface QuestionFormState {
 export function emptyQuestionForm(sectionId: string, type: QuestionType = 'single_choice'): QuestionFormState {
   return {
     sectionId, code: '', promptEs: '', promptEn: '', type, required: true, allowsDecline: false,
-    config: defaultConfig(type), options: [], variable: '', direction: 'neutral', weight: '', source: '', hintEs: '', hintEn: '',
+    config: defaultConfig(type), options: [], variable: '', direction: 'neutral', weight: '', source: '', hint: hintToForm(null),
     dependsOn: null, active: true,
   }
 }
@@ -443,9 +454,10 @@ export function questionToForm(question: QuestionDetail): QuestionFormState {
     direction: question.direction,
     weight: question.weight ?? '',
     source: question.source ?? '',
-    hintEs: question.conversational_hint?.es ?? '',
-    hintEn: question.conversational_hint?.en ?? '',
-    dependsOn: question.depends_on ? { ...question.depends_on } : null,
+    hint: hintToForm(question.conversational_hint),
+    dependsOn: question.depends_on
+      ? { ...question.depends_on, ...(question.depends_on.questionCodes ? { questionCodes: [...question.depends_on.questionCodes] } : {}) }
+      : null,
     active: question.active,
   }
 }
@@ -463,7 +475,7 @@ export function formToQuestionBody(state: QuestionFormState) {
     ...state,
     code: state.code.trim().toUpperCase(),
     prompt: { es: state.promptEs, en: state.promptEn },
-    conversationalHint: { es: state.hintEs, en: state.hintEn },
+    conversationalHint: state.hint,
   })
 }
 
@@ -476,8 +488,9 @@ export function questionErrorParams(code: string) {
   }
 }
 
-/** The i18n key of an error: conditions have their own block (HU006). */
+/** The i18n key of an error: conditions (HU006) and hints (HU033) have their own blocks. */
 export function questionErrorKey(field: string, code: string) {
+  if (field.startsWith('conversationalHint')) return `errors.hint.${code}`
   return field.startsWith('dependsOn') ? `errors.condition.${code}` : `errors.question.${code}`
 }
 
