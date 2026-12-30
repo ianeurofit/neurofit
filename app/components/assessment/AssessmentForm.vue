@@ -151,6 +151,7 @@ const saveText = computed(() => t(`assessment.form.save.${saveStatus.value}`))
     <AssessmentFinishScreen
       v-else-if="status === 'completed'"
       :completed-at="view?.assessment.completedAt ?? null"
+      :assessment-id="assessmentId"
     />
 
     <template v-else-if="view">

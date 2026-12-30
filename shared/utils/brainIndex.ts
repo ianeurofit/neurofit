@@ -30,7 +30,7 @@ export interface BrainIndex {
 
 const LEVELS: AlertLevel[] = ['green', 'yellow', 'orange', 'red']
 
-function levelFor(score: number, bounds: Thresholds): AlertLevel {
+export function levelFor(score: number, bounds: Thresholds): AlertLevel {
   if (score <= bounds.green) return 'green'
   if (score <= bounds.yellow) return 'yellow'
   return score <= bounds.orange ? 'orange' : 'red'

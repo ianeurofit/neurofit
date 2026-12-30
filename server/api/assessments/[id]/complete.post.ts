@@ -1,6 +1,9 @@
 import { requireRole } from '../../../utils/requireRole'
 import { uuidParam } from '../../../utils/testStructure'
 import { loadAssessmentView } from '../../../utils/assessments'
+import { generateResult } from '../../../utils/results'
+import { resultDeps } from '../../../utils/resultDeps'
+import { test1ScoringModel } from '../../../utils/scoringModel'
 import { completeAssessment } from '#shared/utils/assessment'
 import { serverSupabaseClient, serverSupabaseServiceRole } from '#supabase/server'
 import type { Database } from '~~/app/types/database.types'
@@ -39,6 +42,12 @@ export default defineEventHandler(async (event) => {
   const { data, error } = await client.from('assessments').update({ status: result.update.status })
     .eq('id', id).select('id, status, completed_at').single()
   if (error) throw createError({ statusCode: error.code === '42501' ? 403 : 500, statusMessage: 'No se pudo cerrar la evaluación' })
+
+  // HU020: the results are computed on completion. A failure does not undo it: the results
+  // page asks for them again.
+  await generateResult(await resultDeps(event), id, test1ScoringModel).catch((failure: unknown) => {
+    console.error('results_generation_failed', id, failure instanceof Error ? failure.message : failure)
+  })
 
   return { id: data.id, status: data.status, completedAt: data.completed_at }
 })

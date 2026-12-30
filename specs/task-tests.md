@@ -506,21 +506,21 @@ Spec: [HU021-spec.md](HU021-spec.md) · Requiere: HU022 · Lógica en: `shared/u
 Spec: [HU020-spec.md](HU020-spec.md) · Requiere: HU022, HU036 · Lógica en: `shared/utils/findings.ts`
 
 - [x] **TK-HU020-01** · Migración: `<ts>_create_assessment_results.sql`: tabla `assessment_results` (§7.3), solo `service_role` escribe. Regenerar `database.types.ts` *(hecha con TK-HU022-01: `20261230130000_create_assessment_results.sql`, aplicada solo en local)*
-- [ ] **TK-HU020-02** · Escribir la prueba unit en `test/unit/results/buildFindings.test.ts` y la lógica mínima hasta verde: perfiles "sin señales" y "alerta" de HU038 → niveles esperados por dominio · Tests: T-HU020-01
-- [ ] **TK-HU020-03** · Escribir la prueba Nuxt en `test/nuxt/components/ResultLevel.test.ts` y la lógica mínima hasta verde: nivel `orange` → renderiza ícono y texto · Tests: T-HU020-02
-- [ ] **TK-HU020-04** · Escribir la prueba unit en `test/unit/results/buildFindings.test.ts` y la lógica mínima hasta verde: dominio memoria con MEM_001 y MEM_004 altos → `evidence` contiene ambos códigos · Tests: T-HU020-03
-- [ ] **TK-HU020-05** · Escribir la prueba unit en `test/unit/results/potentialArea.test.ts` y la lógica mínima hasta verde: clasificación devuelta con texto de diagnóstico → se reemplaza por texto seguro · Tests: T-HU020-04
-- [ ] **TK-HU020-06** · Escribir la prueba unit en `test/unit/results/sortFindings.test.ts` y la lógica mínima hasta verde: hallazgos y una alerta `orange` → la alerta queda primera · Tests: T-HU020-05
-- [ ] **TK-HU020-07** · Escribir la prueba unit en `test/unit/results/findingText.test.ts` y la lógica mínima hasta verde: audiencia `patient` y `evaluator` → claves i18n distintas · Tests: T-HU020-06
-- [ ] **TK-HU020-08** · Escribir la prueba Nuxt en `test/nuxt/pages/results.test.ts` y la lógica mínima hasta verde: montar la página de resultados → contiene `ResultsDisclaimer` · Tests: T-HU020-07
-- [ ] **TK-HU020-09** · Endpoint `POST /api/assessments/:id/results`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU020-10** · Endpoint `GET /api/assessments/:id/results`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU020-11** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `results.findings.*`, `results.levels.*`
-- [ ] **TK-HU020-12** · Interfaz `components/results/FindingsList.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU020-13** · Interfaz `components/results/ResultLevel.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n · Tests: T-HU020-02
-- [ ] **TK-HU020-14** · Interfaz `components/results/ResultsDisclaimer.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU020-15** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU020-16** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU020-01…07
+- [x] **TK-HU020-02** · Escribir la prueba unit en `test/unit/results/buildFindings.test.ts` y la lógica mínima hasta verde: perfiles "sin señales" y "alerta" de HU038 → niveles esperados por dominio · Tests: T-HU020-01
+- [x] **TK-HU020-03** · Escribir la prueba Nuxt en `test/nuxt/components/ResultLevel.test.ts` y la lógica mínima hasta verde: nivel `orange` → renderiza ícono y texto · Tests: T-HU020-02
+- [x] **TK-HU020-04** · Escribir la prueba unit en `test/unit/results/buildFindings.test.ts` y la lógica mínima hasta verde: dominio memoria con MEM_001 y MEM_004 altos → `evidence` contiene ambos códigos · Tests: T-HU020-03
+- [x] **TK-HU020-05** · Escribir la prueba unit en `test/unit/results/potentialArea.test.ts` y la lógica mínima hasta verde: clasificación devuelta con texto de diagnóstico → se reemplaza por texto seguro · Tests: T-HU020-04 *(lógica y texto seguro; la clasificación de `GLO_001` con IA queda pendiente de D-6)*
+- [x] **TK-HU020-06** · Escribir la prueba unit en `test/unit/results/sortFindings.test.ts` y la lógica mínima hasta verde: hallazgos y una alerta `orange` → la alerta queda primera · Tests: T-HU020-05
+- [x] **TK-HU020-07** · Escribir la prueba unit en `test/unit/results/findingText.test.ts` y la lógica mínima hasta verde: audiencia `patient` y `evaluator` → claves i18n distintas · Tests: T-HU020-06
+- [x] **TK-HU020-08** · Escribir la prueba Nuxt en `test/nuxt/pages/results.test.ts` y la lógica mínima hasta verde: montar la página de resultados → contiene `ResultsDisclaimer` · Tests: T-HU020-07
+- [x] **TK-HU020-09** · Endpoint `POST /api/assessments/:id/results`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU020-10** · Endpoint `GET /api/assessments/:id/results`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU020-11** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `results.findings.*`, `results.levels.*`
+- [x] **TK-HU020-12** · Interfaz `components/results/FindingsList.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU020-13** · Interfaz `components/results/ResultLevel.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n · Tests: T-HU020-02
+- [x] **TK-HU020-14** · Interfaz `components/results/ResultsDisclaimer.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU020-15** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
+- [ ] **TK-HU020-16** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU020-01…07 *(pruebas en verde el 2026-12-30; queda abierta: la spec sigue **Aprobada** hasta conectar la clasificación de `GLO_001` con IA, D-6)*
 
 ### HU023 · Plan de recomendaciones · P0
 

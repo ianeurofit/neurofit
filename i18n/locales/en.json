@@ -1652,6 +1652,37 @@
     "levelLabel": "{level} level"
   },
   "results": {
+    "levels": {
+      "green": "No signals",
+      "yellow": "Keep watching",
+      "orange": "Assessment recommended",
+      "red": "Priority assessment",
+      "action": {
+        "green": "Keep up your healthy habits.",
+        "yellow": "Keep an eye on it and take the assessment again later.",
+        "orange": "We recommend an assessment with a health professional.",
+        "red": "Seek an assessment with a health professional soon."
+      }
+    },
+    "findings": {
+      "title": "Your results",
+      "see": "See my results",
+      "back": "Back to my dashboard",
+      "evidence": "Answers behind it: {codes}",
+      "unavailable": "There are no results available for this assessment.",
+      "patient": {
+        "green": "We see no signals in this area.",
+        "yellow": "There are some signals worth watching.",
+        "orange": "There are several signals. Talk it over with a professional.",
+        "red": "There are important signals. See a professional soon."
+      },
+      "evaluator": {
+        "green": "Score {score}/100: no relevant signals.",
+        "yellow": "Score {score}/100: mild signals, follow up.",
+        "orange": "Score {score}/100: moderate signals, assessment recommended.",
+        "red": "Score {score}/100: high signals, priority assessment."
+      }
+    },
     "factors": {
       "signals": "Current cognitive signals",
       "futureRisk": "Future risk and protection",

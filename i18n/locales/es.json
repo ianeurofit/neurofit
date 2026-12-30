@@ -1652,6 +1652,37 @@
     "levelLabel": "Nivel {level}"
   },
   "results": {
+    "levels": {
+      "green": "Sin señales",
+      "yellow": "Seguimiento",
+      "orange": "Valoración recomendada",
+      "red": "Valoración prioritaria",
+      "action": {
+        "green": "Mantén tus hábitos saludables.",
+        "yellow": "Haz seguimiento y repite la evaluación más adelante.",
+        "orange": "Te recomendamos una valoración con un profesional de salud.",
+        "red": "Busca pronto una valoración con un profesional de salud."
+      }
+    },
+    "findings": {
+      "title": "Tus resultados",
+      "see": "Ver mis resultados",
+      "back": "Volver a mi panel",
+      "evidence": "Respuestas que lo originan: {codes}",
+      "unavailable": "No hay resultados disponibles para esta evaluación.",
+      "patient": {
+        "green": "No vemos señales en esta área.",
+        "yellow": "Hay algunas señales que conviene observar.",
+        "orange": "Hay varias señales. Conviene conversarlo con un profesional.",
+        "red": "Hay señales importantes. Busca pronto a un profesional."
+      },
+      "evaluator": {
+        "green": "Puntaje {score}/100: sin señales relevantes.",
+        "yellow": "Puntaje {score}/100: señales leves, hacer seguimiento.",
+        "orange": "Puntaje {score}/100: señales moderadas, se recomienda valoración.",
+        "red": "Puntaje {score}/100: señales altas, valoración prioritaria."
+      }
+    },
     "factors": {
       "signals": "Señales cognitivas actuales",
       "futureRisk": "Riesgo futuro y protección",

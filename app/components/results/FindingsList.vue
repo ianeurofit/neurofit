@@ -1,16 +1,21 @@
 <script setup lang="ts">
 import type { AlertLevel } from '#shared/types/assessment'
 import type { EvaluatorAlert } from '#shared/utils/alerts'
+import { findingText, sortFindings } from '#shared/utils/findings'
+import type { Audience, Finding } from '#shared/utils/findings'
 
 /**
  * HU036 CA-03: the alerts of one or several assessments, highest level first as given, always
- * with the disclaimer of the results. HU020 adds the findings of the domains to this list.
+ * with the disclaimer of the results. HU020: below them, the findings of the domains; each alert
+ * also carries the suggested action when the findings are given.
  */
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   alerts: EvaluatorAlert[]
+  findings?: Finding[]
+  audience?: Audience
   pending?: boolean
   error?: boolean
-}>(), { pending: false, error: false })
+}>(), { findings: () => [], audience: 'patient', pending: false, error: false })
 
 const emit = defineEmits<{ retry: [] }>()
 
@@ -26,6 +31,8 @@ const LEVEL_STYLE: Record<AlertLevel, { color: 'success' | 'warning' | 'error' |
 function formatDate(value: string) {
   return new Date(value).toLocaleDateString(locale.value === 'en' ? 'en-US' : 'es-CO', { day: '2-digit', month: 'short', year: 'numeric' })
 }
+
+const domains = computed(() => sortFindings(props.findings, []).flatMap(item => (item.kind === 'finding' ? [item.finding] : [])))
 
 function onRetry() {
   emit('retry')
@@ -96,6 +103,12 @@ function onRetry() {
             {{ localizedText(alert.message, locale) }}
           </p>
           <p
+            v-if="findings.length"
+            class="text-sm font-medium"
+          >
+            {{ t(`results.levels.action.${alert.level}`) }}
+          </p>
+          <p
             v-if="alert.assessedAt"
             class="text-xs text-neutral-600 dark:text-neutral-300"
           >
@@ -106,7 +119,7 @@ function onRetry() {
     </ul>
 
     <div
-      v-else
+      v-else-if="!findings.length"
       class="py-6 text-center"
     >
       <UIcon
@@ -122,11 +135,34 @@ function onRetry() {
       </p>
     </div>
 
-    <p
-      data-test="results-disclaimer"
-      class="flex items-start gap-2 rounded-lg bg-neutral-50 p-3 text-xs text-neutral-700 dark:bg-white/5 dark:text-neutral-300"
+    <ul
+      v-if="!pending && !error && domains.length"
+      class="space-y-3"
     >
-      {{ t('results.disclaimer') }}
-    </p>
+      <li
+        v-for="finding in domains"
+        :key="finding.domain"
+        data-test="finding-item"
+        class="space-y-2 rounded-xl border border-neutral-200 bg-white p-4 dark:border-white/10 dark:bg-ink-900"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold">
+            {{ t(`results.index.areas.${finding.domain}`) }}
+          </h3>
+          <ResultsResultLevel :level="finding.level" />
+        </div>
+        <p class="text-sm text-neutral-800 dark:text-neutral-100">
+          {{ t(findingText(finding, audience), { score: Math.round(finding.score) }) }}
+        </p>
+        <p
+          v-if="audience === 'evaluator' && finding.evidence.length"
+          class="text-xs text-neutral-600 dark:text-neutral-300"
+        >
+          {{ t('results.findings.evidence', { codes: finding.evidence.join(', ') }) }}
+        </p>
+      </li>
+    </ul>
+
+    <ResultsDisclaimer />
   </div>
 </template>

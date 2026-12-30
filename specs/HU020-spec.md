@@ -45,7 +45,7 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 export function domainScores(q: Question[], answers: Answer[]): Record<Domain, DomainScore>
 export function buildFindings(scores: Record<Domain, DomainScore>, model: ScoringModel): Finding[]
 export function sortFindings(findings: Finding[], alerts: Alert[]): Finding[]
-export function findingText(f: Finding, audience: 'patient' | 'evaluator', locale: Locale): string
+export function findingText(f: Finding, audience: 'patient' | 'evaluator'): string // clave i18n
 ```
 
 **API.** `POST /api/assessments/:id/results` (se llama al completar) · `GET /api/assessments/:id/results`
