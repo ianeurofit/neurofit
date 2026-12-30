@@ -13,6 +13,7 @@ function deps(over: Partial<ResultDeps> = {}) {
     latest: vi.fn(async () => null),
     loadInputs: vi.fn(async () => ({ questions: profileQuestions, answers: priority.answers, rules: [] })),
     insert: vi.fn(async () => {}),
+    scheduleReminders: vi.fn(async () => {}),
     ...over,
   } satisfies ResultDeps
 }
@@ -38,6 +39,7 @@ describe('results generation', () => {
     const first = deps()
     await generateResult(first, 'a1', scoringModel)
     expect(first.insert).toHaveBeenCalledOnce()
+    expect(first.scheduleReminders).toHaveBeenCalledWith('a1', expect.any(Array))
 
     const again = deps({ latest: vi.fn(async () => ({ model_version: scoringModel.version })) })
     await generateResult(again, 'a1', scoringModel)

@@ -6,6 +6,8 @@ import { buildRiskFactors } from '../../shared/utils/factors'
 import type { Factor, RiskFactors } from '../../shared/utils/factors'
 import { buildFindings, domainScores } from '../../shared/utils/findings'
 import type { Audience, Finding } from '../../shared/utils/findings'
+import { buildPlan, reminderDates } from '../../shared/utils/plan'
+import type { RecommendationPlan, Template } from '../../shared/utils/plan'
 import type { ScoringModel } from '../../shared/utils/scoringModel'
 import type { Alert, AlertLevel, AlertRule, Answer } from '../../shared/types/assessment'
 import { answerError } from './answers'
@@ -17,6 +19,7 @@ export interface StoredResult {
   findings: { areas: Finding[], alerts: Alert[] }
   risk_factors: RiskFactors
   brain_index: BrainIndex
+  recommendation_plan: RecommendationPlan | null
   alert_level: AlertLevel
   completeness: number
   model_version: string
@@ -42,7 +45,7 @@ function codesOf(expression: unknown): string[] {
   })
 }
 
-export function buildResult(questions: IndexQuestion[], answers: Answer[], rules: AlertRule[], model: ScoringModel): StoredResult {
+export function buildResult(questions: IndexQuestion[], answers: Answer[], rules: AlertRule[], model: ScoringModel, templates: Template[] = []): StoredResult {
   const index = computeBrainIndex(questions, answers, model)
   const fromRules = evaluateAlerts(rules, answers)
   // HU036 rules come first: the model does not repeat an alert about the same question.
@@ -52,12 +55,15 @@ export function buildResult(questions: IndexQuestion[], answers: Answer[], rules
     .map(alert => ({ code: `MODEL_${alert.code}`, level: model.alertFloor, message: { es: alert.message } }))
   const alerts: Alert[] = [...fromRules, ...fromModel]
   const worst = maxLevel(alerts)
+  const factors = buildRiskFactors(answers, questions, model, index)
+  const level = index.level ? maxLevel([...alerts, { code: 'INDEX', level: index.level, message: { es: '' } }]) : worst
 
   return {
     findings: { areas: buildFindings(domainScores(questions, answers, model), model), alerts },
-    risk_factors: buildRiskFactors(answers, questions, model, index),
+    risk_factors: factors,
     brain_index: index,
-    alert_level: index.level ? maxLevel([...alerts, { code: 'INDEX', level: index.level, message: { es: '' } }]) : worst,
+    recommendation_plan: buildPlan(factors.future_risk.modifiable, templates, level),
+    alert_level: level,
     completeness: index.completeness,
     model_version: index.modelVersion,
   }
@@ -67,8 +73,10 @@ export interface ResultDeps {
   /** Read with the caller's session: null when they may not see the assessment. */
   loadAssessment: (id: string) => Promise<{ status: string, testCode: string, testId: string } | null>
   latest: (id: string) => Promise<{ model_version: string } | null>
-  loadInputs: (id: string, testId: string) => Promise<{ questions: IndexQuestion[], answers: Answer[], rules: AlertRule[] }>
+  loadInputs: (id: string, testId: string) => Promise<{ questions: IndexQuestion[], answers: Answer[], rules: AlertRule[], templates?: Template[] }>
   insert: (id: string, result: StoredResult) => Promise<void>
+  /** HU023 CA-04: does nothing when the assessment already has reminders. */
+  scheduleReminders: (id: string, dates: Date[]) => Promise<void>
 }
 
 /** Computes the result of a completed assessment; asking again with the same model adds nothing. */
@@ -79,8 +87,9 @@ export async function generateResult(deps: ResultDeps, id: string, model: Scorin
   if (!hasScoringModel(assessment.testCode)) answerError(422, 'no_scoring_model')
   if ((await deps.latest(id))?.model_version === model.version) return { created: false }
 
-  const { questions, answers, rules } = await deps.loadInputs(id, assessment.testId)
-  await deps.insert(id, buildResult(questions, answers, rules, model))
+  const { questions, answers, rules, templates } = await deps.loadInputs(id, assessment.testId)
+  await deps.insert(id, buildResult(questions, answers, rules, model, templates))
+  await deps.scheduleReminders(id, reminderDates(new Date()))
   return { created: true }
 }
 

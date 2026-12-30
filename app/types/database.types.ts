@@ -319,6 +319,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"recommendation_templates": {
+                  Row: {
+                    "body": NonNullable<Json>,"created_at": string,"factor": string,"horizon_days": number,"id": string,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body": NonNullable<Json>,"created_at"?: string,"factor": string,"horizon_days": number,"id"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "body"?: NonNullable<Json>,"created_at"?: string,"factor"?: string,"horizon_days"?: number,"id"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"reminders": {
+                  Row: {
+                    "assessment_id": string,"created_at": string,"due_at": string,"enabled": boolean,"id": string,"kind": string,"patient_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assessment_id": string,"created_at"?: string,"due_at": string,"enabled"?: boolean,"id"?: string,"kind"?: string,"patient_id": string
+                  }
+                  Update: {
+                    "assessment_id"?: string,"created_at"?: string,"due_at"?: string,"enabled"?: boolean,"id"?: string,"kind"?: string,"patient_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reminders_assessment_id_fkey"
+      columns: ["assessment_id"]
+isOneToOne: false
+      referencedRelation: "assessments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reminders_patient_id_fkey"
+      columns: ["patient_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"roadmap_nodes": {
                   Row: {
                     "created_at": string,"event_date": string,"id": string,"items": NonNullable<Json>,"position": number,"status": Database["public"]['Enums']["roadmap_status"],"title": string,"updated_at": string

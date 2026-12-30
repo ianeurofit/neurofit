@@ -1757,7 +1757,38 @@
         "SOCCOG": "Socialización y estimulación cognitiva"
       }
     },
-    "disclaimer": "Este resultado corresponde a una medición automatizada y no constituye un diagnóstico médico ni neuropsicológico."
+    "disclaimer": "Este resultado corresponde a una medición automatizada y no constituye un diagnóstico médico ni neuropsicológico.",
+    "plan": {
+      "title": "Plan de recomendaciones",
+      "horizon": "A {days} días",
+      "empty": "No identificamos factores que requieran un plan. Mantén tus hábitos saludables.",
+      "loading": "Cargando tu plan",
+      "error": "No pudimos cargar el plan",
+      "retry": "Reintentar",
+      "download": "Descargar en PDF",
+      "referral": {
+        "none": "No vemos necesidad de una valoración profesional por ahora.",
+        "follow_up": "Haz seguimiento y repite la evaluación más adelante.",
+        "recommended": "Te recomendamos una valoración con un profesional de salud.",
+        "priority": "Busca pronto una valoración con un profesional de salud."
+      },
+      "reminders": {
+        "title": "Recordatorios de reevaluación",
+        "hint": "Puedes desactivar los que no quieras.",
+        "label": "Reevaluación el {date}",
+        "error": "No pudimos guardar el recordatorio"
+      },
+      "edit": {
+        "open": "Ajustar",
+        "goal": "Meta",
+        "action": "Acción",
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "error": "No pudimos guardar el cambio",
+        "diagnosis": "El texto no puede contener un diagnóstico.",
+        "edited": "Ajustado por tu evaluador."
+      }
+    }
   },
   "consent": {
     "title": "Consentimiento informado",

@@ -1757,7 +1757,38 @@
         "SOCCOG": "Social and cognitive stimulation"
       }
     },
-    "disclaimer": "This result comes from an automated measurement and is not a medical or neuropsychological diagnosis."
+    "disclaimer": "This result comes from an automated measurement and is not a medical or neuropsychological diagnosis.",
+    "plan": {
+      "title": "Recommendation plan",
+      "horizon": "In {days} days",
+      "empty": "We found no factors that call for a plan. Keep up your healthy habits.",
+      "loading": "Loading your plan",
+      "error": "We could not load the plan",
+      "retry": "Try again",
+      "download": "Download as PDF",
+      "referral": {
+        "none": "We see no need for a professional review for now.",
+        "follow_up": "Follow up and repeat the assessment later.",
+        "recommended": "We recommend a review with a health professional.",
+        "priority": "Seek a review with a health professional soon."
+      },
+      "reminders": {
+        "title": "Reassessment reminders",
+        "hint": "You can turn off the ones you do not want.",
+        "label": "Reassessment on {date}",
+        "error": "We could not save the reminder"
+      },
+      "edit": {
+        "open": "Adjust",
+        "goal": "Goal",
+        "action": "Action",
+        "save": "Save",
+        "cancel": "Cancel",
+        "error": "We could not save the change",
+        "diagnosis": "The text cannot contain a diagnosis.",
+        "edited": "Adjusted by your evaluator."
+      }
+    }
   },
   "consent": {
     "title": "Informed consent",

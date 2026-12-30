@@ -52,6 +52,7 @@ useSeoMeta({ title: () => t('results.findings.title'), robots: 'noindex' })
           :result="result.factors"
           :show-evidence="result.audience === 'evaluator'"
         />
+        <ResultsPlanTimeline :assessment-id="String(route.params.id)" />
       </template>
     </template>
   </div>

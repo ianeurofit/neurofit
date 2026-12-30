@@ -478,7 +478,7 @@ Spec: [HU038-spec.md](HU038-spec.md) · Requiere: HU030 · Lógica en: `scripts/
 
 Spec: [HU022-spec.md](HU022-spec.md) · Requiere: HU014 · Lógica en: `shared/utils/brainIndex.ts`
 
-- [x] **TK-HU022-01** · Migración: `assessment_results.brain_index`, `completeness`, `model_version`. Regenerar `database.types.ts` *(`20261230130000_create_assessment_results.sql`, aplicada solo en local)*
+- [x] **TK-HU022-01** · Migración: `assessment_results.brain_index`, `completeness`, `model_version`. Regenerar `database.types.ts` *(`20261230130000_create_assessment_results.sql`, aplicada en local y en producción)*
 - [x] **TK-HU022-02** · Escribir la prueba unit en `test/unit/results/brainIndex.test.ts` y la lógica mínima hasta verde: perfiles de HU038 → índices esperados ± 0,5 · Tests: T-HU022-01
 - [x] **TK-HU022-03** · Escribir la prueba Nuxt en `test/nuxt/components/BrainIndexCard.test.ts` y la lógica mínima hasta verde: montar sin subíndices → no renderiza el número · Tests: T-HU022-02
 - [x] **TK-HU022-04** · Escribir la prueba unit en `test/unit/results/brainIndex.test.ts` y la lógica mínima hasta verde: modelo con un peso null → `preliminary: true`; completitud 0,75 y 0,85 → `overall` null; número · Tests: T-HU022-03…04
@@ -505,7 +505,7 @@ Spec: [HU021-spec.md](HU021-spec.md) · Requiere: HU022 · Lógica en: `shared/u
 
 Spec: [HU020-spec.md](HU020-spec.md) · Requiere: HU022, HU036 · Lógica en: `shared/utils/findings.ts`
 
-- [x] **TK-HU020-01** · Migración: `<ts>_create_assessment_results.sql`: tabla `assessment_results` (§7.3), solo `service_role` escribe. Regenerar `database.types.ts` *(hecha con TK-HU022-01: `20261230130000_create_assessment_results.sql`, aplicada solo en local)*
+- [x] **TK-HU020-01** · Migración: `<ts>_create_assessment_results.sql`: tabla `assessment_results` (§7.3), solo `service_role` escribe. Regenerar `database.types.ts` *(hecha con TK-HU022-01: `20261230130000_create_assessment_results.sql`, aplicada en local y en producción)*
 - [x] **TK-HU020-02** · Escribir la prueba unit en `test/unit/results/buildFindings.test.ts` y la lógica mínima hasta verde: perfiles "sin señales" y "alerta" de HU038 → niveles esperados por dominio · Tests: T-HU020-01
 - [x] **TK-HU020-03** · Escribir la prueba Nuxt en `test/nuxt/components/ResultLevel.test.ts` y la lógica mínima hasta verde: nivel `orange` → renderiza ícono y texto · Tests: T-HU020-02
 - [x] **TK-HU020-04** · Escribir la prueba unit en `test/unit/results/buildFindings.test.ts` y la lógica mínima hasta verde: dominio memoria con MEM_001 y MEM_004 altos → `evidence` contiene ambos códigos · Tests: T-HU020-03
@@ -526,21 +526,21 @@ Spec: [HU020-spec.md](HU020-spec.md) · Requiere: HU022, HU036 · Lógica en: `s
 
 Spec: [HU023-spec.md](HU023-spec.md) · Requiere: HU021 · Lógica en: `shared/utils/plan.ts`
 
-- [ ] **TK-HU023-01** · Migración: `<ts>_create_reminders.sql`: tabla `reminders` con RLS del paciente. Regenerar `database.types.ts`
-- [ ] **TK-HU023-02** · Escribir la prueba unit en `test/unit/plan/buildPlan.test.ts` y la lógica mínima hasta verde: 2 factores modificables → metas en los 3 horizontes para ambos · Tests: T-HU023-01
-- [ ] **TK-HU023-03** · Escribir la prueba unit en `test/unit/plan/selectTemplates.test.ts` y la lógica mínima hasta verde: plantillas `draft` y `approved` del mismo factor → solo la `approved` · Tests: T-HU023-02
-- [ ] **TK-HU023-04** · Escribir la prueba unit en `test/unit/plan/buildPlan.test.ts` y la lógica mínima hasta verde: reescritura del LLM sin la meta → se usa la plantilla original · Tests: T-HU023-03
-- [ ] **TK-HU023-05** · Escribir la prueba unit en `test/unit/plan/referralFor.test.ts` y la lógica mínima hasta verde: los 4 niveles → los 4 valores · Tests: T-HU023-04
-- [ ] **TK-HU023-06** · Escribir la prueba unit en `test/unit/plan/reminderDates.test.ts` y la lógica mínima hasta verde: desde 2026-01-01 → 4 fechas: +30, +60, +90, +180 días · Tests: T-HU023-05
-- [ ] **TK-HU023-07** · Escribir la prueba unit en `test/unit/plan/editPlan.test.ts` y la lógica mínima hasta verde: editar el plan → versión anterior conservada · Tests: T-HU023-06
-- [ ] **TK-HU023-08** · Escribir la prueba unit en `test/unit/plan/planPdf.test.ts` y la lógica mínima hasta verde: generar PDF de un plan → buffer que empieza por `%PDF` · Tests: T-HU023-07
-- [ ] **TK-HU023-09** · Endpoint `GET /api/assessments/:id/plan`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU023-10** · Endpoint `PATCH /api/assessments/:id/plan`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU023-11** · Endpoint `PATCH /api/reminders/:id`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU023-12** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `results.plan.*`
-- [ ] **TK-HU023-13** · Interfaz `components/results/PlanTimeline.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU023-14** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU023-15** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU023-01…07
+- [x] **TK-HU023-01** · Migración: `<ts>_create_reminders.sql`: tabla `reminders` con RLS del paciente. Regenerar `database.types.ts` *(2026-12-30: `20261230140000_create_reminders.sql`, incluye también `recommendation_templates` con 24 plantillas de simulación; aplicada en local y en producción)*
+- [x] **TK-HU023-02** · Escribir la prueba unit en `test/unit/plan/buildPlan.test.ts` y la lógica mínima hasta verde: 2 factores modificables → metas en los 3 horizontes para ambos · Tests: T-HU023-01
+- [x] **TK-HU023-03** · Escribir la prueba unit en `test/unit/plan/selectTemplates.test.ts` y la lógica mínima hasta verde: plantillas `draft` y `approved` del mismo factor → solo la `approved` · Tests: T-HU023-02
+- [x] **TK-HU023-04** · Escribir la prueba unit en `test/unit/plan/buildPlan.test.ts` y la lógica mínima hasta verde: reescritura del LLM sin la meta → se usa la plantilla original · Tests: T-HU023-03
+- [x] **TK-HU023-05** · Escribir la prueba unit en `test/unit/plan/referralFor.test.ts` y la lógica mínima hasta verde: los 4 niveles → los 4 valores · Tests: T-HU023-04
+- [x] **TK-HU023-06** · Escribir la prueba unit en `test/unit/plan/reminderDates.test.ts` y la lógica mínima hasta verde: desde 2026-01-01 → 4 fechas: +30, +60, +90, +180 días · Tests: T-HU023-05
+- [x] **TK-HU023-07** · Escribir la prueba unit en `test/unit/plan/editPlan.test.ts` y la lógica mínima hasta verde: editar el plan → versión anterior conservada · Tests: T-HU023-06
+- [x] **TK-HU023-08** · Escribir la prueba unit en `test/unit/plan/planPdf.test.ts` y la lógica mínima hasta verde: generar PDF de un plan → buffer que empieza por `%PDF` · Tests: T-HU023-07
+- [x] **TK-HU023-09** · Endpoint `GET /api/assessments/:id/plan`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU023-10** · Endpoint `PATCH /api/assessments/:id/plan`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU023-11** · Endpoint `PATCH /api/reminders/:id`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU023-12** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `results.plan.*`
+- [x] **TK-HU023-13** · Interfaz `components/results/PlanTimeline.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [ ] **TK-HU023-14** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(pendiente: la confirma el usuario)*
+- [ ] **TK-HU023-15** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU023-01…07 *(2026-12-30: pruebas, lint, typecheck y pgTAP en verde; queda abierta hasta la revisión manual TK-HU023-14)*
 
 ### HU010 · Configurar reglas de puntaje, alertas y plantillas de recomendación · P1
 
