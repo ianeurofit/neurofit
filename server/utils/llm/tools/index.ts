@@ -106,7 +106,9 @@ export async function runTool(call: LlmToolCall, ctx: ToolContext): Promise<Tool
     }
   }
 
-  if ((await ctx.repo.assessment()).status === 'completed') return { ok: false, error: 'assessment_closed', stop: true }
+  const { status } = await ctx.repo.assessment()
+  if (status === 'completed') return { ok: false, error: 'assessment_closed', stop: true }
+  if (status === 'abandoned') return { ok: false, error: 'assessment_abandoned', stop: true }
 
   if (call.name === 'finish_assessment') {
     await track(ctx)

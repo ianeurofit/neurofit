@@ -46,7 +46,7 @@ export function startAssessment(test: StartableTest, input: AssessmentStart, con
 
 export type CompleteResult =
   | { ok: true, update: { status: 'completed', completed_at: string }, notApplicable: string[] }
-  | { ok: false, code: 'assessment_closed' | 'pending_questions', pending: string[] }
+  | { ok: false, code: 'assessment_closed' | 'assessment_abandoned' | 'pending_questions', pending: string[] }
 
 /**
  * HU011 RF-06 / RF-08: finishing an assessment. It needs every visible required question
@@ -59,6 +59,7 @@ export function completeAssessment(
   now = new Date(),
 ): CompleteResult {
   if (assessment.status === 'completed') return { ok: false, code: 'assessment_closed', pending: [] }
+  if (assessment.status === 'abandoned') return { ok: false, code: 'assessment_abandoned', pending: [] }
 
   const check = canFinish(questions, answers)
   if (!check.ok) return { ok: false, code: 'pending_questions', pending: check.pending }

@@ -82,6 +82,18 @@ function closeConfirm() {
   confirmOpen.value = false
 }
 
+/** HU018: after 30 days without activity, going on is an explicit step. */
+const resuming = ref(false)
+const resumeError = ref('')
+
+async function onResume() {
+  resuming.value = true
+  resumeError.value = ''
+  const result = await engine.resume()
+  if (!result.ok) resumeError.value = t(result.code === 'consent_required' ? 'assessment.form.abandoned.consent' : 'assessment.form.abandoned.error')
+  resuming.value = false
+}
+
 function onRetry() {
   engine.refresh()
 }
@@ -146,6 +158,47 @@ const saveText = computed(() => t(`assessment.form.save.${saveStatus.value}`))
         icon="i-lucide-arrow-left"
         :label="t('assessment.evaluator.back')"
       />
+    </div>
+
+    <div
+      v-else-if="status === 'abandoned'"
+      data-test="abandoned"
+      class="space-y-4"
+    >
+      <UAlert
+        color="warning"
+        variant="soft"
+        icon="i-lucide-pause-circle"
+        :title="t('assessment.form.abandoned.title')"
+        :description="t('assessment.form.abandoned.body')"
+      />
+      <UAlert
+        v-if="resumeError"
+        color="error"
+        variant="soft"
+        icon="i-lucide-circle-alert"
+        :title="resumeError"
+      />
+      <div class="flex flex-wrap gap-2">
+        <UButton
+          data-test="resume"
+          size="lg"
+          icon="i-lucide-play"
+          class="min-h-11"
+          :loading="resuming"
+          :label="t('assessment.form.abandoned.resume')"
+          @click="onResume"
+        />
+        <UButton
+          :to="localePath(backTo)"
+          color="neutral"
+          variant="outline"
+          size="lg"
+          icon="i-lucide-arrow-left"
+          class="min-h-11"
+          :label="t('assessment.form.back')"
+        />
+      </div>
     </div>
 
     <AssessmentFinishScreen

@@ -67,6 +67,7 @@ export function assertWritable(
   question: { test_id: string, test_version: number },
 ): void {
   if (assessment.status === 'completed') answerError(409, 'assessment_closed')
+  if (assessment.status === 'abandoned') answerError(409, 'assessment_abandoned')
   if (question.test_id !== assessment.test_id || question.test_version !== assessment.test_version) {
     answerError(422, 'question_not_in_version')
   }

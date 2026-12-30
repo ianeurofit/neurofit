@@ -674,7 +674,8 @@ Spec: [HU018-spec.md](HU018-spec.md) · Requiere: HU016, HU032 · Lógica en: `s
 - [x] **TK-HU018-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `assessment.chat.summary.*`
 - [ ] **TK-HU018-09** · Interfaz `ChatPanel.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n *(pendiente: `ChatPanel.vue` se crea en la HU015)*
 - [ ] **TK-HU018-10** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU018-11** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU018-01…05
+- [x] **TK-HU018-12** · Evaluación abandonada: bloqueada hasta reanudarla (endpoint `resume`, pantalla en el formulario, `es`/`en`) · Tests: T-HU018-06, T-HU018-07
+- [ ] **TK-HU018-11** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU018-01…07
 
 ### HU015 · Conversación natural que captura respuestas sin parecer un formulario · P0
 

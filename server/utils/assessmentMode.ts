@@ -13,7 +13,8 @@ export async function switchMode(deps: SwitchModeDeps, id: string, body: unknown
   if ((body as { mode?: unknown } | null)?.mode !== 'mixed') answerError(422, 'invalid_mode')
   const assessment = await deps.load(id)
   if (!assessment) answerError(404, 'assessment_not_found')
-  if (assessment.status === 'completed' || assessment.status === 'abandoned') answerError(409, 'assessment_closed')
+  if (assessment.status === 'completed') answerError(409, 'assessment_closed')
+  if (assessment.status === 'abandoned') answerError(409, 'assessment_abandoned')
 
   await deps.update(id, 'mixed')
   return { id, mode: 'mixed' as const }

@@ -13,7 +13,7 @@
 - **CA-01.** El servidor mantiene la cobertura por sección; una pregunta cuenta como resuelta si está `answered`, `declined` o no aplica por condición.
 - **CA-02.** Una respuesta ya guardada no se vuelve a preguntar salvo corrección o contradicción.
 - **CA-03.** **Dado** que todo está resuelto, **cuando** el asistente cierra, **entonces** resume lo conversado y pide confirmación antes de generar resultados.
-- **CA-04.** **Dado** que el paciente abandona, **cuando** pasa el tiempo configurado (por defecto 30 días), **entonces** la evaluación pasa a `abandoned`; antes de eso puede retomarse.
+- **CA-04.** **Dado** que el paciente abandona, **cuando** pasa el tiempo configurado (por defecto 30 días), **entonces** la evaluación pasa a `abandoned`; antes de eso puede retomarse. *(Decidido por el usuario el 2026-12-30:)* una evaluación abandonada no admite cambios hasta que quien la responde pulsa **Reanudar**; conserva lo respondido y vuelve a contar 30 días.
 - **CA-05.** **Dado** que el paciente cambia a formulario, **cuando** se abre, **entonces** las respuestas capturadas aparecen precargadas y editables, y la evaluación queda en modo `mixed`.
 
 Se cumplen además los [criterios transversales](specs.md#10-criterios-transversales).
@@ -27,6 +27,7 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 | RF-03 | Con cobertura completa, el asistente genera un resumen y solo llama a `finish_assessment` tras una confirmación explícita del paciente. | CA-03 | T-HU018-03 |
 | RF-04 | `shouldAbandon(assessment, now, days = 30)` es verdadero si `in_progress` y sin actividad en `days`; una tarea programada lo aplica. | CA-04 | T-HU018-04 |
 | RF-05 | `switchToForm` cambia `mode` a `mixed` y el formulario carga las respuestas existentes como editables. | CA-05 | T-HU018-05 |
+| RF-06 | En `abandoned` no se guarda, no se cierra ni se conversa (409 `assessment_abandoned`). Iniciar el test devuelve esa misma evaluación; `POST /api/assessments/:id/resume` (dueño o evaluador asignado, con consentimiento vigente) la pone `in_progress`. | CA-04 | T-HU018-06, T-HU018-07 |
 
 ## 4. Diseño técnico
 
@@ -60,3 +61,5 @@ Una prueba se nombra con su id: `it('T-HU018-01 …')`. La HU pasa a **Implement
 | T-HU018-03 | `test/unit/llm/processTurn.test.ts` | cobertura completa sin confirmación del paciente | no se llama `finish_assessment` | RF-03 |
 | T-HU018-04 | `test/unit/coverage/shouldAbandon.test.ts` | 31 y 29 días sin actividad | true, false | RF-04 |
 | T-HU018-05 | `test/nuxt/composables/useAssessment.test.ts` | switchToForm() con 5 respuestas de conversación | `mode: mixed` y 5 respuestas precargadas | RF-05 |
+| T-HU018-06 | `test/unit/coverage/resume.test.ts` | reanudar, guardar y cerrar una abandonada | reanuda; guardar y cerrar responden 409 | RF-06 |
+| T-HU018-07 | `test/nuxt/composables/useAssessment.test.ts` | evaluación abandonada | no editable hasta `resume()` | RF-06 |

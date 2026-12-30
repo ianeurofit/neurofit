@@ -35,7 +35,7 @@ export function useAssessment(assessmentId: string) {
   const loadError = computed(() => fetch.status.value === 'error')
   /** The caller cannot see it (RLS, or 403 for a not assigned evaluator) or it does not exist. */
   const notFound = computed(() => loadError.value && [403, 404].includes(fetch.error.value?.statusCode ?? 0))
-  const editable = computed(() => status.value !== null && status.value !== 'completed')
+  const editable = computed(() => status.value !== null && status.value !== 'completed' && status.value !== 'abandoned')
 
   const questions = computed(() => view.value?.questions ?? [])
   const byCode = computed(() => new Map(questions.value.map(question => [question.code, question])))
@@ -221,6 +221,18 @@ export function useAssessment(assessmentId: string) {
     }
   }
 
+  /** HU018 RF-06: an abandoned assessment goes on only after this. */
+  async function resume(): Promise<{ ok: true } | { ok: false, code: string }> {
+    try {
+      await $fetch(`${base}/resume`, { method: 'POST' })
+      await fetch.refresh()
+      return { ok: true }
+    }
+    catch (error) {
+      return { ok: false, code: (error as ServerError).data?.data?.code ?? 'unknown' }
+    }
+  }
+
   onScopeDispose(() => {
     for (const { timer } of timers.values()) clearTimeout(timer)
   })
@@ -230,6 +242,6 @@ export function useAssessment(assessmentId: string) {
     steps, current, currentIndex, progress,
     answers, errors, pending, saveStatus, finishing,
     answerOf, setAnswer, decline, goTo, next, previous, jumpTo, flush, finish,
-    mode, switchToForm,
+    mode, switchToForm, resume,
   }
 }

@@ -698,7 +698,8 @@
       "question_not_in_version": "La pregunta no pertenece a la versión del test de esta evaluación.",
       "assessment_not_found": "No encontramos la evaluación.",
       "forbidden": "No puedes responder en esta evaluación.",
-      "unknown": "No pudimos guardar la respuesta. Inténtalo de nuevo."
+      "unknown": "No pudimos guardar la respuesta. Inténtalo de nuevo.",
+      "assessment_abandoned": "La evaluación está en pausa: hay que reanudarla para hacer cambios."
     }
   },
   "evaluation": {
@@ -1903,6 +1904,13 @@
           "test_unavailable": "Esta evaluación ya no está disponible.",
           "unknown": "No pudimos iniciar la evaluación. Inténtalo de nuevo."
         }
+      },
+      "abandoned": {
+        "title": "Esta evaluación quedó en pausa",
+        "body": "Pasaron 30 días sin actividad. Tus respuestas se conservan: reanúdala para continuar.",
+        "resume": "Reanudar evaluación",
+        "error": "No se pudo reanudar. Inténtalo de nuevo.",
+        "consent": "Antes de reanudar hay que aceptar el consentimiento vigente."
       }
     },
     "evaluator": {

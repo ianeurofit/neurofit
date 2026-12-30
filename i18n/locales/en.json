@@ -698,7 +698,8 @@
       "question_not_in_version": "The question is not part of the version of the test of this assessment.",
       "assessment_not_found": "We couldn't find the assessment.",
       "forbidden": "You cannot answer in this assessment.",
-      "unknown": "We couldn't save the answer. Please try again."
+      "unknown": "We couldn't save the answer. Please try again.",
+      "assessment_abandoned": "The assessment is paused: resume it to make changes."
     }
   },
   "evaluation": {
@@ -1903,6 +1904,13 @@
           "test_unavailable": "This assessment is no longer available.",
           "unknown": "We couldn't start the assessment. Please try again."
         }
+      },
+      "abandoned": {
+        "title": "This assessment is paused",
+        "body": "It has been 30 days without activity. Your answers are kept: resume it to go on.",
+        "resume": "Resume assessment",
+        "error": "It could not be resumed. Try again.",
+        "consent": "The consent in force has to be accepted before resuming."
       }
     },
     "evaluator": {

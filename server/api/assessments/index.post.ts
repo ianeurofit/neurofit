@@ -34,7 +34,7 @@ export default defineEventHandler(async (event) => {
       },
       async findOpen(testId, patientId) {
         const { data } = await client.from('assessments').select('id')
-          .eq('test_id', testId).eq('patient_id', patientId).in('status', ['not_started', 'in_progress'])
+          .eq('test_id', testId).eq('patient_id', patientId).in('status', ['not_started', 'in_progress', 'abandoned'])
           .order('created_at', { ascending: false }).limit(1)
         return data?.[0]?.id ?? null
       },
