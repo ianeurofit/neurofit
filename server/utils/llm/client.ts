@@ -1,6 +1,7 @@
 import { findProvider } from '../../../shared/utils/aiSettings'
 import type { AiSettings } from '../../../shared/utils/aiSettings'
 import { createAnthropicClient } from './anthropic'
+import { aiUrl } from './baseUrl'
 import type { ProviderConfig } from './anthropic'
 import { createChatCompletionsClient } from './chatCompletions'
 import { ENDPOINTS } from './endpoints'
@@ -12,7 +13,7 @@ const ADAPTERS: Record<string, (config: ProviderConfig) => LlmClient> = {
   anthropic: createAnthropicClient,
   ...Object.fromEntries(Object.entries(ENDPOINTS).map(([provider, { baseUrl, format }]) => {
     const create = format === 'responses' ? createResponsesClient : createChatCompletionsClient
-    return [provider, (config: ProviderConfig) => create({ ...config, provider, baseUrl })]
+    return [provider, (config: ProviderConfig) => create({ ...config, provider, baseUrl: aiUrl(baseUrl) })]
   })),
 }
 

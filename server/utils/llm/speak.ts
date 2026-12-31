@@ -1,6 +1,7 @@
 import type { AiSettings } from '../../../shared/utils/aiSettings'
 import type { Locale } from '../../../shared/types/assessment'
 import { findProvider } from '../../../shared/utils/aiSettings'
+import { aiUrl } from './baseUrl'
 import type { Fetcher } from './http'
 import { takesAudio } from './transcribe'
 import { LlmError } from './types'
@@ -8,7 +9,7 @@ import { LlmError } from './types'
 // HU046: the voice of the assistant, made by the configured provider (Google, Interactions API,
 // checked 2026-12-30).
 
-const URL = 'https://generativelanguage.googleapis.com/v1beta/interactions'
+const SPEECH_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions'
 const MODEL = 'gemini-3.8-flash-lite-tts'
 const VOICE = 'Sulafat'
 const STYLES: Record<Locale, string> = {
@@ -28,7 +29,7 @@ export function createSpeaker(settings: AiSettings | null, env: Record<string, s
   const apiKey = env[findProvider(settings.provider)!.keyEnv]!
 
   return async (text, locale) => {
-    const response = await fetcher(URL, {
+    const response = await fetcher(aiUrl(SPEECH_URL), {
       method: 'POST',
       headers: { 'x-goog-api-key': apiKey, 'content-type': 'application/json' },
       body: JSON.stringify({

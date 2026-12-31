@@ -39,3 +39,28 @@ jobs:
           version: 2.120.0
       - run: supabase db start
       - run: supabase test db
+
+  # HU037: the whole journey, against a Supabase of its own and a stand-in for Google.
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright-core install --with-deps chromium
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.120.0
+      - run: supabase start -x studio,realtime,storage-api,imgproxy,mailpit,edge-runtime,logflare,vector,postgres-meta,supavisor
+      - run: |
+          eval "$(supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
+          echo "E2E_SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
+          echo "E2E_SUPABASE_KEY=$ANON_KEY" >> "$GITHUB_ENV"
+          echo "E2E_SUPABASE_SECRET=$SERVICE_ROLE_KEY" >> "$GITHUB_ENV"
+      - run: pnpm test:e2e

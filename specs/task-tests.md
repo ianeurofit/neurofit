@@ -712,13 +712,13 @@ Spec: [HU046-spec.md](HU046-spec.md) · Requiere: HU015, HU045, HU019, HU002
 
 Spec: [HU037-spec.md](HU037-spec.md) · Requiere: HU011, HU020, HU021, HU022, HU023, HU034, HU038, HU015, HU016, HU017, HU018, HU019, HU025 · Lógica en: `server/utils/llm/mock.ts`
 
-- [ ] **TK-HU037-01** · Migración: Base local de Supabase con migraciones y seed de HU030 y HU038. Regenerar `database.types.ts`
-- [ ] **TK-HU037-02** · Escribir la prueba e2e en `test/e2e/test1-form.test.ts` y la lógica mínima hasta verde: perfil "sin señales", "seguimiento" y "alerta" → resultado igual al esperado · Tests: T-HU037-01
-- [ ] **TK-HU037-03** · Escribir la prueba e2e en `test/e2e/test1-chat.test.ts` y la lógica mínima hasta verde: guion de conversación del perfil "seguimiento" → mismos slots y `completed` · Tests: T-HU037-02
-- [ ] **TK-HU037-04** · Escribir la prueba e2e en `test/e2e/test1-access.test.ts` y la lógica mínima hasta verde: paciente B y evaluador no autorizados → 403 en ambos · Tests: T-HU037-03
-- [ ] **TK-HU037-05** · Escribir la prueba e2e en `test/e2e/test1-form.test.ts` y la lógica mínima hasta verde: matriz idioma × tema a 320 px → sin errores ni desbordes horizontales · Tests: T-HU037-04
-- [ ] **TK-HU037-06** · Escribir la prueba unit en `test/unit/repo/ciWorkflow.test.ts` y la lógica mínima hasta verde: archivo de CI → contiene los pasos `pnpm test` y e2e antes de desplegar · Tests: T-HU037-05
-- [ ] **TK-HU037-07** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU037-01…05
+- [x] **TK-HU037-01** · Migración: Base local de Supabase con migraciones y seed de HU030 y HU038. Regenerar `database.types.ts`
+- [x] **TK-HU037-02** · Escribir la prueba e2e en `test/e2e/test1-form.test.ts` y la lógica mínima hasta verde: perfil "sin señales", "seguimiento" y "alerta" → resultado igual al esperado · Tests: T-HU037-01
+- [x] **TK-HU037-03** · Escribir la prueba e2e en `test/e2e/test1-chat.test.ts` y la lógica mínima hasta verde: guion de conversación del perfil "seguimiento" → mismos slots y `completed` · Tests: T-HU037-02
+- [x] **TK-HU037-04** · Escribir la prueba e2e en `test/e2e/test1-access.test.ts` y la lógica mínima hasta verde: paciente B y evaluador no autorizados → 403 en ambos · Tests: T-HU037-03
+- [x] **TK-HU037-05** · Escribir la prueba e2e en `test/e2e/test1-form.test.ts` y la lógica mínima hasta verde: matriz idioma × tema a 320 px → sin errores ni desbordes horizontales · Tests: T-HU037-04
+- [x] **TK-HU037-06** · Escribir la prueba unit en `test/unit/repo/ciWorkflow.test.ts` y la lógica mínima hasta verde: archivo de CI → contiene los pasos `pnpm test` y e2e antes de desplegar · Tests: T-HU037-05
+- [ ] **TK-HU037-07** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU037-01…05 *(2026-12-30: todo en verde en local; falta que Netlify dependa de las pruebas, CA-05, y la primera ejecución en GitHub)*
 
 ### Verificación de salida del Sprint 3
 
@@ -727,7 +727,7 @@ Se marca cuando todas las tareas anteriores del sprint están hechas y los sigui
 - [ ] **TK-S3-X1** · Los tres perfiles de ejemplo producen los resultados esperados
 - [ ] **TK-S3-X2** · El paciente exporta y elimina sus datos
 - [ ] **TK-S3-X3** · El recorrido por conversación llena los mismos slots que el formulario
-- [ ] **TK-S3-X4** · El caso de crisis detiene la captura y muestra recursos
+- [ ] **TK-S3-X4** · El caso de crisis muestra los recursos de ayuda y el cuestionario continúa (HU019)
 - [ ] **TK-S3-X5** · La suite e2e pasa en CI. **Cierra el MVP**
 - [ ] **TK-S3-X6** · `pnpm test`, `pnpm lint`, `pnpm typecheck` y `supabase test db` pasan; el sprint anterior sigue en verde
 

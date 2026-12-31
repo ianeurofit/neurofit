@@ -1,6 +1,7 @@
 import { findProvider } from '../../../shared/utils/aiSettings'
 import type { AiSettings } from '../../../shared/utils/aiSettings'
 import type { Locale } from '../../../shared/types/assessment'
+import { aiUrl } from './baseUrl'
 import { ENDPOINTS } from './endpoints'
 import { request } from './http'
 import type { Fetcher } from './http'
@@ -28,7 +29,7 @@ export function createTranscriber(settings: AiSettings | null, env: Record<strin
   const apiKey = env[findProvider(settings.provider)!.keyEnv]!
 
   return async (audio, locale) => {
-    const response = await request(fetcher, `${ENDPOINTS[settings.provider]!.baseUrl}/chat/completions`, apiKey, {
+    const response = await request(fetcher, `${aiUrl(ENDPOINTS[settings.provider]!.baseUrl)}/chat/completions`, apiKey, {
       method: 'POST',
       body: JSON.stringify({
         model: settings.model,
