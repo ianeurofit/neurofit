@@ -2,7 +2,7 @@
 
 > **Prioridad:** P0 · **Sprint:** 3 · **Épica 5 — Motor conversacional con slot-filling**  
 > **Dependencias:** [HU016](HU016-spec.md), [HU032](HU032-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Aprobada
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Implementada
 
 ## 1. Historia
 
