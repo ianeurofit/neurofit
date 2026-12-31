@@ -339,6 +339,7 @@ Metadatos: prioridad, épica, fase, dependencias, estado
 | [HU043](HU043-spec.md) | Panel del profesional y lectura de resultados | P1 | 4 |
 | [HU044](HU044-spec.md) | Revisión del plan por profesión | P1 | 4 |
 | [HU045](HU045-spec.md) | Configurar el proveedor de IA | P0 | 3 |
+| [HU046](HU046-spec.md) | Conversación por voz y elección de la forma de responder | P0 | 3 |
 
 ---
 

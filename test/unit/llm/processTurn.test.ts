@@ -112,4 +112,13 @@ describe('processTurn', () => {
     await processTurn(input('sí, está todo bien'), { client: scripted({ toolCalls: [call('finish_assessment')] }, { text: 'Listo.' }).client, ctx: later.ctx })
     expect(later.finished()).toBe(1)
   })
+
+  it('T-HU015-03 saves every answer of one message, in order', async () => {
+    const { ctx, written } = toolContext()
+    const { client } = scripted({ toolCalls: [saveCall('SLP_001', '5'), saveCall('SLP_003', '6')] }, { text: 'Entiendo.' })
+
+    await processTurn(input('duermo unas 5 horas y me despierto mucho'), { client, ctx })
+
+    expect(written.map(row => row.question_id)).toEqual(['id-SLP_001', 'id-SLP_003'])
+  })
 })

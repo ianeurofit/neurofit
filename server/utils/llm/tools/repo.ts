@@ -47,6 +47,7 @@ export function createToolRepo(event: H3Event, assessmentId: string): ToolRepo {
         allows_decline: row.allows_decline,
         dependsOn: row.depends_on as Condition | null,
         examples: (row.conversational_hint as ConversationalHint | null)?.examples ?? [],
+        hint: row.conversational_hint as ConversationalHint | null,
         options: [...row.options].sort((a, b) => a.position - b.position)
           .map(option => ({ value: option.value, score: option.score === null ? null : Number(option.score), isExclusive: option.is_exclusive, label: option.label as LocalizedText })),
       }))
@@ -66,7 +67,7 @@ export function createToolRepo(event: H3Event, assessmentId: string): ToolRepo {
       })
     },
     async upsertAnswer(row) {
-      const { error } = await admin.from('answers').upsert(row, { onConflict: 'assessment_id,question_id' })
+      const { error } = await admin.from('answers').upsert({ ...row, answered_at: new Date().toISOString() }, { onConflict: 'assessment_id,question_id' })
       if (error) fail('upsert')
     },
     async flagAnswer(questionId) {

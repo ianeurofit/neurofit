@@ -1,6 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
 
+  // HU037: the end-to-end run builds apart, so it does not disturb a dev server.
+  ...(process.env.NEUROFIT_E2E_BUILD ? { buildDir: '.nuxt-e2e', nitro: { output: { dir: '.output-e2e' } } } : {}),
   modules: ['@nuxt/ui', '@nuxt/icon', '@nuxt/fonts', '@nuxt/eslint', '@formkit/auto-animate/nuxt', '@nuxt/image', 'nuxt-gtag', '@nuxtjs/supabase', '@nuxtjs/i18n', 'motion-v/nuxt'],
 
   devtools: { enabled: true },

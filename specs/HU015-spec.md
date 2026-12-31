@@ -2,7 +2,7 @@
 
 > **Prioridad:** P0 · **Sprint:** 3 · **Épica 5 — Motor conversacional con slot-filling**  
 > **Dependencias:** [HU016](HU016-spec.md), [HU017](HU017-spec.md), [HU018](HU018-spec.md), [HU019](HU019-spec.md), [HU033](HU033-spec.md)  
-> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Borrador
+> **Rector:** [specs.md](specs.md) · **Reglas:** [constitution.md](../docs/constitution.md) · **Estado:** Implementada
 
 ## 1. Historia
 
@@ -16,7 +16,7 @@
 - **CA-04.** El paciente puede pedir cambiar de tema o pasar al formulario en cualquier momento.
 - **CA-05.** El asistente responde en el idioma activo (`es` o `en`).
 - **CA-06.** El asistente nunca emite diagnósticos ni promete resultados clínicos.
-- **CA-07.** La interfaz de chat funciona a 360 px, en tema claro y oscuro.
+- **CA-07.** La interfaz de chat funciona a 320 px, en tema claro y oscuro. *(2026-12-30: antes 360 px; el usuario pide 320 por los teléfonos antiguos de adultos mayores.)*
 
 Se cumplen además los [criterios transversales](specs.md#10-criterios-transversales).
 
@@ -45,7 +45,7 @@ export function selectNextTopics(pending: Question[], lastCodes: string[]): stri
 export function assertNoDiagnosis(text: string): { safe: boolean, replacement?: string }
 ```
 
-**API.** `POST /api/assessments/:id/conversation/messages` (stream de la respuesta)
+**API.** `POST /api/assessments/:id/conversation/messages` devuelve la respuesta completa (no en trozos: CA-06 exige revisarla antes de mostrarla). `GET` de la misma ruta devuelve la conversación para retomarla. Página: `dashboard/evaluacion/conversacion/[id]`, a la que se entra desde el formulario.
 
 **Interfaz.** `components/assessment/ChatPanel.vue`, `ChatMessage.vue`, `ChatActions.vue`.
 

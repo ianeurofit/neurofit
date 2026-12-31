@@ -669,6 +669,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"voice_consents": {
+                  Row: {
+                    "accepted_at": string,"id": string,"patient_id": string,"version": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "accepted_at"?: string,"id"?: string,"patient_id": string,"version": string
+                  }
+                  Update: {
+                    "accepted_at"?: string,"id"?: string,"patient_id"?: string,"version"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "voice_consents_patient_id_fkey"
+      columns: ["patient_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {

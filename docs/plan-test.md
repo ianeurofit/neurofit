@@ -661,7 +661,7 @@ Métricas de uso: tasa de finalización, abandono por pregunta, tiempo promedio,
 - **Dado** un paciente de prueba con consentimiento, **cuando** completa el Test 1 por formulario (con datos de ejemplo definidos en pruebas), **entonces** se guardan las 124 respuestas (las no aplicables como tal), la evaluación pasa a `completed` y se generan Hallazgos, Riesgos y Factores, Índice y Plan.
 - El mismo recorrido por conversación (con LLM simulado) llena los mismos slots y cierra con `finish_assessment()`.
 - Un paciente no puede leer respuestas de otro (prueba de RLS) y solo `super_admin` modifica el test.
-- Funciona en ES y EN, en tema claro/oscuro y a 360 px de ancho.
+- Funciona en ES y EN, en tema claro/oscuro y a 320 px de ancho.
 - Corre en CI antes de cada despliegue a Netlify.
 
 #### HU-38 · Datos de ejemplo para pruebas y demostración · P1

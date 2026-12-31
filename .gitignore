@@ -1,5 +1,7 @@
 # Nuxt dev/build outputs
 .output
+.output-e2e
+.nuxt-e2e
 .netlify
 .data
 .nuxt

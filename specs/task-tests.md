@@ -1,6 +1,6 @@
 # Tareas de implementación — Módulo de Evaluaciones
 
-> **Reglas:** [`docs/constitution.md`](../docs/constitution.md) · **Especificación:** [`specs.md`](specs.md) · **Plan:** [`plan-tests.md`](plan-tests.md) · **Specs:** `HU001-spec.md` … `HU045-spec.md`  
+> **Reglas:** [`docs/constitution.md`](../docs/constitution.md) · **Especificación:** [`specs.md`](specs.md) · **Plan:** [`plan-tests.md`](plan-tests.md) · **Specs:** `HU001-spec.md` … `HU046-spec.md`  
 > **Estado:** Borrador para aprobación · **Fecha:** 2026-10-09 · Este documento solo planifica: no contiene código
 
 Lista de chequeo para ejecutar el plan paso a paso. Cada tarea es pequeña y se completa de una vez, tiene sus pruebas y pertenece a un solo sprint.
@@ -672,40 +672,53 @@ Spec: [HU018-spec.md](HU018-spec.md) · Requiere: HU016, HU032 · Lógica en: `s
 - [x] **TK-HU018-06** · Escribir la prueba Nuxt en `test/nuxt/composables/useAssessment.test.ts` y la lógica mínima hasta verde: switchToForm() con 5 respuestas de conversación → `mode: mixed` y 5 respuestas precargadas · Tests: T-HU018-05
 - [x] **TK-HU018-07** · Endpoint `POST /api/assessments/:id/mode`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
 - [x] **TK-HU018-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `assessment.chat.summary.*`
-- [ ] **TK-HU018-09** · Interfaz `ChatPanel.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n *(pendiente: `ChatPanel.vue` se crea en la HU015)*
-- [ ] **TK-HU018-10** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
+- [x] **TK-HU018-09** · Interfaz `ChatPanel.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n *(2026-12-30: con la HU015)*
+- [x] **TK-HU018-10** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(aprobada por el usuario el 2026-12-30)*
 - [x] **TK-HU018-12** · Evaluación abandonada: bloqueada hasta reanudarla (endpoint `resume`, pantalla en el formulario, `es`/`en`) · Tests: T-HU018-06, T-HU018-07
-- [ ] **TK-HU018-11** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU018-01…07
+- [x] **TK-HU018-11** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU018-01…07
 
 ### HU015 · Conversación natural que captura respuestas sin parecer un formulario · P0
 
 Spec: [HU015-spec.md](HU015-spec.md) · Requiere: HU016, HU017, HU018, HU019, HU033 · Lógica en: `server/utils/llm/prompt.ts`, `shared/utils/safety.ts`
 
-- [ ] **TK-HU015-01** · Migración: `<ts>_create_conversations.sql`: tablas `conversations` y `messages` con RLS por evaluación. Regenerar `database.types.ts`
-- [ ] **TK-HU015-02** · Escribir la prueba unit en `test/unit/llm/prompt.test.ts` y la lógica mínima hasta verde: 3 preguntas pendientes en `en` → el prompt contiene sus 3 pistas, ninguna otra, y la instrucción de idioma; pendientes de SLP y MEM tras hablar de sueño → primero los SLP · Tests: T-HU015-01…02
-- [ ] **TK-HU015-03** · Escribir la prueba unit en `test/unit/llm/processTurn.test.ts` y la lógica mínima hasta verde: turno con 2 llamadas `save_answer` (SLP_001, SLP_003) → 2 respuestas guardadas en orden · Tests: T-HU015-03
-- [ ] **TK-HU015-04** · Escribir la prueba unit en `test/unit/safety/assertNoDiagnosis.test.ts` y la lógica mínima hasta verde: 'Tienes Alzheimer' y 'Sueles dormir 6 horas' → no seguro, seguro · Tests: T-HU015-04
-- [ ] **TK-HU015-05** · Escribir la prueba Nuxt en `test/nuxt/components/ChatActions.test.ts` y la lógica mínima hasta verde: pulsar "pasar al formulario" → emite `switch-to-form` · Tests: T-HU015-05
-- [ ] **TK-HU015-06** · Escribir la prueba Nuxt en `test/nuxt/components/ChatPanel.test.ts` y la lógica mínima hasta verde: montar con 2 mensajes → renderiza sin errores y con roles `log`/`status` accesibles · Tests: T-HU015-06
-- [ ] **TK-HU015-07** · Endpoint `POST /api/assessments/:id/conversation/messages`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
-- [ ] **TK-HU015-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `assessment.chat.*`
-- [ ] **TK-HU015-09** · Interfaz `components/assessment/ChatPanel.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n · Tests: T-HU015-06
-- [ ] **TK-HU015-10** · Interfaz `ChatMessage.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
-- [ ] **TK-HU015-11** · Interfaz `ChatActions.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n · Tests: T-HU015-05
-- [ ] **TK-HU015-12** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU015-13** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU015-01…06
+- [x] **TK-HU015-01** · Migración: `<ts>_create_conversations.sql`: tablas `conversations` y `messages` con RLS por evaluación. Regenerar `database.types.ts` *(2026-12-30: sin migración; las tablas las creó la HU016)*
+- [x] **TK-HU015-02** · Escribir la prueba unit en `test/unit/llm/prompt.test.ts` y la lógica mínima hasta verde: 3 preguntas pendientes en `en` → el prompt contiene sus 3 pistas, ninguna otra, y la instrucción de idioma; pendientes de SLP y MEM tras hablar de sueño → primero los SLP · Tests: T-HU015-01…02
+- [x] **TK-HU015-03** · Escribir la prueba unit en `test/unit/llm/processTurn.test.ts` y la lógica mínima hasta verde: turno con 2 llamadas `save_answer` (SLP_001, SLP_003) → 2 respuestas guardadas en orden · Tests: T-HU015-03
+- [x] **TK-HU015-04** · Escribir la prueba unit en `test/unit/safety/assertNoDiagnosis.test.ts` y la lógica mínima hasta verde: 'Tienes Alzheimer' y 'Sueles dormir 6 horas' → no seguro, seguro · Tests: T-HU015-04
+- [x] **TK-HU015-05** · Escribir la prueba Nuxt en `test/nuxt/components/ChatActions.test.ts` y la lógica mínima hasta verde: pulsar "pasar al formulario" → emite `switch-to-form` · Tests: T-HU015-05
+- [x] **TK-HU015-06** · Escribir la prueba Nuxt en `test/nuxt/components/ChatPanel.test.ts` y la lógica mínima hasta verde: montar con 2 mensajes → renderiza sin errores y con roles `log`/`status` accesibles · Tests: T-HU015-06
+- [x] **TK-HU015-07** · Endpoint `POST /api/assessments/:id/conversation/messages`: autentica con `requireRole`, valida con la lógica compartida y responde 401/403/422 según la spec
+- [x] **TK-HU015-08** · Claves de traducción en `i18n/locales/es.json` y `en.json` con las mismas claves: `assessment.chat.*`
+- [x] **TK-HU015-09** · Interfaz `components/assessment/ChatPanel.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n · Tests: T-HU015-06
+- [x] **TK-HU015-10** · Interfaz `ChatMessage.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
+- [x] **TK-HU015-11** · Interfaz `ChatActions.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n · Tests: T-HU015-05
+- [x] **TK-HU015-12** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(aprobada por el usuario el 2026-12-30)*
+- [x] **TK-HU015-13** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU015-01…06
+
+### HU046 · Conversación por voz y elección de la forma de responder · P0
+
+Spec: [HU046-spec.md](HU046-spec.md) · Requiere: HU015, HU045, HU019, HU002
+
+- [x] **TK-HU046-01** · Comprobar en la documentación vigente qué audio admite el proveedor; `transcribe` en el adaptador y `voice_unavailable` en los demás · Tests: T-HU046-04
+- [x] **TK-HU046-02** · Endpoint `POST /api/assessments/:id/conversation/transcriptions`, sin guardar el audio · Tests: T-HU046-03, T-HU046-04
+- [x] **TK-HU046-03** · Consentimiento de voz (migración si hace falta) y política de privacidad · Tests: T-HU046-07
+- [x] **TK-HU046-04** · `useRecorder` y `useSpeaker` · Tests: T-HU046-02, T-HU046-06
+- [x] **TK-HU046-05** · `ResponseModePicker.vue`: hablar, escribir o formulario · Tests: T-HU046-01
+- [x] **TK-HU046-06** · `VoiceControls.vue` en `ChatPanel.vue`: conversación sin botones por turno (`shared/utils/vad.ts`) y voz generada por la IA (`…/conversation/speech`), con textos `es`/`en` · Tests: T-HU046-05, T-HU046-07
+- [x] **TK-HU046-07** · Revisión manual: micrófono real, tema claro y oscuro, 320 px, teclado *(aprobada por el usuario el 2026-12-30)*
+- [x] **TK-HU046-08** · Cierre: `pnpm test`, `pnpm lint`, `pnpm typecheck` y `supabase test db`; spec **Implementada** · Tests: T-HU046-01…09
 
 ### HU037 · Recorrido completo de prueba (end-to-end) · P0
 
 Spec: [HU037-spec.md](HU037-spec.md) · Requiere: HU011, HU020, HU021, HU022, HU023, HU034, HU038, HU015, HU016, HU017, HU018, HU019, HU025 · Lógica en: `server/utils/llm/mock.ts`
 
-- [ ] **TK-HU037-01** · Migración: Base local de Supabase con migraciones y seed de HU030 y HU038. Regenerar `database.types.ts`
-- [ ] **TK-HU037-02** · Escribir la prueba e2e en `test/e2e/test1-form.test.ts` y la lógica mínima hasta verde: perfil "sin señales", "seguimiento" y "alerta" → resultado igual al esperado · Tests: T-HU037-01
-- [ ] **TK-HU037-03** · Escribir la prueba e2e en `test/e2e/test1-chat.test.ts` y la lógica mínima hasta verde: guion de conversación del perfil "seguimiento" → mismos slots y `completed` · Tests: T-HU037-02
-- [ ] **TK-HU037-04** · Escribir la prueba e2e en `test/e2e/test1-access.test.ts` y la lógica mínima hasta verde: paciente B y evaluador no autorizados → 403 en ambos · Tests: T-HU037-03
-- [ ] **TK-HU037-05** · Escribir la prueba e2e en `test/e2e/test1-form.test.ts` y la lógica mínima hasta verde: matriz idioma × tema a 320 px → sin errores ni desbordes horizontales · Tests: T-HU037-04
-- [ ] **TK-HU037-06** · Escribir la prueba unit en `test/unit/repo/ciWorkflow.test.ts` y la lógica mínima hasta verde: archivo de CI → contiene los pasos `pnpm test` y e2e antes de desplegar · Tests: T-HU037-05
-- [ ] **TK-HU037-07** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU037-01…05
+- [x] **TK-HU037-01** · Migración: Base local de Supabase con migraciones y seed de HU030 y HU038. Regenerar `database.types.ts`
+- [x] **TK-HU037-02** · Escribir la prueba e2e en `test/e2e/test1-form.test.ts` y la lógica mínima hasta verde: perfil "sin señales", "seguimiento" y "alerta" → resultado igual al esperado · Tests: T-HU037-01
+- [x] **TK-HU037-03** · Escribir la prueba e2e en `test/e2e/test1-chat.test.ts` y la lógica mínima hasta verde: guion de conversación del perfil "seguimiento" → mismos slots y `completed` · Tests: T-HU037-02
+- [x] **TK-HU037-04** · Escribir la prueba e2e en `test/e2e/test1-access.test.ts` y la lógica mínima hasta verde: paciente B y evaluador no autorizados → 403 en ambos · Tests: T-HU037-03
+- [x] **TK-HU037-05** · Escribir la prueba e2e en `test/e2e/test1-form.test.ts` y la lógica mínima hasta verde: matriz idioma × tema a 320 px → sin errores ni desbordes horizontales · Tests: T-HU037-04
+- [x] **TK-HU037-06** · Escribir la prueba unit en `test/unit/repo/ciWorkflow.test.ts` y la lógica mínima hasta verde: archivo de CI → contiene los pasos `pnpm test` y e2e antes de desplegar · Tests: T-HU037-05
+- [ ] **TK-HU037-07** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU037-01…05 *(2026-12-30: todo en verde en local; falta que Netlify dependa de las pruebas, CA-05, y la primera ejecución en GitHub)*
 
 ### Verificación de salida del Sprint 3
 
@@ -714,7 +727,7 @@ Se marca cuando todas las tareas anteriores del sprint están hechas y los sigui
 - [ ] **TK-S3-X1** · Los tres perfiles de ejemplo producen los resultados esperados
 - [ ] **TK-S3-X2** · El paciente exporta y elimina sus datos
 - [ ] **TK-S3-X3** · El recorrido por conversación llena los mismos slots que el formulario
-- [ ] **TK-S3-X4** · El caso de crisis detiene la captura y muestra recursos
+- [ ] **TK-S3-X4** · El caso de crisis muestra los recursos de ayuda y el cuestionario continúa (HU019)
 - [ ] **TK-S3-X5** · La suite e2e pasa en CI. **Cierra el MVP**
 - [ ] **TK-S3-X6** · `pnpm test`, `pnpm lint`, `pnpm typecheck` y `supabase test db` pasan; el sprint anterior sigue en verde
 

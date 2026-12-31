@@ -25,7 +25,7 @@ Se cumplen además los [criterios transversales](specs.md#10-criterios-transvers
 | RF-01 | Las secciones de tareas tienen `instrument_status` (`validated` o `experimental`); las `experimental` no entran en `computeBrainIndex`. | CA-01 | T-HU028-01 |
 | RF-02 | Nuevo `question_type` `task`; su respuesta guarda `{ correct, errors, timesMs: number[] }`. | CA-02 | T-HU028-02 |
 | RF-03 | `interpretTask` devuelve solo datos en bruto si el instrumento no tiene `cutoffs` validados. | CA-03 | T-HU028-03 |
-| RF-04 | `checkDevice({ width, pointer })` exige ancho ≥ 360 px y puntero preciso o táctil; si no, muestra aviso y permite posponer. | CA-04 | T-HU028-04 |
+| RF-04 | `checkDevice({ width, pointer })` exige ancho ≥ 320 px y puntero preciso o táctil; si no, muestra aviso y permite posponer. | CA-04 | T-HU028-04 |
 | RF-05 | Cada tarea tiene instrucciones en `es` y `en` y se puede iniciar con teclado. | CA-05 | T-HU028-05 |
 
 ## 4. Diseño técnico

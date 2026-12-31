@@ -149,7 +149,7 @@ const describedBy = computed(() => (message.value ? errorId.value : undefined))
       :aria-labelledby="promptId"
       :aria-describedby="describedBy"
       class="mt-4 grid gap-2"
-      :class="question.type === 'agreement' ? 'grid-cols-5' : 'sm:grid-cols-2'"
+      :class="question.type === 'agreement' ? 'grid-cols-5' : 'grid-cols-1 sm:grid-cols-2'"
     >
       <UButton
         v-for="choice in choices"
@@ -164,7 +164,8 @@ const describedBy = computed(() => (message.value ? errorId.value : undefined))
         :disabled="isDisabled(choice)"
         :icon="isMultiple ? (isPressed(choice) ? 'i-lucide-square-check' : 'i-lucide-square') : undefined"
         size="lg"
-        class="min-h-11 w-full justify-start whitespace-normal text-start break-words"
+        class="min-h-11 w-full min-w-0 justify-start whitespace-normal text-start break-words"
+        :ui="{ label: 'whitespace-normal' }"
         :class="question.type === 'agreement' ? 'justify-center text-center' : ''"
         :label="choice.label"
         @click="pick(choice)"
