@@ -664,7 +664,7 @@ Spec: [HU015-spec.md](HU015-spec.md) · Depende de: [HU016](HU016-spec.md), [HU0
 | `TA-HU015-04` | ☑ | Implementar en `shared/utils/safety.ts`: `assertNoDiagnosis` | §4 Lógica | TA-HU015-03 |
 | `TA-HU015-05` | ☑ | Endpoints: `POST /api/assessments/:id/conversation/messages` (stream de la respuesta) | §4 API | TA-HU015-04 |
 | `TA-HU015-06` | ☑ | Interfaz: `components/assessment/ChatPanel.vue`, `ChatMessage.vue`, `ChatActions.vue`. Textos en `es` y `en` (`assessment.chat.*`). | §4 Interfaz, §4 i18n | TA-HU015-05 |
-| `TA-HU015-07` | ☐ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU015-01…06 | TA-HU015-06 |
+| `TA-HU015-07` | ☑ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU015-01…06 | TA-HU015-06 |
 
 #### HU037 · Recorrido completo de prueba (end-to-end) · P0
 

@@ -692,8 +692,8 @@ Spec: [HU015-spec.md](HU015-spec.md) · Requiere: HU016, HU017, HU018, HU019, HU
 - [x] **TK-HU015-09** · Interfaz `components/assessment/ChatPanel.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n · Tests: T-HU015-06
 - [x] **TK-HU015-10** · Interfaz `ChatMessage.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n
 - [x] **TK-HU015-11** · Interfaz `ChatActions.vue`: estructura con Nuxt UI, estados cargando/vacío/error y textos solo vía i18n · Tests: T-HU015-05
-- [ ] **TK-HU015-12** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca
-- [ ] **TK-HU015-13** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU015-01…06
+- [x] **TK-HU015-12** · Revisión manual de la interfaz: tema claro y oscuro, 320 px sin desplazamiento horizontal, teclado, contraste y marca *(aprobada por el usuario el 2026-12-30)*
+- [x] **TK-HU015-13** · Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde y `supabase test db`; marcar la spec como **Implementada** · Tests: T-HU015-01…06
 
 ### HU046 · Conversación por voz y elección de la forma de responder · P0
 
