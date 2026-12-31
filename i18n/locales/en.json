@@ -121,7 +121,8 @@
       "recommendation_templates": "Recommendation templates",
       "ai_settings": "AI settings",
       "ai_provider_keys": "AI keys",
-      "safety_events": "Safety alerts"
+      "safety_events": "Safety alerts",
+      "voice_consents": "Voice consent"
     },
     "system": "System",
     "empty": "No changes have been recorded yet.",
@@ -1983,7 +1984,39 @@
         "assessment_abandoned": "The assessment is paused: resume it from the form.",
         "invalid_message": "The message is empty or too long.",
         "unknown": "It could not be sent. Try again."
+      },
+      "voice": {
+        "loading": "Getting the voice ready",
+        "consent": {
+          "title": "Before using your voice",
+          "body": "What you say is sent to the artificial intelligence provider to be turned into text, and it also makes the voice of the assistant. We do not keep the audio, only the text of the conversation. If you prefer not to, you can write or use the form.",
+          "accept": "I agree to send my voice"
+        },
+        "errors": {
+          "voice_unavailable": "Voice is not available. You can write or use the form.",
+          "no_speech": "Nothing was heard. Try again, closer to the microphone.",
+          "invalid_audio": "The recording did not work. Try again.",
+          "rate_limited": "The AI provider is busy or out of quota. Wait a moment or write.",
+          "denied": "There is no permission to use the microphone. Allow it in the browser or write.",
+          "unsupported": "This browser cannot record. You can write.",
+          "unknown": "The voice could not be processed. Try again or write."
+        },
+        "start": "Start talking",
+        "end": "End conversation",
+        "interrupt": "Interrupt",
+        "done": "I am done",
+        "speaking": "The assistant is speaking…",
+        "listening": "I am listening…",
+        "thinking": "Thinking…",
+        "mute": "The voice could not be played. Read the reply on screen.",
+        "idle": "I stopped listening because I heard nothing. Tap Start to go on."
       }
+    },
+    "mode": {
+      "label": "How do you want to answer",
+      "voice": "Speak",
+      "text": "Write",
+      "form": "Form"
     }
   },
   "scoring": {
@@ -2089,7 +2122,8 @@
       "data": "It receives only what the conversation needs, without your name, email, phone or ID number.",
       "retention": "Its retention policy will be published in this section along with its name.",
       "activeProvider": "The assistant uses {provider}.",
-      "activeRetention": "The provider keeps conversation data for up to {days} days."
+      "activeRetention": "The provider keeps conversation data for up to {days} days.",
+      "voice": "If you choose to answer by speaking, the audio of your voice is sent to this provider to be turned into text, and the provider makes the voice of the assistant. NeuroFit IA does not keep the audio."
     }
   },
   "ai": {

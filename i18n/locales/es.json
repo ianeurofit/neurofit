@@ -121,7 +121,8 @@
       "recommendation_templates": "Plantillas de recomendación",
       "ai_settings": "Configuración de IA",
       "ai_provider_keys": "Claves de IA",
-      "safety_events": "Alertas de seguridad"
+      "safety_events": "Alertas de seguridad",
+      "voice_consents": "Consentimiento de voz"
     },
     "system": "Sistema",
     "empty": "Aún no hay cambios registrados.",
@@ -1983,7 +1984,39 @@
         "assessment_abandoned": "La evaluación está en pausa: reanúdala desde el formulario.",
         "invalid_message": "El mensaje está vacío o es demasiado largo.",
         "unknown": "No se pudo enviar. Inténtalo de nuevo."
+      },
+      "voice": {
+        "loading": "Preparando la voz",
+        "consent": {
+          "title": "Antes de usar tu voz",
+          "body": "Lo que digas se enviará al proveedor de inteligencia artificial para convertirlo en texto, y él mismo genera la voz del asistente. No guardamos el audio, solo el texto de la conversación. Si no quieres, puedes escribir o usar el formulario.",
+          "accept": "Acepto enviar mi voz"
+        },
+        "errors": {
+          "voice_unavailable": "La voz no está disponible. Puedes escribir o usar el formulario.",
+          "no_speech": "No se oyó nada. Intenta de nuevo, más cerca del micrófono.",
+          "invalid_audio": "La grabación no sirvió. Intenta de nuevo.",
+          "rate_limited": "El proveedor de IA está ocupado o sin cuota. Espera un momento o escribe.",
+          "denied": "No hay permiso para usar el micrófono. Actívalo en el navegador o escribe.",
+          "unsupported": "Este navegador no permite grabar. Puedes escribir.",
+          "unknown": "No se pudo procesar la voz. Intenta de nuevo o escribe."
+        },
+        "start": "Empezar a conversar",
+        "end": "Terminar conversación",
+        "interrupt": "Interrumpir",
+        "done": "Ya terminé",
+        "speaking": "El asistente está hablando…",
+        "listening": "Te escucho…",
+        "thinking": "Pensando…",
+        "mute": "No se pudo reproducir la voz. Lee la respuesta en pantalla.",
+        "idle": "Paré de escuchar porque no oí nada. Toca Empezar para seguir."
       }
+    },
+    "mode": {
+      "label": "Cómo quieres responder",
+      "voice": "Hablar",
+      "text": "Escribir",
+      "form": "Formulario"
     }
   },
   "scoring": {
@@ -2089,7 +2122,8 @@
       "data": "Solo recibe lo necesario para la conversación, sin tu nombre, correo, teléfono ni documento.",
       "retention": "Su política de retención se publicará en esta sección junto con su nombre.",
       "activeProvider": "El asistente usa {provider}.",
-      "activeRetention": "El proveedor conserva los datos de la conversación hasta {days} días."
+      "activeRetention": "El proveedor conserva los datos de la conversación hasta {days} días.",
+      "voice": "Si eliges responder hablando, el audio de tu voz se envía a este proveedor para convertirlo en texto, y el proveedor genera la voz del asistente. NeuroFit IA no guarda el audio."
     }
   },
   "ai": {

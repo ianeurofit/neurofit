@@ -9,6 +9,19 @@ const localePath = useLocalePath()
 const { messages, state, available, sending, error, send, loading, loadError, refresh } = useConversation(props.assessmentId)
 
 const draft = ref('')
+// HU046: speaking or writing; the form is another page.
+const mode = ref<'voice' | 'text' | 'form'>('text')
+const lastReply = computed(() => messages.value.findLast(message => message.role === 'assistant')?.content ?? '')
+watch(mode, (value) => {
+  if (value === 'form') onSwitch()
+})
+
+async function onTranscript(text: string) {
+  // Kept in the box if it could not be sent.
+  const sent = await send(text)
+  if (!sent) draft.value = text
+  return sent
+}
 const log = ref<HTMLElement>()
 const closed = computed(() => state.value.status === 'completed')
 const paused = computed(() => state.value.status === 'abandoned')
@@ -95,6 +108,8 @@ watch(() => messages.value.length, async () => {
     </div>
 
     <template v-else>
+      <AssessmentResponseModePicker v-model="mode" />
+
       <UProgress
         :model-value="state.percent"
         size="xs"
@@ -172,7 +187,16 @@ watch(() => messages.value.length, async () => {
         </div>
       </section>
 
+      <AssessmentVoiceControls
+        v-if="mode === 'voice'"
+        :assessment-id="assessmentId"
+        :reply="lastReply"
+        :disabled="sending"
+        :send="onTranscript"
+      />
+
       <form
+        v-show="mode !== 'voice' || draft"
         class="flex items-end gap-2"
         @submit.prevent="onSubmit"
       >

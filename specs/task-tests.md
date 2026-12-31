@@ -699,14 +699,14 @@ Spec: [HU015-spec.md](HU015-spec.md) · Requiere: HU016, HU017, HU018, HU019, HU
 
 Spec: [HU046-spec.md](HU046-spec.md) · Requiere: HU015, HU045, HU019, HU002
 
-- [ ] **TK-HU046-01** · Comprobar en la documentación vigente qué audio admite el proveedor; `transcribe` en el adaptador y `voice_unavailable` en los demás · Tests: T-HU046-04
-- [ ] **TK-HU046-02** · Endpoint `POST /api/assessments/:id/conversation/transcriptions`, sin guardar el audio · Tests: T-HU046-03, T-HU046-04
-- [ ] **TK-HU046-03** · Consentimiento de voz (migración si hace falta) y política de privacidad · Tests: T-HU046-07
-- [ ] **TK-HU046-04** · `useRecorder` y `useSpeaker` · Tests: T-HU046-02, T-HU046-06
-- [ ] **TK-HU046-05** · `ResponseModePicker.vue`: hablar, escribir o formulario · Tests: T-HU046-01
-- [ ] **TK-HU046-06** · `VoiceControls.vue` en `ChatPanel.vue`, con textos `es`/`en` · Tests: T-HU046-05, T-HU046-07
-- [ ] **TK-HU046-07** · Revisión manual: micrófono real, tema claro y oscuro, 320 px, teclado
-- [ ] **TK-HU046-08** · Cierre: `pnpm test`, `pnpm lint`, `pnpm typecheck` y `supabase test db`; spec **Implementada** · Tests: T-HU046-01…07
+- [x] **TK-HU046-01** · Comprobar en la documentación vigente qué audio admite el proveedor; `transcribe` en el adaptador y `voice_unavailable` en los demás · Tests: T-HU046-04
+- [x] **TK-HU046-02** · Endpoint `POST /api/assessments/:id/conversation/transcriptions`, sin guardar el audio · Tests: T-HU046-03, T-HU046-04
+- [x] **TK-HU046-03** · Consentimiento de voz (migración si hace falta) y política de privacidad · Tests: T-HU046-07
+- [x] **TK-HU046-04** · `useRecorder` y `useSpeaker` · Tests: T-HU046-02, T-HU046-06
+- [x] **TK-HU046-05** · `ResponseModePicker.vue`: hablar, escribir o formulario · Tests: T-HU046-01
+- [x] **TK-HU046-06** · `VoiceControls.vue` en `ChatPanel.vue`: conversación sin botones por turno (`shared/utils/vad.ts`) y voz generada por la IA (`…/conversation/speech`), con textos `es`/`en` · Tests: T-HU046-05, T-HU046-07
+- [x] **TK-HU046-07** · Revisión manual: micrófono real, tema claro y oscuro, 320 px, teclado *(aprobada por el usuario el 2026-12-30)*
+- [x] **TK-HU046-08** · Cierre: `pnpm test`, `pnpm lint`, `pnpm typecheck` y `supabase test db`; spec **Implementada** · Tests: T-HU046-01…09
 
 ### HU037 · Recorrido completo de prueba (end-to-end) · P0
 

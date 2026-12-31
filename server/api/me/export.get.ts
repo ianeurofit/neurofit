@@ -15,13 +15,14 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 500, statusMessage: 'No se pudieron exportar los datos' })
   }
 
-  const [profile, consents, assessments, reminders] = await Promise.all([
+  const [profile, consents, assessments, reminders, voice] = await Promise.all([
     client.from('profiles').select('id, email, full_name, role, created_at').eq('id', userId),
     client.from('consents').select('patient_id, version, accepted_at').eq('patient_id', userId),
     client.from('assessments').select('id, patient_id, mode, status, started_at, completed_at, test:tests(code, title)').eq('patient_id', userId).order('created_at'),
     client.from('reminders').select('patient_id, assessment_id, due_at, enabled').eq('patient_id', userId),
+    client.from('voice_consents').select('patient_id, version, accepted_at').eq('patient_id', userId),
   ])
-  if (profile.error || consents.error || assessments.error || reminders.error) fail()
+  if (profile.error || consents.error || assessments.error || reminders.error || voice.error) fail()
 
   const ids = assessments.data!.map(row => row.id)
   const [answers, results, messages] = await Promise.all([
@@ -44,7 +45,8 @@ export default defineEventHandler(async (event) => {
   const file = buildExport({
     userId,
     profile: profile.data!,
-    consents: consents.data!,
+    // HU046: the acceptance of the voice is told apart from the informed consent.
+    consents: [...consents.data!, ...voice.data!.map(row => ({ ...row, kind: 'voice' }))],
     assessments: assessments.data!,
     answers: answers.map(({ question_id, ...row }) => ({ ...row, question: byId.get(question_id)?.code, prompt: byId.get(question_id)?.prompt })),
     results: results.map(({ findings, recommendation_plan: plan, ...row }) => {

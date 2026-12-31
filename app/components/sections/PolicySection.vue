@@ -388,11 +388,13 @@ function scrollToSection(id: string) {
               <p>{{ t('privacy.aiProvider.activeProvider', { provider: ai.info.provider }) }}</p>
               <p>{{ t('privacy.aiProvider.data') }}</p>
               <p>{{ t('privacy.aiProvider.activeRetention', { days: ai.info.retentionDays }) }}</p>
+              <p>{{ t('privacy.aiProvider.voice') }}</p>
             </template>
             <template v-else>
               <p>{{ t('privacy.aiProvider.provider') }}</p>
               <p>{{ t('privacy.aiProvider.data') }}</p>
               <p>{{ t('privacy.aiProvider.retention') }}</p>
+              <p>{{ t('privacy.aiProvider.voice') }}</p>
             </template>
           </div>
         </UCard>
