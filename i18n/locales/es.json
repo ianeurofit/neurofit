@@ -1957,6 +1957,32 @@
         "intro": "Esto es lo que entendí. Revísalo antes de generar tus resultados.",
         "confirm": "Sí, está bien",
         "change": "Quiero cambiar algo"
+      },
+      "title": "Conversación",
+      "open": "Conversar con el asistente",
+      "loading": "Cargando la conversación",
+      "loadError": "No se pudo cargar la conversación.",
+      "empty": "Hola. Vamos a conversar sobre cómo estás. Cuéntame lo que quieras para empezar, por ejemplo cómo has dormido estos días.",
+      "input": "Escribe tu mensaje",
+      "send": "Enviar",
+      "typing": "El asistente está respondiendo…",
+      "log": "Mensajes de la conversación",
+      "progress": "Avance de la conversación",
+      "changeTopic": "Cambiar de tema",
+      "changeTopicMessage": "Prefiero hablar de otro tema.",
+      "toForm": "Pasar al formulario",
+      "disclaimer": "El asistente no diagnostica ni reemplaza a un profesional de la salud.",
+      "said": {
+        "user": "Tú:",
+        "assistant": "Asistente:"
+      },
+      "errors": {
+        "assistant_unavailable": "El asistente no está disponible. Puedes continuar en el formulario.",
+        "invalid_key": "El asistente no está disponible. Puedes continuar en el formulario.",
+        "assessment_closed": "La evaluación ya terminó.",
+        "assessment_abandoned": "La evaluación está en pausa: reanúdala desde el formulario.",
+        "invalid_message": "El mensaje está vacío o es demasiado largo.",
+        "unknown": "No se pudo enviar. Inténtalo de nuevo."
       }
     }
   },

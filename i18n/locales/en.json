@@ -1957,6 +1957,32 @@
         "intro": "This is what I understood. Check it before your results are generated.",
         "confirm": "Yes, that is right",
         "change": "I want to change something"
+      },
+      "title": "Conversation",
+      "open": "Talk with the assistant",
+      "loading": "Loading the conversation",
+      "loadError": "The conversation could not be loaded.",
+      "empty": "Hello. Let us talk about how you are. Tell me anything to begin, for instance how you have slept these days.",
+      "input": "Write your message",
+      "send": "Send",
+      "typing": "The assistant is replying…",
+      "log": "Messages of the conversation",
+      "progress": "Progress of the conversation",
+      "changeTopic": "Change the topic",
+      "changeTopicMessage": "I would rather talk about something else.",
+      "toForm": "Switch to the form",
+      "disclaimer": "The assistant does not diagnose or replace a health professional.",
+      "said": {
+        "user": "You:",
+        "assistant": "Assistant:"
+      },
+      "errors": {
+        "assistant_unavailable": "The assistant is not available. You can go on in the form.",
+        "invalid_key": "The assistant is not available. You can go on in the form.",
+        "assessment_closed": "The assessment is already finished.",
+        "assessment_abandoned": "The assessment is paused: resume it from the form.",
+        "invalid_message": "The message is empty or too long.",
+        "unknown": "It could not be sent. Try again."
       }
     }
   },

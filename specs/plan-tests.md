@@ -658,12 +658,12 @@ Spec: [HU015-spec.md](HU015-spec.md) · Depende de: [HU016](HU016-spec.md), [HU0
 
 | Tarea | | Descripción | Cubre | Tras |
 |---|---|---|---|---|
-| `TA-HU015-01` | ☐ | Escribir primero las pruebas y verlas fallar: `test/nuxt/components/ChatActions.test.ts`, `test/nuxt/components/ChatPanel.test.ts`, `test/unit/llm/processTurn.test.ts`, `test/unit/llm/prompt.test.ts`, `test/unit/safety/assertNoDiagnosis.test.ts` | T-HU015-01…06 | — |
-| `TA-HU015-02` | ☐ | Migración y RLS: `<ts>_create_conversations.sql`: tablas `conversations` y `messages` con RLS por evaluación | §4 Datos | TA-HU015-01 |
-| `TA-HU015-03` | ☐ | Implementar en `server/utils/llm/prompt.ts`: `buildSystemPrompt`, `selectNextTopics` | §4 Lógica | TA-HU015-02 |
-| `TA-HU015-04` | ☐ | Implementar en `shared/utils/safety.ts`: `assertNoDiagnosis` | §4 Lógica | TA-HU015-03 |
-| `TA-HU015-05` | ☐ | Endpoints: `POST /api/assessments/:id/conversation/messages` (stream de la respuesta) | §4 API | TA-HU015-04 |
-| `TA-HU015-06` | ☐ | Interfaz: `components/assessment/ChatPanel.vue`, `ChatMessage.vue`, `ChatActions.vue`. Textos en `es` y `en` (`assessment.chat.*`). | §4 Interfaz, §4 i18n | TA-HU015-05 |
+| `TA-HU015-01` | ☑ | Escribir primero las pruebas y verlas fallar: `test/nuxt/components/ChatActions.test.ts`, `test/nuxt/components/ChatPanel.test.ts`, `test/unit/llm/processTurn.test.ts`, `test/unit/llm/prompt.test.ts`, `test/unit/safety/assertNoDiagnosis.test.ts` | T-HU015-01…06 | — |
+| `TA-HU015-02` | ☑ | Migración y RLS: `<ts>_create_conversations.sql`: tablas `conversations` y `messages` con RLS por evaluación | §4 Datos | TA-HU015-01 |
+| `TA-HU015-03` | ☑ | Implementar en `server/utils/llm/prompt.ts`: `buildSystemPrompt`, `selectNextTopics` | §4 Lógica | TA-HU015-02 |
+| `TA-HU015-04` | ☑ | Implementar en `shared/utils/safety.ts`: `assertNoDiagnosis` | §4 Lógica | TA-HU015-03 |
+| `TA-HU015-05` | ☑ | Endpoints: `POST /api/assessments/:id/conversation/messages` (stream de la respuesta) | §4 API | TA-HU015-04 |
+| `TA-HU015-06` | ☑ | Interfaz: `components/assessment/ChatPanel.vue`, `ChatMessage.vue`, `ChatActions.vue`. Textos en `es` y `en` (`assessment.chat.*`). | §4 Interfaz, §4 i18n | TA-HU015-05 |
 | `TA-HU015-07` | ☐ | Cierre: `pnpm test`, `pnpm lint` y `pnpm typecheck` en verde; revisar tema claro/oscuro y 320 px si hay interfaz; pasar la spec a **Implementada**. | T-HU015-01…06 | TA-HU015-06 |
 
 #### HU037 · Recorrido completo de prueba (end-to-end) · P0

@@ -142,7 +142,7 @@ export async function runTool(call: LlmToolCall, ctx: ToolContext): Promise<Tool
     return { ok: true, flagged: questionCode }
   }
 
-  const row = { assessmentId: ctx.assessmentId, answeredBy: ctx.answeredBy, source: 'conversation' as const }
+  const row = { assessmentId: ctx.assessmentId, answeredBy: ctx.answeredBy, source: ctx.source ?? 'conversation' }
 
   if (call.name === 'mark_not_answered') {
     if (!question.allows_decline) return reject(ctx, call, 'decline_not_allowed', question.id)

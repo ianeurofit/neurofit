@@ -15,7 +15,7 @@
 - **CA-03.** **Dado** un código ya existente, **cuando** guardo, **entonces** veo un error claro junto al campo y no se crea el test.
 - **CA-04.** **Dado** un test en `draft`, **cuando** un paciente o evaluador consulta los tests disponibles, **entonces** no aparece.
 - **CA-05.** **Dado** que creo el test, **cuando** se guarda, **entonces** queda un registro en `audit_log` con actor y fecha.
-- **CA-06.** La lista de tests muestra código, título, versión y estado, con filtro por estado y funciona a 360 px de ancho.
+- **CA-06.** La lista de tests muestra código, título, versión y estado, con filtro por estado y funciona a 320 px de ancho.
 
 Se cumplen además los [criterios transversales](specs.md#10-criterios-transversales).
 

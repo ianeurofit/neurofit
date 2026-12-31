@@ -245,6 +245,16 @@ const saveText = computed(() => t(`assessment.form.save.${saveStatus.value}`))
         >
           {{ t('assessment.form.intro') }}
         </p>
+        <UButton
+          v-if="!evaluator"
+          data-test="to-chat"
+          :to="localePath(`/dashboard/evaluacion/conversacion/${assessmentId}`)"
+          color="neutral"
+          variant="outline"
+          icon="i-lucide-messages-square"
+          class="min-h-11"
+          :label="t('assessment.chat.open')"
+        />
         <AssessmentProgressBar v-bind="progress" />
       </header>
 

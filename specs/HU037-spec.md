@@ -13,7 +13,7 @@
 - **CA-01.** **Dado** un paciente de prueba con consentimiento, **cuando** completa el Test 1 por formulario con un perfil de HU038, **entonces** la evaluación queda `completed` y se generan Hallazgos, Riesgos y Factores, Índice y Plan iguales a los esperados.
 - **CA-02.** El mismo recorrido por conversación, con un LLM simulado, llena los mismos slots y cierra con `finish_assessment`.
 - **CA-03.** Se confirma que un paciente no lee respuestas de otro y que solo `superuser` modifica el test.
-- **CA-04.** Se ejecuta en `es` y `en`, en tema claro y oscuro y a 360 px de ancho.
+- **CA-04.** Se ejecuta en `es` y `en`, en tema claro y oscuro y a 320 px de ancho.
 - **CA-05.** Se ejecuta en CI y bloquea el despliegue a Netlify si falla.
 
 Se cumplen además los [criterios transversales](specs.md#10-criterios-transversales).

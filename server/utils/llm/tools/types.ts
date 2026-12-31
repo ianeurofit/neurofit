@@ -2,13 +2,15 @@ import type { AnswerInsert } from '../../answers'
 import type { SaveQuestion } from '../../saveAnswer'
 import type { ConversationState } from '../conversationState'
 import type { CrisisReason } from '../../../../shared/utils/safety'
-import type { AssessmentStatus, AnswerState, AnswerValue, Condition, HintExample, Locale, LocalizedText } from '../../../../shared/types/assessment'
+import type { AssessmentStatus, AnswerState, AnswerValue, Condition, HintExample, Locale, LocalizedText, AnswerSource, ConversationalHint } from '../../../../shared/types/assessment'
 
 export type ToolQuestion = Pick<SaveQuestion, 'id' | 'code' | 'type' | 'config' | 'required' | 'allows_decline'> & {
   options: Array<SaveQuestion['options'][number] & { label?: LocalizedText }>
   dependsOn: Condition | null
   /** HU033: phrases and the value they stand for (HU017). */
   examples?: HintExample[]
+  /** HU015: what the assistant brings the question up with. */
+  hint?: ConversationalHint | null
 }
 
 export interface StoredAnswer { questionCode: string, value: AnswerValue | null, state: AnswerState, needsConfirmation: boolean }
@@ -54,6 +56,8 @@ export interface ToolContext {
   threshold?: number
   /** HU018: this message of the patient confirms the summary; only then may it be finished. */
   confirmed?: boolean
+  /** HU012: `evaluator` when they answer for a patient; `conversation` when not said. */
+  source?: AnswerSource
   /** Updated by each call; the caller stores it. */
   state: ConversationState
   repo: ToolRepo

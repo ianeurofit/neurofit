@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildSystemPrompt } from '../../../server/utils/llm/prompt'
+import { buildSystemPrompt, selectNextTopics } from '../../../server/utils/llm/prompt'
 
 const pending = (code: string, es: string, sensitive = false) =>
   ({ code, conversational_hint: { es, en: `${es} (en)`, ...(sensitive ? { sensitive: true } : {}) } })
@@ -38,5 +38,28 @@ describe('buildSystemPrompt', () => {
 
     expect(prompt).toMatch(/resume/i)
     expect(prompt).toMatch(/confirme/i)
+  })
+
+  it('T-HU015-01 has the hints of the pending questions only, and the language', () => {
+    const questions = [pending('SLP_001', 'Horas.'), pending('SLP_003', 'Despertares.'), pending('MEM_001', 'Olvidos.'), pending('MEM_002', 'Otra.')]
+    const prompt = buildSystemPrompt(questions, 'en', [{ questionCode: 'MEM_002', value: 'x', state: 'answered' }])
+
+    for (const hint of ['Horas. (en)', 'Despertares. (en)', 'Olvidos. (en)']) expect(prompt).toContain(hint)
+    expect(prompt).not.toContain('Otra.')
+    expect(prompt).toContain('Answer only in English.')
+    expect(prompt).toMatch(/do not list questions/i)
+  })
+
+  it('HU015 says which values each question takes', () => {
+    const prompt = buildSystemPrompt([{ ...pending('SLP_003', 'Despertares.'), type: 'single_choice', options: [{ value: 'never' }, { value: 'often' }] }], 'es')
+
+    expect(prompt).toContain('never | often')
+  })
+
+  it('T-HU015-02 goes on with the section of the last topic, then the order of the test', () => {
+    const codes = [{ code: 'MEM_001' }, { code: 'SLP_002' }, { code: 'MEM_002' }, { code: 'SLP_003' }]
+
+    expect(selectNextTopics(codes, ['SLP_001'])).toEqual(['SLP_002', 'SLP_003', 'MEM_001', 'MEM_002'])
+    expect(selectNextTopics(codes, [])).toEqual(['MEM_001', 'SLP_002', 'MEM_002', 'SLP_003'])
   })
 })
